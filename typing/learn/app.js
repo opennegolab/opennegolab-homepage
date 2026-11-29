@@ -636,22 +636,14 @@ function atmScreen(step, scene, choose) {
   const title = node('h1', 'atm-screen-title', 'ATM');
   title.tabIndex = -1;
   app.append(title);
-  const machine = node('section', 'atm-machine');
-  machine.setAttribute('aria-label', '연습용 ATM');
-  const facade = photo('atm-machine-warm', 'atm-machine-photo');
-  facade.width = 960;
-  facade.height = 1200;
-  facade.loading = 'eager';
-  machine.append(facade);
   const panel = node('section', 'atm-display');
-  panel.setAttribute('aria-label', '거래 화면');
+  panel.setAttribute('aria-label', 'ATM 거래 화면');
 
   if (!scene) {
     panel.append(node('p', 'atm-screen-message', atm.done));
     rewardOnce(panel);
     nextOrderButton('다음 문제', panel);
-    machine.append(panel);
-    app.append(machine);
+    app.append(panel);
     return;
   }
   if (step === atm.start) {
@@ -674,7 +666,7 @@ function atmScreen(step, scene, choose) {
     panel.append(buttons);
   }
 
-  function slot(kind, title, active) {
+  function slot(title, active) {
     const option = scene.options[0];
     const control = button('', () => {
       if (active) choose(option);
@@ -688,16 +680,18 @@ function atmScreen(step, scene, choose) {
         miss(hints[step] ?? '거래 화면에서 할 일을 먼저 확인해 보세요.');
       }
     });
-    control.classList.add('atm-slot', 'atm-slot-' + kind);
+    control.classList.add('atm-slot');
     control.append(node('span', 'atm-slot-action', title));
     return control;
   }
 
-  machine.append(panel,
-    slot('card', '카드 투입구', cardAction),
-    slot('cash', '현금 투입·수령구', cashAction));
   feedbackLine(panel);
-  app.append(machine);
+  const slots = node('div', 'atm-slots');
+  slots.append(
+    slot('카드 투입구', cardAction),
+    slot('현금 투입·수령구', cashAction));
+  panel.append(slots);
+  app.append(panel);
 }
 
 function atmActivityScreen() {
