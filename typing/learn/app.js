@@ -722,7 +722,7 @@ function atmWelcome(deposit) {
   steps.setAttribute('aria-label', 'ATM 쓰는 순서');
   for (const [label, image] of [
     ['카드 넣기', 'bank-9'],
-    ['거래 고르기', 'atm-menu-balance'],
+    ['거래 선택', 'atm-menu-balance'],
     [deposit ? '돈 넣기' : '돈 받기', deposit ? 'bank-10' : 'bank-11'],
     ['카드 받기', 'bank-12']
   ]) {
