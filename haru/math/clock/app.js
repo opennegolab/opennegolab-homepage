@@ -7,10 +7,12 @@ const title = document.querySelector('#clock-title');
 const back = document.querySelector('#clock-back');
 const voiceStatus = document.querySelector('#voice-status');
 const prompt = '시계는 몇 시를 가리키나요?';
-const roundLength = 5;
+const roundLength = 10;
+const feedbackTime = 1800;
 const times = Array.from({ length: 24 }, (_, index) => index);
 const credited = new WeakSet();
 let state = newRound();
+let advanceTimer;
 
 const navigation = screenHistory(() => state, previous => {
   state = previous;
@@ -40,7 +42,7 @@ function questionFor(used) {
   const pool = [time, time ^ 1, neighbor];
   const choices = [];
   while (pool.length) choices.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-  return { time, choices, feedback: '', correct: false, missed: false };
+  return { time, choices, selected: null, feedback: '' };
 }
 
 function newRound() {
@@ -73,6 +75,7 @@ function dial(value) {
 
 function advance() {
   const { question, used } = state;
+  state = { ...state, question: { ...question, advanced: true } };
   navigation.push();
   const timesSeen = [...used, question.time];
   state = { ...state, used: timesSeen,
@@ -85,6 +88,7 @@ function advance() {
 }
 
 function draw(focus = false) {
+  clearTimeout(advanceTimer);
   stopSpeech();
   voiceStatus.hidden = true;
   quiz.replaceChildren();
@@ -102,26 +106,21 @@ function draw(focus = false) {
     const options = node('div', '', 'clock-options');
     const status = node('p', question.feedback, 'problem-feedback');
     status.setAttribute('role', 'status');
-    const next = button(state.used.length + 1 === roundLength ? '결과 보기' : '다음 문제', advance, 'primary');
-    next.hidden = !question.correct;
     for (const value of question.choices) {
       const option = button(label(value), () => {
+        if (state.question.selected !== null) return;
         const correct = value === question.time;
         const feedback = correct ? '맞아요. ' + label(value) + '이에요.' :
-          '긴 바늘이 12에 있으면 정각, 6에 있으면 30분이에요. 짧은 바늘도 확인해 보세요.';
-        state = { ...state,
-          score: state.score + Number(correct && !state.question.missed),
-          question: { ...question, feedback, correct, missed: state.question.missed || !correct } };
-        status.textContent = feedback;
-        if (correct) {
-          for (const choice of options.children) choice.disabled = true;
-          option.classList.add('clock-correct');
-          next.hidden = false;
-          next.focus();
+          '정답은 ' + label(question.time) + '예요. 긴 바늘을 확인해 보세요.';
+        state = { ...state, score: state.score + Number(correct),
+          question: { ...question, selected: value, feedback } };
+        for (const [index, choice] of [...options.children].entries()) {
+          styleAnswer(choice, question.choices[index], state.question);
         }
+        status.textContent = feedback;
+        advanceTimer = setTimeout(advance, feedbackTime);
       });
-      option.disabled = question.correct;
-      if (question.correct && value === question.time) option.classList.add('clock-correct');
+      styleAnswer(option, value, question);
       options.append(option);
     }
     quiz.append(progress, node('p', prompt, 'clock-prompt'), dial(question.time), options,
@@ -129,9 +128,22 @@ function draw(focus = false) {
     quiz.lastElementChild.append(button('문제 듣기', () => {
       voiceStatus.hidden = true;
       speak(prompt, () => showSpeechHelp(voiceStatus));
-    }), next);
+    }));
+    if (question.advanced) {
+      quiz.lastElementChild.append(button(state.used.length + 1 === roundLength ? '결과 보기' : '다음 문제',
+        () => history.forward(), 'primary'));
+    } else if (question.selected !== null) {
+      advanceTimer = setTimeout(advance, feedbackTime);
+    }
   }
   if (focus) title.focus({ preventScroll: true });
+}
+
+function styleAnswer(option, value, question) {
+  const answered = question.selected !== null;
+  option.disabled = answered;
+  option.classList.toggle('clock-correct', answered && value === question.time);
+  option.classList.toggle('clock-wrong', value === question.selected && value !== question.time);
 }
 
 draw();
