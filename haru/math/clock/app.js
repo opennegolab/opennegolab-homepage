@@ -8,7 +8,8 @@ const voiceStatus = document.querySelector('#voice-status');
 const prompt = '시계는 몇 시를 가리키나요?';
 const roundLength = 10;
 const feedbackTime = 1500;   /* 맞힌 뒤 저절로 다음 문제 (비교하기·돈 계산과 같음) */
-const times = Array.from({ length: 24 }, (_, index) => index);
+/* 15분 단위 (운영자 요청) — 값 하나가 15분: 0 = 1시, 1 = 1시 15분, 2 = 1시 30분, 3 = 1시 45분, 4 = 2시 … 47 = 12시 45분 */
+const times = Array.from({ length: 48 }, (_, index) => index);
 const credited = new WeakSet();
 let state = newRound();
 let advanceTimer;
@@ -32,10 +33,13 @@ function button(label, callback, className) {
 
 function questionFor(used) {
   const previous = used.at(-1);
+  /* 바로 앞 문제와 분이 겹치지 않게 (정각·15분·30분·45분이 고루 나오게) */
   const time = randomQuestion(times.filter(value => !used.includes(value) &&
-    (previous === undefined || value % 2 !== previous % 2)));
-  const neighbor = (time + (Math.random() < .5 ? 2 : 22)) % 24;
-  const pool = [time, time ^ 1, neighbor];
+    (previous === undefined || value % 4 !== previous % 4)));
+  /* 보기: 정답 · 같은 시의 헷갈리는 분(15↔45, 정각↔30) · 한 시간 차이 (45분은 짧은 바늘이 다음 숫자 가까이라 다음 시로 읽기 쉬움) */
+  const otherMinute = time - time % 4 + (time % 4 + 2) % 4;
+  const neighbor = (time + (time % 4 === 3 || Math.random() < .5 ? 4 : 44)) % 48;
+  const pool = [time, otherMinute, neighbor];
   const choices = [];
   while (pool.length) choices.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
   return { time, choices, wrong: [], solved: false };
@@ -45,17 +49,18 @@ function newRound() {
   return { id: {}, used: [], score: 0, question: questionFor([]) };
 }
 
-function hour(value) { return Math.floor(value / 2) + 1; }
-function label(value) { return hour(value) + '시' + (value % 2 ? ' 30분' : ''); }
+function hour(value) { return Math.floor(value / 4) + 1; }
+function minute(value) { return value % 4 * 15; }
+function label(value) { return hour(value) + '시' + (minute(value) ? ' ' + minute(value) + '분' : ''); }
 
 function dial(value) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   const short = hour(value);
-  const half = value % 2 === 1;
+  const minutes = minute(value);
   svg.setAttribute('viewBox', '0 0 240 240');
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', (half ? '짧은 바늘은 ' + short + '와 ' + (short % 12 + 1) +
-    ' 사이, 긴 바늘은 6을 가리켜요.' : '짧은 바늘은 ' + short + ', 긴 바늘은 12를 가리켜요.'));
+  svg.setAttribute('aria-label', (minutes ? '짧은 바늘은 ' + short + '와 ' + (short % 12 + 1) + ' 사이, ' :
+    '짧은 바늘은 ' + short + ', ') + '긴 바늘은 ' + ['12를', '3을', '6을', '9를'][minutes / 15] + ' 가리켜요.');
   let face = '<circle cx="120" cy="120" r="111" class="clock-rim"/>';
   for (let number = 1; number <= 12; number++) {
     const angle = number * Math.PI / 6;
@@ -63,8 +68,8 @@ function dial(value) {
     const y = 120 - Math.cos(angle) * 83;
     face += `<text x="${x}" y="${y}">${number}</text>`;
   }
-  svg.innerHTML = face + `<line x1="120" y1="120" x2="120" y2="69" transform="rotate(${short * 30 + (half ? 15 : 0)} 120 120)" class="hour-hand"/>
-    <line x1="120" y1="120" x2="120" y2="46" transform="rotate(${half ? 180 : 0} 120 120)" class="minute-hand"/>
+  svg.innerHTML = face + `<line x1="120" y1="120" x2="120" y2="69" transform="rotate(${short * 30 + minutes / 2} 120 120)" class="hour-hand"/>
+    <line x1="120" y1="120" x2="120" y2="46" transform="rotate(${minutes * 6} 120 120)" class="minute-hand"/>
     <circle cx="120" cy="120" r="5" class="clock-pin"/>`;
   return svg;
 }
