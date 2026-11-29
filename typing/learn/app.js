@@ -51,10 +51,10 @@ function nextOrder() {
   if (navigation.index > 0) navigation.toStart();
   else toList();
 }
-function nextOrderButton(label) {
+function nextOrderButton(label, parent = app) {
   const next = button(label, nextOrder, true);
   next.classList.add('next-order');
-  app.append(next);
+  parent.append(next);
 }
 let lastOrderNumber = 100;
 
@@ -608,7 +608,7 @@ function shopScreen(shop) {
 
 /* 하루랑 보상 — 주문 하나를 끝낼 때마다 세트에 점수를 적고, 세 번째에 70점 이상이면 별 하나.
    같은 완료 화면이 다시 그려져도 한 번만 센다 (결과는 state.set 에 남겨 다시 그릴 때 같은 문장) */
-function rewardOnce() {
+function rewardOnce(parent = app) {
   if (!state.set) {
     if (kioskSet.id !== state.id) kioskSet = { id: state.id, scores: [] };
     kioskSet.scores.push(Math.max(0, 100 - orderMisses * 10));
@@ -627,18 +627,36 @@ function rewardOnce() {
   const text = star === null ? word + ' ' + done + ' / ' + SET + ' · ' + SET + '번 하면 별을 받아요'
     : star ? SET + '번 모두 했어요! 별을 받았어요'
     : SET + '번 모두 했어요! 실수를 줄이면 별을 받아요';
-  app.append(node('p', 'set-progress' + (star ? ' is-star' : ''), text));
+  parent.append(node('p', 'set-progress' + (star ? ' is-star' : ''), text));
 }
 
 function atmScreen(step, scene, values, choose) {
   const cardAction = step === 'card' || step === 'returnCard';
   const cashAction = step === 'takeCash' || (step === 'transaction' && values.deposit);
-  heading('ATM');
+  const title = node('h1', 'atm-screen-title', 'ATM');
+  title.tabIndex = -1;
+  app.append(title);
   const machine = node('section', 'atm-machine');
   machine.setAttribute('aria-label', '연습용 ATM');
+  const facade = photo('atm-machine', 'atm-machine-photo');
+  facade.width = 960;
+  facade.height = 1200;
+  facade.loading = 'eager';
+  machine.append(facade);
   const panel = node('section', 'atm-display');
   panel.setAttribute('aria-label', '거래 화면');
 
+  if (!scene) {
+    panel.append(node('p', 'atm-screen-message', atm.done));
+    rewardOnce(panel);
+    nextOrderButton('다음 문제', panel);
+    machine.append(panel);
+    app.append(machine);
+    return;
+  }
+  if (step === atm.start) {
+    panel.append(node('p', 'atm-screen-goal', state.goal));
+  }
   if (cardAction || cashAction) {
     const message = {
       card: '카드를 넣어 주세요.',
@@ -647,6 +665,11 @@ function atmScreen(step, scene, values, choose) {
       takeCash: '현금을 가져가세요.'
     }[step];
     panel.append(node('p', 'atm-screen-message', message));
+    if (step === atm.start) {
+      const replayProblem = button('문제 다시 듣기', readProblem);
+      replayProblem.classList.add('atm-screen-action');
+      panel.append(replayProblem);
+    }
   } else {
     panel.append(node('p', 'atm-screen-message', scene.prompt));
     const buttons = node('div', 'atm-screen-buttons');
@@ -660,33 +683,23 @@ function atmScreen(step, scene, values, choose) {
     }
     panel.append(buttons);
   }
-  feedbackLine(panel);
 
-  function slot(title, image, active) {
+  function slot(kind, title, active) {
     const option = scene.options[0];
     const control = button('', () => {
       if (active) choose(option);
       else miss('지금은 이곳을 사용할 차례가 아니에요. 거래 화면을 확인해 보세요.');
     });
-    control.classList.add('atm-slot');
-    control.append(node('strong', '', title));
-    if (active) {
-      control.classList.add('atm-slot-active');
-      control.append(photo(image), node('span', 'atm-slot-action', option.label));
-    } else {
-      const opening = node('span', 'atm-opening');
-      opening.setAttribute('aria-hidden', 'true');
-      control.append(opening);
-    }
+    control.classList.add('atm-slot', 'atm-slot-' + kind);
+    control.classList.toggle('atm-slot-active', active);
+    control.append(node('span', 'atm-slot-action', active ? option.label : title));
     return control;
   }
 
-  const slots = node('div', 'atm-slots');
-  slots.append(
-    slot('카드 투입구', step === 'returnCard' ? 'bank-12' : 'bank-9', cardAction),
-    slot('현금 투입·수령', step === 'takeCash' ? 'bank-11' : 'bank-10', cashAction)
-  );
-  machine.append(panel, slots);
+  machine.append(panel,
+    slot('card', '카드 투입구', cardAction),
+    slot('cash', '현금 투입·수령구', cashAction));
+  feedbackLine(panel);
   app.append(machine);
 }
 
@@ -694,17 +707,7 @@ function atmActivityScreen() {
   const { step, values } = state;
   const nextStep = atm.steps[step];
   if (!nextStep) {
-    heading('다 했어요!', atm.done, atm.name, 'cheer');
-    rewardOnce();
-    nextOrderButton('다음 문제');
-    const card = photo('bank-12');
-    card.alt = '돌려받은 카드';
-    group('scene', card);
-    if (!values.deposit) {
-      const cash = photo(notes[values.amount].image);
-      cash.alt = '받은 현금 ' + won(values.amount);
-      group('atm-pickup-cash', cash, node('p', '', cash.alt));
-    }
+    atmScreen(step, null, values);
     return;
   }
 
@@ -727,7 +730,7 @@ function render() {
   const { id, view } = state;
   app.classList.toggle('kiosk-session', usesOrderScreen && Boolean(shops[id]));
   app.classList.toggle('kiosk-order-screen', view === 'kiosk-order');
-  const showGoal = view === 'kiosk-order' || (id === 'atm' && state.step === atm.start);
+  const showGoal = view === 'kiosk-order';
   back.hidden = !navigation.hasPrevious && !area;
   home.hidden = view === 'home';
   replay.hidden = !showGoal;
