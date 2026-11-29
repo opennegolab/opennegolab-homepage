@@ -84,7 +84,7 @@ export const shops = {
     })() }
 };
 
-const action = (label, next, values) => ({ label, next, values });
+const action = (label, next, values, image) => ({ label, next, values, image });
 const step = (prompt, ...options) => ({ prompt, options });
 const amountLabel = amount => amount.toLocaleString('ko-KR') + '원';
 
@@ -96,10 +96,10 @@ export const atm = {
   steps: {
     card: step('', action('카드 넣기', 'choice')),
     choice: step('거래 종류',
-      action('입금하기', 'depositCash', { deposit: true }),
-      action('출금하기', 'amount', { deposit: false }),
-      action('잔액 조회', 'choice'),
-      action('거래 내역', 'choice')),
+      action('입금하기', 'depositCash', { deposit: true }, 'atm-menu-deposit'),
+      action('출금하기', 'amount', { deposit: false }, 'atm-menu-withdraw'),
+      action('잔액 조회', 'choice', undefined, 'atm-menu-balance'),
+      action('거래 내역', 'choice', undefined, 'atm-menu-history')),
     depositCash: step('입금 준비', action('현금 투입', 'amount')),
     amount: ({ deposit }) => step(deposit ? '넣을 지폐' : '출금 금액', ...[1000, 5000, 10000].map(amount =>
       action(amountLabel(amount), 'confirm', { amount }))),
