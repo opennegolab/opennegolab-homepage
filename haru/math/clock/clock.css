@@ -22,4 +22,5 @@
 .clock-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
 .clock-options button { padding-inline: .25rem; word-break: keep-all; }
 .clock-options .clock-correct { background: var(--haru-mint); border-color: var(--haru-green); }
+.clock-options .clock-wrong { background: #fff0e9; border-color: #a75f47; }
 .clock-app .controls { justify-content: center; }
