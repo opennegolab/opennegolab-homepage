@@ -286,8 +286,35 @@ function orderTotal(cart) {
 
 function finishPayment(method, tendered, change = 0) {
   changeShop(change ? 'change' : 'receive', {
-    payment: { method, tendered, change, orderNumber: ++lastOrderNumber }
+    payment: { method, tendered, change, orderNumber: ++lastOrderNumber,
+      changeChoices: change ? changeChoices(change, tendered - change) : [] }
   });
+}
+
+/* 거스름돈 보기 3개 — 정답, 주문 금액(낸 돈과 헷갈림), 천 원 차이. 한 번 정하면 다시 그려도 그대로 */
+function changeChoices(change, due) {
+  const others = [due, change + 1000, change - 1000, change + 2000]
+    .filter((value, index, list) => value > 0 && value !== change && list.indexOf(value) === index);
+  const picked = [change, ...others.slice(0, 2)];
+  for (let i = picked.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [picked[i], picked[j]] = [picked[j], picked[i]];
+  }
+  return picked;
+}
+
+/* 금액을 지폐 그림으로 (천 원보다 작은 나머지는 글자로) */
+function changePictures(amount) {
+  const box = node('span', 'change-notes');
+  let remaining = amount;
+  for (const value of [...noteValues].sort((a, b) => b - a)) {
+    while (remaining >= value) {
+      box.append(photo(notes[value].image));
+      remaining -= value;
+    }
+  }
+  if (remaining) box.append(node('span', 'change-coin', won(remaining)));
+  return box;
 }
 
 function kioskOrder(shop) {
@@ -414,18 +441,32 @@ function kioskTicket(cart, payment) {
 function paymentScreen(shop) {
   const { view, cart, payment } = state;
   const due = orderTotal(cart);
+  /* 거스름돈 받기 — 얼마를 받아야 하는지 아이가 골라 본다 (운영자 요청: 거스름돈 받기도 학습).
+     맞으면 ✓ 뒤 저절로 받기, 틀리면 ✕ + 안내(감점) 후 다시 고르기 */
   if (view === 'change') {
-    const prompt = won(payment.tendered) + '을 냈어요. 거스름돈 ' + won(payment.change) + '을 받아요.';
-    heading('거스름돈 받기', prompt, shop.name);
-    let remaining = payment.change;
-    const returned = node('div', 'pay-cash-summary');
-    for (const value of [...noteValues].reverse()) {
-      const count = Math.floor(remaining / value);
-      if (count) returned.append(node('span', '', won(value) + ' 지폐 ' + count + '장'));
-      remaining %= value;
-    }
-    app.append(returned);
-    group('single action', card('거스름돈 받기', 'bank-6', () => changeShop('receive')));
+    heading('거스름돈 받기', '거스름돈은 얼마일까요?', shop.name);
+    const sum = node('div', 'pay-cash-summary');
+    sum.append(node('span', '', '주문 금액 ' + won(due)), node('span', '', '낸 돈 ' + won(payment.tendered)));
+    app.append(sum);
+    const choices = payment.changeChoices?.length ? payment.changeChoices : changeChoices(payment.change, due);
+    const grid = group('grid change-choices', ...choices.map(amount => {
+      const option = button('', () => {
+        if (grid.classList.contains('is-done') || option.classList.contains('wrong')) return;
+        if (amount === payment.change) {
+          option.classList.add('right');
+          grid.classList.add('is-done');
+          feedback('');
+          setTimeout(() => { if (state.view === 'change') changeShop('receive'); }, 1200);
+        } else {
+          option.classList.add('wrong');
+          miss('낸 돈에서 주문 금액을 빼 보세요.');
+        }
+      });
+      option.classList.add('change-choice');
+      option.append(changePictures(amount), node('strong', '', won(amount)));
+      return option;
+    }));
+    feedbackLine();
     return;
   }
 

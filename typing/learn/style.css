@@ -190,6 +190,26 @@ html[data-haru] {
 .pay-cash-summary { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
 .pay-cash-summary span { padding: .5rem; background: var(--haru-mint); border-radius: var(--haru-radius); }
 .receipt-price { font-weight: 750; margin-left: auto; }
+/* 거스름돈 고르기 — 보기 3개 (지폐 그림 + 금액), 맞으면 ✓ 틀리면 ✕ */
+.change-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: .8rem; }
+.change-choice { position: relative; display: grid; align-content: space-between; justify-items: center; gap: .4rem; min-height: 6.5rem; padding: .6rem .4rem; border-radius: var(--haru-radius, 1rem); background: white; }
+.change-choice strong { font-size: clamp(1rem, 4vw, 1.25rem); font-weight: 850; }
+.change-notes { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .2rem; }
+.change-notes img { width: clamp(2.6rem, 11vw, 4rem); aspect-ratio: 2 / 1; object-fit: cover; border-radius: .25rem; }
+.change-coin { font-size: .8rem; font-weight: 800; color: var(--haru-muted, #526456); padding: .1rem .35rem; border-radius: 999px; background: #f1ece0; }
+.change-choice.right { border: 3px solid var(--green); background: #e6efdd; }
+.change-choice.wrong { border-color: #d98b8b; background: #fff0ee; animation: change-shake .4s; }
+.change-choice.right::after, .change-choice.wrong::after { position: absolute; top: -.6rem; right: -.4rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.05rem; font-weight: 900; line-height: 1; color: white; box-shadow: 0 3px 8px -3px rgba(0,0,0,.35); }
+.change-choice.right::after { content: "✓"; background: var(--green); }
+.change-choice.wrong::after { content: "✕"; background: #d0605a; }
+@keyframes change-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .change-choice.wrong { animation: none; } }
+@media (max-width: 380px) { .change-choices { gap: .4rem; } .change-choice { padding-inline: .2rem; } }
+@media (orientation: landscape) and (max-height: 540px) {
+  .change-choices { margin-top: .4rem; }
+  .change-choice { min-height: 0; padding: .35rem .3rem; gap: .2rem; }
+  .change-notes img { width: 2.2rem; }
+}
 .pay-notes .photo-card img { object-fit: contain; background: #f4f1e8; }
 
 .kiosk-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, 32%); gap: 1rem; align-items: start; }
