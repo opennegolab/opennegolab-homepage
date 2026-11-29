@@ -107,9 +107,9 @@ export const atm = {
       (deposit ? '입금 금액 ' : '출금 금액 ') + amountLabel(amount), action('거래 확인', 'result')),
     result: ({ deposit, amount }) => step(
       amountLabel(amount) + (deposit ? ' 입금했어요.' : ' 출금했어요.'), action('결과 확인', 'returnCard')),
-    /* 카드(출금은 현금까지) 받으면 바로 끝 화면 — '다음 문제' 버튼 ('ATM에서 나오기' 단계는 없앰, 운영자 요청) */
-    returnCard: ({ deposit }) => step('거래 완료', action('카드 받기', deposit ? 'done' : 'takeCash')),
-    takeCash: step('출금 거래 완료', action('현금 받기', 'done'))
+    /* 카드를 받으면 바로 끝 화면 — '다음 문제' 버튼 ('ATM에서 나오기'·'출금 거래 완료' 단계는 없앰, 운영자 요청.
+       출금한 돈은 금액 화면에서 현금 수령구를 누를 때 받는다) */
+    returnCard: () => step('거래 완료', action('카드 받기', 'done'))
   }
 };
 
