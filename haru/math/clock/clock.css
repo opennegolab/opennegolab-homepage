@@ -1,0 +1,25 @@
+.clock-app { max-width: 42rem; text-align: center; }
+.clock-app h1 { font-size: clamp(1.45rem, 4vw, 2.2rem); }
+.clock-progress { margin: .45rem 0; color: var(--haru-muted); font-weight: 750; }
+.clock-prompt { margin: .35rem 0; font-size: clamp(1.05rem, 3vw, 1.35rem); font-weight: 800; }
+#clock-quiz svg {
+  display: block;
+  width: min(100%, clamp(11rem, 38svh, 19rem));
+  margin: .4rem auto .65rem;
+}
+.clock-rim { fill: #fffdf6; stroke: var(--haru-green); stroke-width: 9; }
+#clock-quiz svg text {
+  fill: var(--haru-ink);
+  font-size: 19px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.hour-hand, .minute-hand { stroke-linecap: round; }
+.hour-hand { stroke: #27362e; stroke-width: 9; }
+.minute-hand { stroke: #a24d20; stroke-width: 6; }
+.clock-pin { fill: #27362e; }
+.clock-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.clock-options button { padding-inline: .25rem; word-break: keep-all; }
+.clock-options .clock-correct { background: var(--haru-mint); border-color: var(--haru-green); }
+.clock-app .controls { justify-content: center; }
