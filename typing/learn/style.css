@@ -369,6 +369,16 @@ html[data-haru] {
 .atm-display .problem-feedback:empty { display: none; }
 .atm-display .problem-feedback { color: #a14a3c; }
 .atm-screen-message, .atm-display .problem-feedback, .atm-task .atm-screen-goal { text-wrap: balance; }   /* 마지막 줄에 낱말 하나만 남지 않게 */
+/* '어서 오세요' 화면 — 쓸 수 있는 거래 4가지와 날짜 */
+.atm-welcome { display: grid; gap: .7rem; width: 100%; }
+.atm-welcome-services { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.atm-welcome-services li { display: grid; justify-items: center; gap: .25rem; font-size: clamp(.72rem, 3.3cqw, .9rem); font-weight: 750; color: var(--haru-muted, #526456); word-break: keep-all; }
+.atm-welcome-services img { width: 100%; max-width: 4.6rem; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid #d6dfd3; background: #f5f1e9; }
+.atm-welcome-date { margin: 0; padding-top: .5rem; border-top: 1px solid #d6dfd3; font-size: clamp(.78rem, 3.4cqw, .92rem); color: var(--haru-muted, #526456); font-variant-numeric: tabular-nums; }
+/* 입금 금액 — 고른 금액 표시 */
+.atm-screen-action.is-picked { color: white; background: var(--green); box-shadow: none; }
+.atm-screen-action.is-picked img { background: white; border-radius: .4rem; }
+
 /* 거래 완료 — 종이 입금증·명세표 */
 .atm-receipt {
   width: min(100%, 17rem); display: grid; gap: .45rem; padding: .8rem .9rem 1rem;
@@ -420,7 +430,9 @@ html[data-haru] {
   .atm-receipt-title { font-size: .95rem; padding-bottom: .2rem; }
   .atm-receipt-rows div { font-size: .82rem; }
   .atm-receipt small { display: none; }
-  .atm-display:has(.atm-receipt) .atm-screen-message { display: none; }   /* 가로에서는 입금증 제목으로 충분 */
+  .atm-display:has(.atm-receipt) .atm-screen-message { display: none; }
+  .atm-welcome { gap: .4rem; }
+  .atm-welcome-services img { max-width: 2.8rem; }   /* 가로에서는 입금증 제목으로 충분 */
   .atm-done-mark { width: 2.4rem; height: 2.4rem; font-size: 1.3rem; }
   .atm-display.is-done { gap: .35rem; }
   .atm-screen-buttons { gap: .35rem; }

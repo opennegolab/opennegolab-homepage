@@ -1,6 +1,6 @@
 import { selectionCounter } from '/haru/selection-count.js?v=1';
 import { screenHistory } from '/haru/navigation.js?v=2';
-import { atm, atmProblems, places, shopProblems, shops } from './content.js?v=20';
+import { atm, atmProblems, places, shopProblems, shops } from './content.js?v=21';
 import { showSpeechHelp, speak, stopSpeech } from './speech.js?v=2';
 import { randomQuestion } from '/haru/questions.js?v=1';
 import { notes, values as noteValues, total, won } from '/haru/money/currency.js?v=1';
@@ -632,7 +632,10 @@ function rewardOnce(parent = app) {
 
 function atmScreen(step, scene, choose) {
   const cardAction = step === 'card' || step === 'returnCard';
-  const cashAction = step === 'takeCash' || step === 'depositCash';
+  /* 입금 금액 화면: 금액을 고른 뒤 같은 화면 아래의 현금 투입구를 누른다 */
+  const depositPick = step === 'amount' && Boolean(state.values?.deposit);
+  const cashAction = step === 'takeCash' || depositPick;
+  let picked = null;
   const title = node('h1', 'atm-screen-title', 'ATM');
   title.tabIndex = -1;
   app.append(title);
@@ -657,14 +660,26 @@ function atmScreen(step, scene, choose) {
   }
   /* 처음 화면은 안내 없이 '어서 오세요' — 무엇을 먼저 할지는 아이가 고른다 */
   panel.append(node('p', 'atm-screen-message', scene.prompt || (step === atm.start ? '어서 오세요' : '')));
+  if (step === atm.start) panel.append(atmWelcome());
   /* 거래 완료 — 입금증(출금은 거래 명세표)처럼 거래 내용을 보여 준다 */
   if (step === 'returnCard') panel.append(atmReceipt(state.values));
-  if (!cardAction && !cashAction) {
+  if (!cardAction && (!cashAction || depositPick)) {
     const buttons = node('div', step === 'choice' ? 'atm-screen-buttons atm-service-menu' : 'atm-screen-buttons');
     for (const option of scene.options) {
       const image = option.image ?? notes[option.values?.amount]?.image;
-      const action = () => choose(option);
+      const action = () => {
+        if (!depositPick) { choose(option); return; }
+        if (option.values.amount !== state.target.amount) { miss('문제에 나온 금액을 다시 확인하고 골라 보세요.'); return; }
+        /* 맞는 금액 — 고른 표시만 하고, 현금 투입구를 누르면 다음으로 */
+        picked = option;
+        feedback('');
+        for (const other of buttons.children) {
+          other.classList.toggle('is-picked', other === control);
+          other.setAttribute('aria-pressed', String(other === control));
+        }
+      };
       const control = image ? card(option.label, image, action) : button(option.label, action);
+      if (depositPick) control.setAttribute('aria-pressed', 'false');
       control.classList.add('atm-screen-action');
       buttons.append(control);
     }
@@ -674,11 +689,14 @@ function atmScreen(step, scene, choose) {
   function slot(title, image, active) {
     const option = scene.options[0];
     const control = card(title, image, () => {
-      if (active) choose(option);
+      if (active && depositPick) {
+        if (picked) choose(picked);
+        else miss('넣을 금액을 먼저 골라 주세요.');
+      } else if (active) choose(option);
       else {
         const hints = {
           card: 'ATM은 먼저 내 계좌를 확인해야 해요.',
-          depositCash: '돈은 어디에 넣을까요?',
+          amount: depositPick ? '돈은 어디에 넣을까요?' : undefined,
           returnCard: '거래가 끝났어요. 아직 챙기지 않은 것이 있는지 살펴보세요.',
           takeCash: '카드는 챙겼어요. 출금한 돈은 어디에서 받을까요?'
         };
@@ -696,6 +714,25 @@ function atmScreen(step, scene, choose) {
     slot('현금 투입·수령구', 'bank-11', cashAction));
   machine.append(slots);
   app.append(task, machine);
+}
+
+/* '어서 오세요' 화면 — 쓸 수 있는 거래와 날짜를 보여 준다 (누르는 버튼이 아님, 무엇부터 할지는 알려 주지 않는다) */
+function atmWelcome() {
+  const box = node('div', 'atm-welcome');
+  const services = node('ul', 'atm-welcome-services');
+  services.setAttribute('aria-label', '이용할 수 있는 거래');
+  for (const [label, image] of [['입금', 'atm-menu-deposit'], ['출금', 'atm-menu-withdraw'], ['잔액 조회', 'atm-menu-balance'], ['거래 내역', 'atm-menu-history']]) {
+    const item = node('li');
+    item.append(photo(image), node('span', '', label));
+    services.append(item);
+  }
+  const now = new Date();
+  const two = n => String(n).padStart(2, '0');
+  const date = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + '일월화수목금토'[now.getDay()] + ') ' + two(now.getHours()) + ':' + two(now.getMinutes());
+  box.append(services, node('p', 'atm-welcome-date', date));
+  /* 화면을 눌러도 거래는 시작되지 않는다 — 점수는 깎지 않고 안내만 */
+  box.addEventListener('click', () => feedback('ATM은 먼저 내 계좌를 확인해야 해요.'));
+  return box;
 }
 
 function atmReceipt({ deposit, amount }) {
