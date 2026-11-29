@@ -709,8 +709,7 @@ function atmScreen(step, scene, choose) {
   feedbackLine(panel);
   const slots = node('div', 'atm-slots');
   slots.append(
-    slot('카드 투입구', 'bank-9', cardAction),
-    slot('현금 투입·수령구', 'bank-11', cashAction));
+    ...atmSlots(step, state.target?.deposit).map(([title, image, active]) => slot(title, image, active)));
   machine.append(slots);
   /* 이용 순서 안내는 첫 화면('어서 오세요')에서만 (운영자 요청) */
   if (step === atm.start) app.append(task, atmGuide(state.target?.deposit), machine);
@@ -735,6 +734,19 @@ function atmGuide(deposit) {
   }
   guide.append(node('p', 'atm-guide-title', '이용 순서'), steps);
   return guide;
+}
+
+/* 투입구 두 칸의 이름·사진을 지금 할 일의 때에 맞춘다 (운영자 요청: 카드를 넣을 때와 뺄 때가 다르다)
+   카드: 처음엔 '카드 넣기'(넣는 사진), 거래 중엔 '카드 투입구'(카드는 기계 안), 거래가 끝나면 '카드 받기'(빼는 사진)
+   현금: 금액 화면에서 입금은 '현금 넣기'(넣는 사진), 출금은 '현금 받기'(나오는 사진), 그 밖엔 '현금 투입·수령구' */
+function atmSlots(step, deposit) {
+  const card = step === 'card' ? ['카드 넣기', 'bank-9', true]
+    : step === 'returnCard' ? ['카드 받기', 'bank-12', true]
+    : ['카드 투입구', 'bank-9', false];
+  const cashImage = deposit ? 'bank-10' : 'bank-11';
+  const cash = step === 'amount' ? [deposit ? '현금 넣기' : '현금 받기', cashImage, true]
+    : ['현금 투입·수령구', cashImage, false];
+  return [card, cash];
 }
 
 /* '어서 오세요' 화면의 날짜·시각 */
