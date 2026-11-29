@@ -102,11 +102,8 @@ export const atm = {
       action('거래 내역', 'choice', undefined, 'atm-menu-history')),
     /* 입금·출금: 금액을 고른 뒤 아래 현금 투입·수령구를 누른다 — 같은 화면에서 ('입금 준비'·'넣어 주세요' 화면은 없앰, 운영자 요청) */
     amount: ({ deposit }) => step(deposit ? '넣을 금액' : '출금 금액', ...[1000, 5000, 10000].map(amount =>
-      action(amountLabel(amount), 'confirm', { amount }))),
-    confirm: ({ deposit, amount }) => step(
-      (deposit ? '입금 금액 ' : '출금 금액 ') + amountLabel(amount), action('거래 확인', 'result')),
-    result: ({ deposit, amount }) => step(
-      amountLabel(amount) + (deposit ? ' 입금했어요.' : ' 출금했어요.'), action('결과 확인', 'returnCard')),
+      action(amountLabel(amount), 'returnCard', { amount }))),
+    /* 투입·수령구를 누르면 바로 거래 완료(입금증·거래 명세표) — '거래 확인'·'결과 확인' 단계는 없앰 (운영자 요청) */
     /* 카드를 받으면 바로 끝 화면 — '다음 문제' 버튼 ('ATM에서 나오기'·'출금 거래 완료' 단계는 없앰, 운영자 요청.
        출금한 돈은 금액 화면에서 현금 수령구를 누를 때 받는다) */
     returnCard: () => step('거래 완료', action('카드 받기', 'done'))
