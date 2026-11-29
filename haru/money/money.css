@@ -19,6 +19,7 @@
 .change-tag, .change-paid { flex: 1 1 0; max-width: 260px; display: grid; justify-items: center; align-content: center; gap: .25rem; padding: .8rem; border-radius: 1rem; background: white; border: 2px solid var(--haru-line, #dce3d4); text-align: center; }
 .change-tag { border-style: dashed; border-color: #e3c37a; background: #fffbea; }
 .change-tag small, .change-paid small { font-weight: 800; color: var(--haru-muted, #526456); }
+.change-goods { width: clamp(64px, 18vw, 96px); aspect-ratio: 1; object-fit: contain; border-radius: .7rem; background: white; }
 .change-tag strong { font-size: clamp(1.05rem, 3vw, 1.35rem); word-break: keep-all; }
 .change-tag b, .change-paid b { font-size: clamp(1.15rem, 3.4vw, 1.5rem); color: #8a5e06; }
 .change-paid img { width: min(100%, 160px); aspect-ratio: 2 / 1; object-fit: contain; }
@@ -65,6 +66,7 @@
   .change-scene { margin-bottom: .5rem; gap: .4rem; }
   .change-tag, .change-paid { padding: .4rem .6rem; gap: .1rem; }
   .change-paid img { width: 110px; }
+  .change-goods { width: 52px; }
   .money-change .money-pictures { min-height: 0; }
   .money-change .money-pictures img { width: min(30%, 70px); }
   .money-compare { max-width: 620px; }

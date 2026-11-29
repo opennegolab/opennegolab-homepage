@@ -21,7 +21,20 @@ const sections = {
 };
 
 /* 거스름돈 문제 — 물건값과 낸 돈을 그때그때 정한다 (천 원 단위, 거스름돈은 지폐로 보여 줄 수 있게) */
-const goods = ['공책', '연필 세트', '우유', '빵', '과자', '주스', '아이스크림', '색연필', '김밥', '장난감 자동차'];
+/* 물건 이름과 사진 — 새 사진 4장은 haru/money/assets, 나머지는 키오스크 사진을 같이 쓴다 (PR #48) */
+const goodsImage = {
+  '공책': '/typing/learn/images/stationery-3.webp',
+  '연필 세트': '/haru/money/assets/pencil-set.webp',
+  '우유': '/haru/money/assets/milk.webp',
+  '빵': '/haru/money/assets/bread.webp',
+  '과자': '/typing/learn/images/cafe-10.webp',
+  '주스': '/typing/learn/images/cafe-2.webp',
+  '아이스크림': '/typing/learn/images/cafe-8.webp',
+  '색연필': '/typing/learn/images/stationery-4.webp',
+  '김밥': '/typing/learn/images/food-10.webp',
+  '장난감 자동차': '/haru/money/assets/toy-car.webp'
+};
+const goods = Object.keys(goodsImage);
 function changeQuestion(previous) {
   for (;;) {
     const paid = Math.random() < .4 ? 5000 : 10000;
@@ -279,7 +292,14 @@ function showChange() {
   heading(sections.change[0], prompt);
   const scene = element('div', '', 'change-scene');
   const tag = element('div', '', 'change-tag');
-  tag.append(element('small', '산 물건'), element('strong', item), element('b', won(price)));
+  /* 산 물건 — 이름 위에 사진을 작게 (사진이 없으면 이름만) */
+  const goodsPhoto = document.createElement('img');
+  goodsPhoto.className = 'change-goods';
+  goodsPhoto.src = goodsImage[item];
+  goodsPhoto.alt = '';
+  goodsPhoto.decoding = 'async';
+  goodsPhoto.addEventListener('error', () => goodsPhoto.remove());
+  tag.append(element('small', '산 물건'), goodsPhoto, element('strong', item), element('b', won(price)));
   const pay = element('div', '', 'change-paid');
   pay.append(element('small', '낸 돈'), picture(paid), element('b', won(paid)));
   scene.append(tag, element('span', '−', 'change-minus'), pay);
