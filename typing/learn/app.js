@@ -1,6 +1,6 @@
 import { selectionCounter } from '/haru/selection-count.js?v=1';
 import { screenHistory } from '/haru/navigation.js?v=2';
-import { atm, atmProblems, places, shopProblems, shops } from './content.js?v=16';
+import { atm, atmProblems, places, shopProblems, shops } from './content.js?v=17';
 import { showSpeechHelp, speak, stopSpeech } from './speech.js?v=2';
 import { randomQuestion } from '/haru/questions.js?v=1';
 import { notes, values as noteValues, total, won } from '/haru/money/currency.js?v=1';
@@ -630,15 +630,15 @@ function rewardOnce(parent = app) {
   parent.append(node('p', 'set-progress' + (star ? ' is-star' : ''), text));
 }
 
-function atmScreen(step, scene, values, choose) {
+function atmScreen(step, scene, choose) {
   const cardAction = step === 'card' || step === 'returnCard';
-  const cashAction = step === 'takeCash' || (step === 'transaction' && values.deposit);
+  const cashAction = step === 'takeCash' || step === 'depositCash';
   const title = node('h1', 'atm-screen-title', 'ATM');
   title.tabIndex = -1;
   app.append(title);
   const machine = node('section', 'atm-machine');
   machine.setAttribute('aria-label', '연습용 ATM');
-  const facade = photo('atm-machine', 'atm-machine-photo');
+  const facade = photo('atm-machine-warm', 'atm-machine-photo');
   facade.width = 960;
   facade.height = 1200;
   facade.loading = 'eager';
@@ -657,25 +657,15 @@ function atmScreen(step, scene, values, choose) {
   if (step === atm.start) {
     panel.append(node('p', 'atm-screen-goal', state.goal));
   }
-  if (cardAction || cashAction) {
-    const message = {
-      card: '카드를 넣어 주세요.',
-      returnCard: '카드를 가져가세요.',
-      transaction: '현금을 넣어 주세요.',
-      takeCash: '현금을 가져가세요.'
-    }[step];
-    panel.append(node('p', 'atm-screen-message', message));
-    if (step === atm.start) {
-      const replayProblem = button('문제 다시 듣기', readProblem);
-      replayProblem.classList.add('atm-screen-action');
-      panel.append(replayProblem);
-    }
-  } else {
-    panel.append(node('p', 'atm-screen-message', scene.prompt));
-    const buttons = node('div', 'atm-screen-buttons');
+  if (scene.prompt) panel.append(node('p', 'atm-screen-message', scene.prompt));
+  if (step === atm.start) {
+    const replayProblem = button('문제 다시 듣기', readProblem);
+    replayProblem.classList.add('atm-screen-action');
+    panel.append(replayProblem);
+  } else if (!cardAction && !cashAction) {
+    const buttons = node('div', step === 'choice' ? 'atm-screen-buttons atm-service-menu' : 'atm-screen-buttons');
     for (const option of scene.options) {
-      const image = step === 'choice' ? (option.values.deposit ? 'bank-10' : 'bank-11') :
-        notes[option.values?.amount]?.image;
+      const image = notes[option.values?.amount]?.image;
       const action = () => choose(option);
       const control = image ? card(option.label, image, action) : button(option.label, action);
       control.classList.add('atm-screen-action');
@@ -688,11 +678,18 @@ function atmScreen(step, scene, values, choose) {
     const option = scene.options[0];
     const control = button('', () => {
       if (active) choose(option);
-      else miss('지금은 이곳을 사용할 차례가 아니에요. 거래 화면을 확인해 보세요.');
+      else {
+        const hints = {
+          card: 'ATM은 먼저 내 계좌를 확인해야 해요.',
+          depositCash: '입금은 돈을 기기에 넣는 일이에요.',
+          returnCard: '거래가 끝났어요. 아직 챙기지 않은 것이 있는지 살펴보세요.',
+          takeCash: '카드는 챙겼어요. 출금한 돈은 어디에서 받을까요?'
+        };
+        miss(hints[step] ?? '거래 화면에서 할 일을 먼저 확인해 보세요.');
+      }
     });
     control.classList.add('atm-slot', 'atm-slot-' + kind);
-    control.classList.toggle('atm-slot-active', active);
-    control.append(node('span', 'atm-slot-action', active ? option.label : title));
+    control.append(node('span', 'atm-slot-action', title));
     return control;
   }
 
@@ -707,14 +704,15 @@ function atmActivityScreen() {
   const { step, values } = state;
   const nextStep = atm.steps[step];
   if (!nextStep) {
-    atmScreen(step, null, values);
+    atmScreen(step, null);
     return;
   }
 
   const scene = typeof nextStep === 'function' ? nextStep(values) : nextStep;
-  atmScreen(step, scene, values, option => {
-    if (step === 'choice' && option.values.deposit !== state.target.deposit) {
-      miss('문제에서 돈을 넣으라고 했나요, 꺼내라고 했나요? 다시 골라 보세요.');
+  atmScreen(step, scene, option => {
+    if (step === 'choice' && option.values?.deposit !== state.target.deposit) {
+      miss(option.values ? '돈을 넣는 일인지, 꺼내는 일인지 생각해 보세요.' :
+        '돈이 오가는 거래를 골라 보세요.');
       return;
     }
     if (step === 'amount' && option.values.amount !== state.target.amount) {
