@@ -94,21 +94,22 @@ export const atm = {
   start: 'card',
   done: 'ATM 이용을 마쳤어요.',
   steps: {
-    card: step('카드를 넣어 주세요.', action('카드 넣기', 'choice')),
-    choice: step('돈을 넣을까요, 꺼낼까요?',
-      action('입금하기', 'amount', { deposit: true }),
-      action('출금하기', 'amount', { deposit: false })),
-    amount: step('연습할 금액을 골라요.', ...[1000, 5000, 10000].map(amount =>
-      action(amountLabel(amount), 'transaction', { amount }))),
-    transaction: ({ deposit, amount }) => step(amountLabel(amount) + (deposit ? ' 입금해 주세요.' : ' 출금해 주세요.'),
-      action(deposit ? '돈 넣기' : '출금 요청하기', 'confirm')),
+    card: step('', action('카드 넣기', 'choice')),
+    choice: step('거래 종류',
+      action('입금하기', 'depositCash', { deposit: true }),
+      action('출금하기', 'amount', { deposit: false }),
+      action('잔액 조회', 'choice'),
+      action('거래 내역', 'choice')),
+    depositCash: step('입금 준비', action('현금 투입', 'amount')),
+    amount: ({ deposit }) => step(deposit ? '넣을 지폐' : '출금 금액', ...[1000, 5000, 10000].map(amount =>
+      action(amountLabel(amount), 'confirm', { amount }))),
     confirm: ({ deposit, amount }) => step(
       (deposit ? '입금 금액 ' : '출금 금액 ') + amountLabel(amount), action('거래 확인', 'result')),
-    result: ({ deposit, amount }) => step(amountLabel(amount) + (deposit ? ' 입금했어요.' : ' 출금했어요.'),
-      action('결과 확인', 'returnCard')),
-    returnCard: ({ deposit }) => step('카드를 챙겨요.', action('카드 받기', deposit ? 'leave' : 'takeCash')),
-    takeCash: step('현금 수령구가 열렸어요.', action('현금 받기', 'leave')),
-    leave: step('받은 물건을 챙기고 나와요.', action('ATM에서 나오기', 'done'))
+    result: ({ deposit, amount }) => step(
+      amountLabel(amount) + (deposit ? ' 입금했어요.' : ' 출금했어요.'), action('결과 확인', 'returnCard')),
+    returnCard: ({ deposit }) => step('거래 완료', action('카드 받기', deposit ? 'leave' : 'takeCash')),
+    takeCash: step('출금 거래 완료', action('현금 받기', 'leave')),
+    leave: step('이용을 마쳤어요.', action('ATM에서 나오기', 'done'))
   }
 };
 

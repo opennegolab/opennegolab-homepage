@@ -313,6 +313,7 @@ html[data-haru] {
 .atm-screen-buttons {
   display: flex; width: 100%; justify-content: center; gap: .25rem;
 }
+.atm-service-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .atm-screen-action { color: var(--green); border-color: var(--green); background: #eaf3eb; padding-inline: .35rem; font-size: clamp(.8rem, 3.5cqw, 1rem); }
 .atm-screen-action.photo-card { flex: 1; justify-content: center; max-width: 8rem; }
 .atm-screen-action.photo-card img { height: clamp(1.1rem, 9cqw, 2.6rem); aspect-ratio: auto; object-fit: contain; background: transparent; }
@@ -340,12 +341,6 @@ html[data-haru] {
   font-weight: 800;
   white-space: nowrap;
 }
-.atm-slot-active {
-  border: 3px solid #edff83;
-  box-shadow: 0 0 .5rem #c3ed63;
-  background: #45632b30;
-}
-.atm-slot-active .atm-slot-action { background: #edff83; color: #1c300b; }
 .atm-screen-goal, .atm-display .problem-feedback, .atm-display .set-progress {
   margin: 0 0 .25rem;
   font-size: clamp(.75rem, 3.2cqw, .95rem);
