@@ -1,6 +1,6 @@
 import { screenHistory } from '/haru/navigation.js?v=1';
 import { randomQuestion } from '/haru/questions.js?v=1';
-import { showSpeechHelp, speak, stopSpeech } from '/typing/learn/speech.js?v=2';
+import { stopSpeech } from '/typing/learn/speech.js?v=2';
 
 const quiz = document.querySelector('#clock-quiz');
 const title = document.querySelector('#clock-title');
@@ -123,13 +123,10 @@ function draw(focus = false) {
       styleAnswer(option, value, question);
       options.append(option);
     }
-    quiz.append(progress, node('p', prompt, 'clock-prompt'), dial(question.time), options,
-      status, node('div', '', 'controls'));
-    quiz.lastElementChild.append(button('문제 듣기', () => {
-      voiceStatus.hidden = true;
-      speak(prompt, () => showSpeechHelp(voiceStatus));
-    }));
+    /* '문제 듣기' 버튼은 없앰 (운영자 요청) */
+    quiz.append(progress, node('p', prompt, 'clock-prompt'), dial(question.time), options, status);
     if (question.advanced) {
+      quiz.append(node('div', '', 'controls'));
       quiz.lastElementChild.append(button(state.used.length + 1 === roundLength ? '결과 보기' : '다음 문제',
         () => history.forward(), 'primary'));
     } else if (question.selected !== null) {
