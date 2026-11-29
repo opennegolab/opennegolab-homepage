@@ -8,7 +8,7 @@ const back = document.querySelector('#clock-back');
 const voiceStatus = document.querySelector('#voice-status');
 const prompt = '시계는 몇 시를 가리키나요?';
 const roundLength = 10;
-const feedbackTime = 1800;
+const feedbackTime = 1500;   /* 맞힌 뒤 저절로 다음 문제 (비교하기·돈 계산과 같음) */
 const times = Array.from({ length: 24 }, (_, index) => index);
 const credited = new WeakSet();
 let state = newRound();
@@ -42,7 +42,7 @@ function questionFor(used) {
   const pool = [time, time ^ 1, neighbor];
   const choices = [];
   while (pool.length) choices.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-  return { time, choices, selected: null, feedback: '' };
+  return { time, choices, wrong: [], solved: false };
 }
 
 function newRound() {
@@ -104,21 +104,22 @@ function draw(focus = false) {
   } else {
     const progress = node('p', (state.used.length + 1) + ' / ' + roundLength + ' 문제', 'clock-progress');
     const options = node('div', '', 'clock-options');
-    const status = node('p', question.feedback, 'problem-feedback');
+    /* 정답 여부만 표시 (운영자 요청) — 맞으면 ✓ 뒤 저절로 다음 문제, 틀리면 그 보기에 ✕ 하고 다시 고르기. 문장 없음.
+       '한 번에 맞힌 문제'는 처음 고른 것이 맞았을 때만 센다 */
+    const status = node('p', '', 'visually-hidden');
     status.setAttribute('role', 'status');
     for (const value of question.choices) {
       const option = button(label(value), () => {
-        if (state.question.selected !== null) return;
-        const correct = value === question.time;
-        const feedback = correct ? '맞아요. ' + label(value) + '이에요.' :
-          '정답은 ' + label(question.time) + '예요. 긴 바늘을 확인해 보세요.';
-        state = { ...state, score: state.score + Number(correct),
-          question: { ...question, selected: value, feedback } };
+        const current = state.question;
+        if (current.solved || current.wrong.includes(value)) return;
+        const correct = value === current.time;
+        state = { ...state, score: state.score + Number(correct && !current.wrong.length),
+          question: correct ? { ...current, solved: true } : { ...current, wrong: [...current.wrong, value] } };
         for (const [index, choice] of [...options.children].entries()) {
-          styleAnswer(choice, question.choices[index], state.question);
+          styleAnswer(choice, current.choices[index], state.question);
         }
-        status.textContent = feedback;
-        advanceTimer = setTimeout(advance, feedbackTime);
+        status.textContent = correct ? '정답' : '오답';
+        if (correct) advanceTimer = setTimeout(advance, feedbackTime);
       });
       styleAnswer(option, value, question);
       options.append(option);
@@ -129,7 +130,7 @@ function draw(focus = false) {
       quiz.append(node('div', '', 'controls'));
       quiz.lastElementChild.append(button(state.used.length + 1 === roundLength ? '결과 보기' : '다음 문제',
         () => history.forward(), 'primary'));
-    } else if (question.selected !== null) {
+    } else if (question.solved) {
       advanceTimer = setTimeout(advance, feedbackTime);
     }
   }
@@ -137,10 +138,10 @@ function draw(focus = false) {
 }
 
 function styleAnswer(option, value, question) {
-  const answered = question.selected !== null;
-  option.disabled = answered;
-  option.classList.toggle('clock-correct', answered && value === question.time);
-  option.classList.toggle('clock-wrong', value === question.selected && value !== question.time);
+  const wrong = question.wrong.includes(value);
+  option.disabled = question.solved || wrong;
+  option.classList.toggle('clock-correct', question.solved && value === question.time);
+  option.classList.toggle('clock-wrong', wrong);
 }
 
 draw();

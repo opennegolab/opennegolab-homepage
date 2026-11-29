@@ -21,6 +21,19 @@
 .clock-pin { fill: #27362e; }
 .clock-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
 .clock-options button { padding-inline: .25rem; word-break: keep-all; }
-.clock-options .clock-correct { background: var(--haru-mint); border-color: var(--haru-green); }
-.clock-options .clock-wrong { background: #fff0e9; border-color: #a75f47; }
+/* 정답 여부만 — 맞으면 초록 ✓, 틀리면 빨간 ✕와 흔들림 (비교하기·돈 계산과 같은 모양) */
+.clock-options button { position: relative; }
+.clock-options button:disabled { opacity: 1; color: inherit; cursor: default; }
+.clock-options .clock-correct { background: var(--haru-mint, #e6efdd); border: 3px solid var(--haru-green, #24543c); }
+.clock-options .clock-wrong { background: #fff0ee; border-color: #d98b8b; animation: clock-shake .4s; }
+.clock-options .clock-correct::after, .clock-options .clock-wrong::after {
+  position: absolute; top: -.7rem; right: -.4rem; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.05rem; font-weight: 900; line-height: 1; color: white;
+  box-shadow: 0 3px 8px -3px rgba(0,0,0,.35);
+}
+.clock-options .clock-correct::after { content: "✓"; background: var(--haru-green, #24543c); }
+.clock-options .clock-wrong::after { content: "✕"; background: #d0605a; }
+@keyframes clock-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .clock-options .clock-wrong { animation: none; } }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .clock-app .controls { justify-content: center; }
