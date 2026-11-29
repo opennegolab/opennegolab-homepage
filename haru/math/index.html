@@ -18,9 +18,14 @@
   <link rel="stylesheet" href="/haru/brand.css?v=6">
   <link rel="stylesheet" href="/typing/learn/style.css?v=46">
   <style>
-    #math-menu { max-width: 960px; }
+    #math-menu { max-width: 780px; }
     .math-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .math-menu .photo-card img { aspect-ratio: 16 / 9; object-fit: cover; }
+    .math-menu .photo-card img {
+      height: clamp(66px, 17vw, 132px);
+      aspect-ratio: auto;
+      object-fit: contain;
+      background: var(--haru-cream);
+    }
     .math-menu .card-copy { gap: .15rem; }
     .math-menu .card-copy strong { font-size: clamp(1.05rem, 2.6vw, 1.3rem); }
     .math-menu .card-copy small { font-size: clamp(.85rem, 2vw, 1rem); word-break: keep-all; }
