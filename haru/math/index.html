@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <script src="/haru/external-browser.js?v=2"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="하루와 함께 덧셈·뺄셈, 비교하기, 돈 계산을 연습해요.">
+  <meta name="description" content="하루와 함께 덧셈·뺄셈, 비교하기, 돈 계산, 시계 읽기를 연습해요.">
   <link rel="canonical" href="https://www.opennegolab.com/haru/math">
   <meta property="og:type" content="website">
   <meta property="og:title" content="수학 | 하루랑">
-  <meta property="og:description" content="덧셈·뺄셈, 비교하기, 돈 계산을 하루와 함께 연습해요.">
+  <meta property="og:description" content="덧셈·뺄셈, 비교하기, 돈 계산, 시계 읽기를 하루와 함께 연습해요.">
   <meta property="og:url" content="https://www.opennegolab.com/haru/math">
   <meta property="og:image" content="https://www.opennegolab.com/haru/assets/share.png?v=2">
   <meta name="theme-color" content="#fff8e9">
@@ -19,12 +19,13 @@
   <link rel="stylesheet" href="/typing/learn/style.css?v=46">
   <style>
     #math-menu { max-width: 960px; }
+    .math-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .math-menu .photo-card img { aspect-ratio: 16 / 9; object-fit: cover; }
     .math-menu .card-copy { gap: .15rem; }
     .math-menu .card-copy strong { font-size: clamp(1.05rem, 2.6vw, 1.3rem); }
     .math-menu .card-copy small { font-size: clamp(.85rem, 2vw, 1rem); word-break: keep-all; }
     .math-menu a.photo-card { text-decoration: none; color: inherit; }
-    @media (max-width: 640px) { .math-menu { grid-template-columns: 1fr; } .math-menu .photo-card img { aspect-ratio: auto; height: clamp(120px, 38vw, 190px); } }
+    @media (max-width: 640px) { .math-menu .card-copy { padding: .5rem; } }
   </style>
 </head>
 <body>
@@ -46,11 +47,15 @@
       </a>
       <a class="photo-card" href="/haru/math/compare">
         <img src="/haru/math/assets/compare.svg" alt="" width="480" height="270">
-        <span class="card-copy"><strong>비교하기</strong><small>길이·높이·크기·무게·개수·수</small></span>
+        <span class="card-copy"><strong>비교하기</strong><small>길이·크기·개수 비교</small></span>
       </a>
       <a class="photo-card" href="/haru/money">
         <img src="/typing/learn/images/bank-6.webp" alt="" width="480" height="300">
-        <span class="card-copy"><strong>돈 계산</strong><small>금액 읽기·비교·만들기·거스름돈</small></span>
+        <span class="card-copy"><strong>돈 계산</strong><small>지폐와 거스름돈</small></span>
+      </a>
+      <a class="photo-card" href="/haru/math/clock">
+        <img src="/haru/math/assets/clock-reading.webp" alt="" width="480" height="270">
+        <span class="card-copy"><strong>시계 읽기</strong><small>정각과 30분 읽기</small></span>
       </a>
     </nav>
   </main>
