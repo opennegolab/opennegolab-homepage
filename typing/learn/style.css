@@ -284,69 +284,128 @@ html[data-haru] {
   position: absolute; width: 1px; height: 1px;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
-.atm-display {
-  width: min(100%, 31rem);
-  margin-inline: auto;
-  display: grid;
-  justify-items: center;
-  gap: .55rem;
-  padding: clamp(.8rem, 3.5vw, 1.4rem);
-  border: clamp(4px, 1.2vw, 8px) solid #a9a899;
-  border-radius: 1rem;
-  box-shadow: inset 0 0 0 2px #4b5449;
-  background: #f4f5ed;
-  text-align: center;
+/* ATM — 할 일 줄 + 기계 몸통(화면 + 투입구). 따뜻한 회색 몸통, 어두운 테두리의 밝은 화면 */
+.atm-task {
+  width: min(100%, 34rem); margin: 0 auto .7rem;
+  display: flex; align-items: center; gap: .6rem;
+  padding: .55rem .6rem .55rem .9rem;
+  border: 2px dashed #e3c37a; border-radius: 1rem; background: #fffbea;
+}
+.atm-task .atm-screen-goal { flex: 1; margin: 0; font-size: clamp(1rem, 4.4vw, 1.2rem); font-weight: 850; line-height: 1.35; word-break: keep-all; }
+.atm-task-replay { flex: none; min-height: 44px; padding-inline: .7rem; font-size: .9rem; white-space: nowrap; }
+.atm-machine {
+  width: min(100%, 34rem); margin-inline: auto;
+  display: grid; gap: clamp(.6rem, 2.5vw, .9rem);
+  padding: clamp(.6rem, 3vw, 1rem);
+  border-radius: 1.5rem;
+  background: linear-gradient(#e7e2d6, #d9d3c5);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.7), 0 10px 24px -16px rgba(60,50,30,.55);
   container-type: inline-size;
 }
+.atm-display {
+  min-height: clamp(13rem, 62cqw, 19rem);
+  display: grid; align-content: center; justify-items: center;
+  gap: clamp(.6rem, 2.6cqw, .9rem);
+  padding: clamp(.9rem, 4cqw, 1.4rem) clamp(.7rem, 3cqw, 1.2rem);
+  border: clamp(6px, 2cqw, 10px) solid #3e4641;
+  border-radius: 1rem;
+  background: linear-gradient(#f7faf6, #ecf2ec);
+  box-shadow: inset 0 0 0 1px #c9d4c6, 0 1px 0 rgba(255,255,255,.6);
+  text-align: center;
+}
 .atm-screen-message {
-  margin: 0 0 .25rem;
-  font-size: clamp(.88rem, 4cqw, 1.2rem);
+  margin: 0;
+  font-size: clamp(1.25rem, 6.4cqw, 1.75rem);
   line-height: 1.25;
-  font-weight: 850;
+  font-weight: 900;
+  color: var(--green);
   word-break: keep-all;
 }
 .atm-screen-buttons {
-  display: flex; width: 100%; justify-content: center; gap: .25rem;
+  display: flex; flex-wrap: wrap; width: 100%; justify-content: center; gap: clamp(.4rem, 2cqw, .7rem);
 }
 .atm-service-menu {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .45rem;
 }
-.atm-screen-action { color: var(--green); border-color: var(--green); background: #eaf3eb; padding-inline: .35rem; font-size: clamp(.8rem, 3.5cqw, 1rem); }
-.atm-screen-action.photo-card { flex: 1; justify-content: center; max-width: 8rem; }
-.atm-screen-action.photo-card img { height: clamp(1.1rem, 9cqw, 2.6rem); aspect-ratio: auto; object-fit: contain; background: transparent; }
-.atm-screen-action.photo-card .card-copy { padding: .15rem .1rem; text-align: center; }
+.atm-screen-action {
+  min-height: 3.4rem; padding-inline: 1.2rem;
+  color: var(--green); border: 2px solid var(--green); border-radius: .9rem; background: white;
+  font-size: clamp(1rem, 4.6cqw, 1.2rem); font-weight: 850;
+  box-shadow: 0 3px 0 #c9d4c6;
+}
+.atm-screen-action:not(.photo-card) { min-width: min(100%, 12rem); }
+.atm-screen-action.photo-card { flex: 1 1 0; min-width: 0; max-width: 9.5rem; padding: 0; overflow: hidden; }
+.atm-screen-action.photo-card img { width: 100%; height: clamp(2.6rem, 14cqw, 4.2rem); aspect-ratio: auto; object-fit: contain; padding: .35rem .3rem 0; background: transparent; }
+.atm-screen-action.photo-card .card-copy { padding: .3rem .15rem .45rem; justify-content: center; text-align: center; }
 .atm-screen-action.photo-card .card-copy strong { font-size: inherit; white-space: nowrap; }
-.atm-service-menu .photo-card { max-width: none; padding: 0; background: white; }
-.atm-service-menu .photo-card img {
-  width: 100%; height: clamp(3.3rem, 21cqw, 6.9rem);
-  object-fit: contain; background: #f5f1e9;
-}
-.atm-service-menu .photo-card .card-copy { padding: .3rem .1rem; }
-.atm-screen-action:active { color: white; background: var(--green); }
+.atm-service-menu .photo-card { max-width: none; }
+.atm-service-menu .photo-card img { height: clamp(4.4rem, 24cqw, 7.5rem); padding: 0; object-fit: cover; background: #f5f1e9; }
+.atm-screen-action:active { color: white; background: var(--green); box-shadow: none; transform: translateY(2px); }
 .atm-slots {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: 100%;
-  gap: .45rem;
-  padding-top: .55rem;
-  border-top: 1px solid #c9d4c6;
+  gap: clamp(.5rem, 2.5cqw, .8rem);
 }
-.atm-slot {
-  border-color: #c9d4c6;
-}
-.atm-slot img { height: clamp(2rem, 13cqw, 4rem); width: 100%; object-fit: cover; }
-.atm-slot .card-copy { padding: .25rem .15rem; text-align: center; }
-.atm-slot .card-copy strong { font-size: clamp(.75rem, 3.4cqw, .95rem); white-space: nowrap; }
-.atm-screen-goal, .atm-display .problem-feedback, .atm-display .set-progress {
-  margin: 0 0 .25rem;
-  font-size: clamp(.75rem, 3.2cqw, .95rem);
-  line-height: 1.25;
+.atm-slot { padding: 0; overflow: hidden; border: 2px solid #b9b2a2; border-radius: 1rem; background: #f6f3ec; }
+.atm-slot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.atm-slot .card-copy { padding: .4rem .2rem; justify-content: center; text-align: center; }
+.atm-slot .card-copy strong { font-size: clamp(.85rem, 3.8cqw, 1.05rem); white-space: nowrap; }
+/* 투입구는 누른 뒤에도 테두리가 남지 않게 — 다음 단계에서 정답처럼 보이지 않도록 (휴대폰은 hover 가 남는다) */
+.atm-slot:hover { border-color: #b9b2a2; }
+.atm-slot:active { border-color: var(--green); }
+/* 금액 버튼은 한 줄에 하나 — 지폐 사진 왼쪽, 금액 오른쪽 (좁은 휴대폰에서도 금액이 안 잘리게) */
+.atm-screen-buttons:has(.photo-card):not(.atm-service-menu) { flex-direction: column; align-items: stretch; width: min(100%, 20rem); }
+.atm-screen-buttons:not(.atm-service-menu) .photo-card { flex: none; max-width: none; display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; min-height: 3.4rem; }
+.atm-screen-buttons:not(.atm-service-menu) .photo-card img { height: 2.6rem; padding: .25rem .4rem; }
+.atm-screen-buttons:not(.atm-service-menu) .photo-card .card-copy { padding: .3rem .6rem .3rem 0; font-size: clamp(1.05rem, 5cqw, 1.25rem); }
+.atm-display .problem-feedback, .atm-display .set-progress {
+  margin: 0;
+  font-size: clamp(.9rem, 3.8cqw, 1.05rem);
+  font-weight: 750;
+  line-height: 1.35;
   word-break: keep-all;
 }
-.atm-display .problem-feedback:not(:empty) { margin: .25rem 0 0; }
-.atm-display .next-order { min-height: var(--haru-touch); margin: 0; width: auto; font-size: .9rem; }
+.atm-display .problem-feedback:empty { display: none; }
+.atm-display .problem-feedback { color: #a14a3c; }
+.atm-screen-message, .atm-display .problem-feedback, .atm-task .atm-screen-goal { text-wrap: balance; }   /* 마지막 줄에 낱말 하나만 남지 않게 */
+.atm-done-mark { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--green); color: white; font-size: 1.7rem; font-weight: 900; }
+.atm-display .next-order { min-height: 3.4rem; margin: 0; width: min(100%, 16rem); font-size: 1.1rem; }
+/* 가로 화면(휴대폰·태블릿): 화면과 투입구를 나란히 — 위아래로 쌓으면 한 화면을 넘는다 */
+@media (orientation: landscape) and (max-height: 820px) and (min-width: 700px) {
+  .atm-task { width: min(100%, 56rem); }
+  .atm-machine { width: min(100%, 56rem); grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: stretch; }
+  .atm-machine:has(.is-done) { grid-template-columns: 1fr; }
+  .atm-display { min-height: 0; }
+  .atm-slots { grid-template-columns: 1fr; align-content: center; }
+  .atm-slot img { aspect-ratio: 16 / 8; }
+}
+/* 휴대폰 가로: 더 얇게 */
+@media (orientation: landscape) and (max-height: 540px) {
+  .atm-task { width: min(100%, 52rem); margin-bottom: .45rem; padding-block: .3rem; }
+  .atm-task .atm-screen-goal { font-size: 1rem; }
+  .atm-task-replay { min-height: 38px; }
+  .atm-machine { width: min(100%, 52rem); grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: stretch; padding: .55rem; }
+  .atm-machine:has(.is-done) { grid-template-columns: 1fr; }
+  .atm-display { min-height: 0; padding: .6rem; gap: .45rem; }
+  .atm-screen-message { font-size: 1.2rem; }
+  .atm-screen-action { min-height: 2.8rem; }
+  /* 거래 종류도 금액처럼 사진 왼쪽·글자 오른쪽으로 낮게 */
+  .atm-service-menu .photo-card { display: grid; grid-template-columns: 3.4rem 1fr; align-items: center; min-height: 2.6rem; }
+  .atm-service-menu .photo-card img { height: 2.6rem; }
+  .atm-service-menu .photo-card .card-copy { padding: .15rem .3rem; }
+  /* 금액은 세 개를 한 줄로 (사진 위, 금액 아래) */
+  .atm-screen-buttons:has(.photo-card):not(.atm-service-menu) { flex-direction: row; width: 100%; }
+  .atm-screen-buttons:not(.atm-service-menu) .photo-card { flex: 1 1 0; min-width: 0; grid-template-columns: 1fr; min-height: 0; }
+  .atm-screen-buttons:not(.atm-service-menu) .photo-card img { height: 1.8rem; padding: .2rem .3rem 0; }
+  .atm-screen-buttons:not(.atm-service-menu) .photo-card .card-copy { padding: .15rem .2rem .25rem; justify-content: center; font-size: 1rem; }
+  .atm-done-mark { width: 2.4rem; height: 2.4rem; font-size: 1.3rem; }
+  .atm-display.is-done { gap: .35rem; }
+  .atm-screen-buttons { gap: .35rem; }
+  .atm-slots { grid-template-columns: 1fr; align-content: center; }
+  .atm-slot { display: grid; grid-template-columns: 46% 1fr; align-items: center; }
+  .atm-slot img { aspect-ratio: 16 / 10; }
+}
 
 
 .prompt, .problem-goal p, .problem-feedback, .kiosk-ticket-items span {

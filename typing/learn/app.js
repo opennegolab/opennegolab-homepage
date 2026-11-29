@@ -636,25 +636,28 @@ function atmScreen(step, scene, choose) {
   const title = node('h1', 'atm-screen-title', 'ATM');
   title.tabIndex = -1;
   app.append(title);
-  const panel = node('section', 'atm-display');
+  /* 할 일 — 어느 단계에서든 위에 늘 보이게 (금액을 잊지 않게). 다시 듣기도 여기 */
+  const task = node('div', 'atm-task');
+  const replayProblem = button('다시 듣기', readProblem);
+  replayProblem.classList.add('atm-task-replay');
+  task.append(node('p', 'atm-screen-goal', state.goal), replayProblem);
+  /* 기계 몸통 — 위는 화면, 아래는 카드 투입구·현금 투입·수령구 */
+  const machine = node('section', 'atm-machine');
+  machine.setAttribute('aria-label', 'ATM');
+  const panel = node('div', 'atm-display' + (scene ? '' : ' is-done'));
   panel.setAttribute('aria-label', 'ATM 거래 화면');
+  machine.append(panel);
 
   if (!scene) {
-    panel.append(node('p', 'atm-screen-message', atm.done));
+    panel.append(node('span', 'atm-done-mark', '✓'), node('p', 'atm-screen-message', atm.done));
     rewardOnce(panel);
     nextOrderButton('다음 문제', panel);
-    app.append(panel);
+    app.append(task, machine);
     return;
   }
-  if (step === atm.start) {
-    panel.append(node('p', 'atm-screen-goal', state.goal));
-  }
-  if (scene.prompt) panel.append(node('p', 'atm-screen-message', scene.prompt));
-  if (step === atm.start) {
-    const replayProblem = button('문제 다시 듣기', readProblem);
-    replayProblem.classList.add('atm-screen-action');
-    panel.append(replayProblem);
-  } else if (!cardAction && !cashAction) {
+  /* 처음 화면은 안내 없이 '어서 오세요' — 무엇을 먼저 할지는 아이가 고른다 */
+  panel.append(node('p', 'atm-screen-message', scene.prompt || (step === atm.start ? '어서 오세요' : '')));
+  if (!cardAction && !cashAction) {
     const buttons = node('div', step === 'choice' ? 'atm-screen-buttons atm-service-menu' : 'atm-screen-buttons');
     for (const option of scene.options) {
       const image = option.image ?? notes[option.values?.amount]?.image;
@@ -689,8 +692,8 @@ function atmScreen(step, scene, choose) {
   slots.append(
     slot('카드 투입구', 'bank-9', cardAction),
     slot('현금 투입·수령구', 'bank-11', cashAction));
-  panel.append(slots);
-  app.append(panel);
+  machine.append(slots);
+  app.append(task, machine);
 }
 
 function atmActivityScreen() {
