@@ -340,7 +340,7 @@ html[data-haru] {
 .atm-screen-action.photo-card .card-copy { padding: .3rem .15rem .45rem; justify-content: center; text-align: center; }
 .atm-screen-action.photo-card .card-copy strong { font-size: inherit; white-space: nowrap; }
 .atm-service-menu .photo-card { max-width: none; }
-.atm-service-menu .photo-card img { height: clamp(4.4rem, 24cqw, 7.5rem); padding: 0; object-fit: cover; background: #f5f1e9; }
+.atm-service-menu .photo-card img { height: clamp(4.4rem, 20cqw, 5.6rem); padding: 0; object-fit: cover; background: #f5f1e9; }
 .atm-screen-action:active { color: white; background: var(--green); box-shadow: none; transform: translateY(2px); }
 .atm-slots {
   display: grid;
@@ -370,15 +370,33 @@ html[data-haru] {
 .atm-display .problem-feedback { color: #a14a3c; }
 .atm-screen-message, .atm-display .problem-feedback, .atm-task .atm-screen-goal { text-wrap: balance; }   /* 마지막 줄에 낱말 하나만 남지 않게 */
 /* '어서 오세요' 화면 — 쓸 수 있는 거래 4가지와 날짜 */
-.atm-welcome { display: grid; gap: .7rem; width: 100%; }
-/* ATM 이용 순서 — 누르는 버튼이 아니라 안내문처럼: 작은 동그란 사진 4개를 화살표로 잇는다 */
-.atm-steps-title { margin: 0; font-size: clamp(.78rem, 3.4cqw, .92rem); font-weight: 800; color: var(--haru-muted, #526456); letter-spacing: .1em; }
-.atm-steps { list-style: none; margin: 0; padding: 0; counter-reset: atm-step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; cursor: default; }
-.atm-steps li { counter-increment: atm-step; position: relative; display: grid; justify-items: center; align-content: start; gap: .3rem; font-size: clamp(.72rem, 3.3cqw, .92rem); font-weight: 750; color: var(--haru-muted, #526456); text-align: center; word-break: keep-all; line-height: 1.25; }
+/* ATM 이용 순서 — 화면 밖 안내문: 작은 동그란 사진 4개를 화살표로 잇는다 (누르는 곳이 아님) */
+.atm-guide { width: min(100%, 34rem); margin: 0 auto .7rem; padding: .5rem .7rem .6rem; border-radius: 1rem; background: white; border: 1px solid var(--haru-line, #dce3d4); }
+.atm-guide-title { margin: 0 0 .35rem; font-size: .85rem; font-weight: 800; color: var(--haru-muted, #526456); letter-spacing: .1em; }
+.atm-steps { list-style: none; margin: 0; padding: 0; counter-reset: atm-step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
+.atm-steps li { counter-increment: atm-step; position: relative; display: grid; justify-items: center; align-content: start; gap: .25rem; font-size: clamp(.72rem, 3.2vw, .9rem); font-weight: 750; color: var(--haru-muted, #526456); text-align: center; word-break: keep-all; line-height: 1.25; }
 .atm-steps li span::before { content: counter(atm-step) ". "; font-weight: 900; color: var(--green); }
-.atm-steps li:not(:last-child)::after { content: "›"; position: absolute; top: calc(min(3.6rem, 100%) / 2 - .75rem); right: -.85rem; font-size: 1.3rem; font-weight: 900; line-height: 1; color: #9fb0a2; }
-.atm-steps img { width: min(3.6rem, 100%); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid #d6dfd3; filter: saturate(.75); }
-.atm-welcome-date { margin: 0; padding-top: .5rem; border-top: 1px solid #d6dfd3; font-size: clamp(.78rem, 3.4cqw, .92rem); color: var(--haru-muted, #526456); font-variant-numeric: tabular-nums; }
+.atm-steps li:not(:last-child)::after { content: "›"; position: absolute; top: calc(min(3rem, 100%) / 2 - .7rem); right: -.85rem; font-size: 1.25rem; font-weight: 900; line-height: 1; color: #9fb0a2; }
+.atm-steps img { width: min(3rem, 100%); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid #d6dfd3; filter: saturate(.75); }
+/* 휴대폰 세로: 투입구가 스크롤 없이 보이게 순서 안내·화면·버튼을 낮게 */
+@media (max-width: 520px) and (orientation: portrait) {
+  .atm-task { margin-bottom: .5rem; padding-block: .4rem; }
+  .atm-guide { margin-bottom: .5rem; padding: .4rem .5rem; }
+  .atm-guide-title { display: none; }
+  .atm-steps { gap: .7rem; }
+  .atm-steps img { width: min(2.4rem, 100%); }
+  .atm-steps li { font-size: .74rem; gap: .15rem; }
+  .atm-steps li:not(:last-child)::after { top: .5rem; right: -.72rem; font-size: 1.05rem; }
+  .atm-machine { gap: .5rem; padding: .5rem; }
+  .atm-display { min-height: 8.5rem; gap: .5rem; padding: .7rem .6rem; }
+  .atm-service-menu .photo-card img { height: clamp(3rem, 17cqw, 4.4rem); }
+  .atm-screen-buttons:not(.atm-service-menu) .photo-card { min-height: 2.9rem; }
+  .atm-screen-buttons:not(.atm-service-menu) .photo-card img { height: 2.1rem; }
+  .atm-display .atm-receipt { gap: .25rem; padding: .5rem .7rem .7rem; }
+  .atm-display .atm-receipt small { display: none; }
+  .atm-slot img { aspect-ratio: 16 / 8; }
+}
+.atm-welcome-date { margin: 0; font-size: clamp(.85rem, 3.8cqw, 1rem); color: var(--haru-muted, #526456); font-variant-numeric: tabular-nums; }
 /* 입금 금액 — 고른 금액 표시 */
 .atm-screen-action.is-picked { color: white; background: var(--green); box-shadow: none; }
 .atm-screen-action.is-picked img { background: white; border-radius: .4rem; }
@@ -404,7 +422,15 @@ html[data-haru] {
 .atm-display .next-order { min-height: 3.4rem; margin: 0; width: min(100%, 16rem); font-size: 1.1rem; }
 /* 가로 화면(휴대폰·태블릿): 화면과 투입구를 나란히 — 위아래로 쌓으면 한 화면을 넘는다 */
 @media (orientation: landscape) and (max-height: 820px) and (min-width: 700px) {
-  .atm-task { width: min(100%, 56rem); }
+  .atm-task, .atm-guide { width: min(100%, 56rem); }
+  /* 가로 화면: 순서 안내는 사진 없이 글자 한 줄, 투입구 사진은 낮게 */
+  .atm-guide { display: flex; align-items: center; gap: .8rem; padding: .3rem .8rem; margin-bottom: .5rem; }
+  .atm-guide-title { margin: 0; flex: none; }
+  .atm-guide .atm-steps { flex: 1; gap: 1rem; }
+  .atm-guide img { display: none; }
+  .atm-guide .atm-steps li:not(:last-child)::after { top: 0; right: -.75rem; font-size: 1rem; }
+  .atm-task { margin-bottom: .5rem; }
+  .atm-slot img { aspect-ratio: 16 / 7; }
   .atm-machine { width: min(100%, 56rem); grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: stretch; }
   .atm-machine:has(.is-done) { grid-template-columns: 1fr; }
   .atm-display { min-height: 0; }
@@ -413,7 +439,8 @@ html[data-haru] {
 }
 /* 휴대폰 가로: 더 얇게 */
 @media (orientation: landscape) and (max-height: 540px) {
-  .atm-task { width: min(100%, 52rem); margin-bottom: .45rem; padding-block: .3rem; }
+  .atm-task { width: min(100%, 52rem); margin-bottom: .3rem; padding-block: .15rem; }
+  .atm-guide { margin-bottom: .3rem; padding-block: .15rem; }
   .atm-task .atm-screen-goal { font-size: 1rem; }
   .atm-task-replay { min-height: 38px; }
   .atm-machine { width: min(100%, 52rem); grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: stretch; padding: .55rem; }
@@ -433,15 +460,14 @@ html[data-haru] {
   .atm-receipt { gap: .2rem; padding: .45rem .7rem .7rem; }
   .atm-receipt-title { font-size: .95rem; padding-bottom: .2rem; }
   .atm-receipt-rows div { font-size: .82rem; }
-  .atm-receipt small { display: none; }
+  .atm-display .atm-receipt small { display: none; }
   .atm-display:has(.atm-receipt) .atm-screen-message { display: none; }
-  .atm-welcome { gap: .3rem; }
-  .atm-steps { gap: .6rem; }
-  .atm-steps li { font-size: .72rem; }
-  .atm-steps img { width: min(2.6rem, 100%); }
-  .atm-steps li:not(:last-child)::after { top: .55rem; right: -.6rem; font-size: 1.1rem; }
-  .atm-steps-title { display: none; }
-  .atm-welcome-date { display: none; }
+  /* 가로: 순서 안내는 사진 없이 글자 한 줄 */
+  .atm-guide { width: min(100%, 52rem); margin-bottom: .45rem; padding: .25rem .7rem; display: flex; align-items: center; gap: .8rem; }
+  .atm-guide-title { margin: 0; flex: none; }
+  .atm-steps { flex: 1; gap: 1rem; }
+  .atm-steps img { display: none; }
+  .atm-steps li:not(:last-child)::after { top: 0; right: -.75rem; font-size: 1rem; }
   .atm-done-mark { width: 2.4rem; height: 2.4rem; font-size: 1.3rem; }
   .atm-display.is-done { gap: .35rem; }
   .atm-screen-buttons { gap: .35rem; }

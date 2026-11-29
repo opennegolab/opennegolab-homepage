@@ -660,7 +660,7 @@ function atmScreen(step, scene, choose) {
   }
   /* 처음 화면은 안내 없이 '어서 오세요' — 무엇을 먼저 할지는 아이가 고른다 */
   panel.append(node('p', 'atm-screen-message', scene.prompt || (step === atm.start ? '어서 오세요' : '')));
-  if (step === atm.start) panel.append(atmWelcome(state.target?.deposit));
+  if (step === atm.start) panel.append(node('p', 'atm-welcome-date', atmDate()));
   /* 거래 완료 — 입금증(출금은 거래 명세표)처럼 거래 내용을 보여 준다 */
   if (step === 'returnCard') panel.append(atmReceipt(state.values));
   if (!cardAction && (!cashAction || depositPick)) {
@@ -712,15 +712,15 @@ function atmScreen(step, scene, choose) {
     slot('카드 투입구', 'bank-9', cardAction),
     slot('현금 투입·수령구', 'bank-11', cashAction));
   machine.append(slots);
-  app.append(task, machine);
+  app.append(task, atmGuide(state.target?.deposit), machine);
 }
 
-/* '어서 오세요' 화면 — ATM 쓰는 순서를 사진 4장으로 (운영자 요청). 3번은 문제에 따라 돈 넣기 / 돈 받기 */
-function atmWelcome(deposit) {
-  /* 버튼처럼 보이지 않게 — 작은 동그란 사진을 화살표로 잇는 '안내문' (아이들이 그림을 누르는 문제, 운영자 의견) */
-  const box = node('div', 'atm-welcome');
+/* ATM 이용 순서 — 화면 밖(할 일 줄 아래)에 두는 안내문 (운영자 요청: 화면 안에 두면 버튼으로 알고 누른다).
+   작은 동그란 사진을 화살표로 잇는다. 3번은 문제에 따라 돈 넣기 / 돈 받기 */
+function atmGuide(deposit) {
+  const guide = node('aside', 'atm-guide');
+  guide.setAttribute('aria-label', 'ATM 이용 순서');
   const steps = node('ol', 'atm-steps');
-  steps.setAttribute('aria-label', 'ATM 쓰는 순서');
   for (const [label, image] of [
     ['카드 넣기', 'bank-9'],
     ['거래 선택', 'atm-menu-balance'],
@@ -731,13 +731,15 @@ function atmWelcome(deposit) {
     item.append(photo(image), node('span', '', label));
     steps.append(item);
   }
+  guide.append(node('p', 'atm-guide-title', '이용 순서'), steps);
+  return guide;
+}
+
+/* '어서 오세요' 화면의 날짜·시각 */
+function atmDate() {
   const now = new Date();
   const two = n => String(n).padStart(2, '0');
-  const date = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + '일월화수목금토'[now.getDay()] + ') ' + two(now.getHours()) + ':' + two(now.getMinutes());
-  box.append(node('p', 'atm-steps-title', '이용 순서'), steps, node('p', 'atm-welcome-date', date));
-  /* 그림을 눌러도 아무 일도 없으면 헷갈리니, 누를 곳을 알려 준다 (감점 없음) */
-  box.addEventListener('click', () => feedback('그림은 순서 안내예요. 투입구를 눌러 보세요.'));
-  return box;
+  return now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + '일월화수목금토'[now.getDay()] + ') ' + two(now.getHours()) + ':' + two(now.getMinutes());
 }
 
 function atmReceipt({ deposit, amount }) {
