@@ -1,4 +1,3 @@
-import { screenHistory } from '/haru/navigation.js?v=1';
 import { randomQuestion } from '/haru/questions.js?v=1';
 import { stopSpeech } from '/typing/learn/speech.js?v=2';
 
@@ -14,11 +13,8 @@ const credited = new WeakSet();
 let state = newRound();
 let advanceTimer;
 
-const navigation = screenHistory(() => state, previous => {
-  state = previous;
-  draw(true);
-});
-back.addEventListener('click', () => navigation.back());
+/* 뒤로가기는 문제마다 기록하지 않는다 — 몇 번째 문제에서든 뒤로가기를 누르면 수학 메뉴로 (운영자 요청, 비교하기·돈 계산과 같음) */
+back.addEventListener('click', () => location.assign('/haru/math'));
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -75,8 +71,6 @@ function dial(value) {
 
 function advance() {
   const { question, used } = state;
-  state = { ...state, question: { ...question, advanced: true } };
-  navigation.push();
   const timesSeen = [...used, question.time];
   state = { ...state, used: timesSeen,
     question: timesSeen.length < roundLength ? questionFor(timesSeen) : null };
@@ -92,12 +86,10 @@ function draw(focus = false) {
   stopSpeech();
   voiceStatus.hidden = true;
   quiz.replaceChildren();
-  back.hidden = !navigation.hasPrevious;
   const { question } = state;
   if (!question) {
     quiz.append(node('h2', '다 했어요!'), node('p', roundLength + '문제 중 ' + state.score + '문제를 한 번에 맞혔어요.'),
       button('다시 연습하기', () => {
-        navigation.push();
         state = newRound();
         draw(true);
       }, 'primary'));
@@ -126,11 +118,7 @@ function draw(focus = false) {
     }
     /* '문제 듣기' 버튼은 없앰 (운영자 요청) */
     quiz.append(progress, node('p', prompt, 'clock-prompt'), dial(question.time), options, status);
-    if (question.advanced) {
-      quiz.append(node('div', '', 'controls'));
-      quiz.lastElementChild.append(button(state.used.length + 1 === roundLength ? '결과 보기' : '다음 문제',
-        () => history.forward(), 'primary'));
-    } else if (question.solved) {
+    if (question.solved) {
       advanceTimer = setTimeout(advance, feedbackTime);
     }
   }
