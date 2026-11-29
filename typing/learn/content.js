@@ -100,7 +100,7 @@ export const atm = {
       action('출금하기', 'amount', { deposit: false }, 'atm-menu-withdraw'),
       action('잔액 조회', 'choice', undefined, 'atm-menu-balance'),
       action('거래 내역', 'choice', undefined, 'atm-menu-history')),
-    /* 입금: 넣을 금액을 고른 뒤 아래 현금 투입구를 누른다 — 같은 화면에서 ('입금 준비'·'넣어 주세요' 화면은 없앰, 운영자 요청) */
+    /* 입금·출금: 금액을 고른 뒤 아래 현금 투입·수령구를 누른다 — 같은 화면에서 ('입금 준비'·'넣어 주세요' 화면은 없앰, 운영자 요청) */
     amount: ({ deposit }) => step(deposit ? '넣을 금액' : '출금 금액', ...[1000, 5000, 10000].map(amount =>
       action(amountLabel(amount), 'confirm', { amount }))),
     confirm: ({ deposit, amount }) => step(

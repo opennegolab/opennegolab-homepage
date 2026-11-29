@@ -1,6 +1,6 @@
 import { selectionCounter } from '/haru/selection-count.js?v=1';
 import { screenHistory } from '/haru/navigation.js?v=2';
-import { atm, atmProblems, places, shopProblems, shops } from './content.js?v=21';
+import { atm, atmProblems, places, shopProblems, shops } from './content.js?v=22';
 import { showSpeechHelp, speak, stopSpeech } from './speech.js?v=2';
 import { randomQuestion } from '/haru/questions.js?v=1';
 import { notes, values as noteValues, total, won } from '/haru/money/currency.js?v=1';
@@ -632,8 +632,8 @@ function rewardOnce(parent = app) {
 
 function atmScreen(step, scene, choose) {
   const cardAction = step === 'card' || step === 'returnCard';
-  /* 입금 금액 화면: 금액을 고른 뒤 같은 화면 아래의 현금 투입구를 누른다 */
-  const depositPick = step === 'amount' && Boolean(state.values?.deposit);
+  /* 금액 화면(입금·출금 모두): 금액을 고른 뒤 같은 화면 아래의 현금 투입·수령구를 누른다 */
+  const depositPick = step === 'amount';
   const cashAction = step === 'takeCash' || depositPick;
   let picked = null;
   const title = node('h1', 'atm-screen-title', 'ATM');
@@ -696,7 +696,7 @@ function atmScreen(step, scene, choose) {
       else {
         const hints = {
           card: 'ATM은 먼저 내 계좌를 확인해야 해요.',
-          amount: depositPick ? '돈은 어디에 넣을까요?' : undefined,
+          amount: state.values?.deposit ? '돈은 어디에 넣을까요?' : '돈은 어디에서 받을까요?',
           returnCard: '거래가 끝났어요. 아직 챙기지 않은 것이 있는지 살펴보세요.',
           takeCash: '카드는 챙겼어요. 출금한 돈은 어디에서 받을까요?'
         };
