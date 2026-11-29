@@ -284,24 +284,18 @@ html[data-haru] {
   position: absolute; width: 1px; height: 1px;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
-.atm-machine {
-  position: relative;
-  width: min(100%, 30rem);
-  margin-inline: auto;
-  container-type: inline-size;
-}
-.atm-machine-photo { display: block; width: 100%; height: auto; }
 .atm-display {
-  position: absolute;
-  inset: 6.2% 7.7% auto;
-  height: 39.7%;
+  width: min(100%, 31rem);
+  margin-inline: auto;
   display: grid;
-  align-content: center;
   justify-items: center;
-  min-width: 0;
-  padding: .3rem;
+  gap: .55rem;
+  padding: clamp(.8rem, 3.5vw, 1.4rem);
+  border: 1px solid #c9d4c6;
+  border-radius: var(--haru-radius);
   background: #f6f4e9;
   text-align: center;
+  container-type: inline-size;
 }
 .atm-screen-message {
   margin: 0 0 .25rem;
@@ -320,26 +314,19 @@ html[data-haru] {
 .atm-screen-action.photo-card .card-copy { padding: .15rem .1rem; text-align: center; }
 .atm-screen-action.photo-card .card-copy strong { font-size: inherit; white-space: nowrap; }
 .atm-screen-action:active { color: white; background: var(--green); }
-.atm-slot {
-  position: absolute;
+.atm-slots {
   display: grid;
-  place-items: center;
-  padding: 0;
-  min-height: var(--haru-touch);
-  border: 1px solid transparent;
-  border-radius: .35rem;
-  background: transparent;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: .45rem;
+  padding-top: .55rem;
+  border-top: 1px solid #c9d4c6;
 }
-.atm-slot-card { left: 60%; top: 56.5%; width: 33%; height: 17.5%; }
-.atm-slot-cash { left: 7%; top: 82.4%; width: 86%; height: 16.3%; }
-.atm-slot-action {
-  padding: .2rem .3rem;
-  border-radius: .3rem;
-  background: #26322c;
-  color: #fff;
-  font-size: clamp(.72rem, 3.25cqw, 1rem);
-  font-weight: 800;
-  white-space: nowrap;
+.atm-slot {
+  padding-inline: .3rem;
+  border-color: #c9d4c6;
+  font-size: clamp(.8rem, 3.5cqw, 1rem);
+  word-break: keep-all;
 }
 .atm-screen-goal, .atm-display .problem-feedback, .atm-display .set-progress {
   margin: 0 0 .25rem;
@@ -384,7 +371,6 @@ html[data-haru] {
   .kiosk-products .kiosk-categories button { min-height: 40px; }
   .kiosk-products .items { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .kiosk-products .photo-card img { max-height: 80px; }
-  .atm-machine { width: min(100%, 24rem); }
 }
 
 /* '다 했어요!' 화면의 '다음 주문' — 제목 바로 아래, 크게 */
