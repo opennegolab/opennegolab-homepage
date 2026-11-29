@@ -103,8 +103,6 @@ h1:focus { outline: none; }
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.atm-pickup-cash { text-align: center; font-weight: 750; }
-.atm-pickup-cash img { width: min(100%, 15rem); }
 .receipt-row { border: 1px solid var(--line); border-radius: var(--haru-radius); background: white; padding: .65rem; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
 .receipt-row .repeated { justify-content: flex-start; }
 #voice-status { max-width: 1100px; padding: 0 1rem; margin: 0 auto 1rem; color: #584714; }
@@ -282,27 +280,81 @@ html[data-haru] {
   .kiosk-products .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+.atm-screen-title {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 .atm-machine {
-  max-width: 680px; margin-inline: auto; padding: clamp(.7rem, 2.5vw, 1.35rem);
-  border: 1px solid #315545; border-radius: 1.25rem; background: linear-gradient(135deg, #e0e7e3, #a9b7b1);
+  position: relative;
+  width: min(100%, 30rem);
+  margin-inline: auto;
+  container-type: inline-size;
 }
+.atm-machine-photo { display: block; width: 100%; height: auto; }
 .atm-display {
-  padding: clamp(.7rem, 2.5vw, 1.2rem); border: .45rem solid #25493a;
-  border-radius: 1rem; background: #f8fcf8;
+  position: absolute;
+  inset: 6.2% 7.7% auto;
+  height: 39.7%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-width: 0;
+  padding: .3rem;
+  background: #f6f4e9;
+  text-align: center;
 }
-.atm-screen-message { font-size: clamp(1.2rem, 4vw, 1.65rem); font-weight: 850; margin: .6rem 0; }
-.atm-screen-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 78px), 1fr)); gap: .55rem; }
-.atm-screen-action { color: var(--green); border-color: var(--green); background: #eaf3eb; }
-.atm-screen-action.photo-card img { aspect-ratio: 16 / 9; object-fit: cover; }
-.atm-screen-action.photo-card .card-copy { padding: .4rem .25rem; text-align: center; }
-.atm-screen-action.photo-card .card-copy strong { font-size: clamp(.8rem, 3vw, 1.1rem); }
+.atm-screen-message {
+  margin: 0 0 .25rem;
+  font-size: clamp(.88rem, 4cqw, 1.2rem);
+  line-height: 1.25;
+  font-weight: 850;
+  word-break: keep-all;
+}
+.atm-screen-buttons {
+  display: flex; width: 100%; justify-content: center; gap: .25rem;
+}
+.atm-screen-action { color: var(--green); border-color: var(--green); background: #eaf3eb; padding-inline: .35rem; font-size: clamp(.8rem, 3.5cqw, 1rem); }
+.atm-screen-action.photo-card { flex: 1; justify-content: center; max-width: 8rem; }
+.atm-screen-action.photo-card img { height: clamp(1.1rem, 9cqw, 2.6rem); aspect-ratio: auto; object-fit: contain; background: transparent; }
+.atm-screen-action.photo-card .card-copy { padding: .15rem .1rem; text-align: center; }
+.atm-screen-action.photo-card .card-copy strong { font-size: inherit; white-space: nowrap; }
 .atm-screen-action:active { color: white; background: var(--green); }
-.atm-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: .75rem; }
-.atm-slot { display: grid; gap: .5rem; align-content: start; text-align: left; padding: .65rem; background: #fff; }
-.atm-opening { display: block; min-height: .6rem; border-radius: .2rem; background: #344d40; }
-.atm-slot-active { border: 2px solid var(--green); background: #f5fff6; }
-.atm-slot img { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 8rem; object-fit: cover; border-radius: .45rem; }
-.atm-slot-action { font-weight: 800; color: var(--green); }
+.atm-slot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  min-height: var(--haru-touch);
+  border: 1px solid transparent;
+  border-radius: .35rem;
+  background: transparent;
+}
+.atm-slot-card { left: 60%; top: 56.5%; width: 33%; height: 17.5%; }
+.atm-slot-cash { left: 7%; top: 82.4%; width: 86%; height: 16.3%; }
+.atm-slot-action {
+  padding: .2rem .3rem;
+  border-radius: .3rem;
+  background: #26322c;
+  color: #fff;
+  font-size: clamp(.72rem, 3.25cqw, 1rem);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.atm-slot-active {
+  border: 3px solid #edff83;
+  box-shadow: 0 0 .5rem #c3ed63;
+  background: #45632b30;
+}
+.atm-slot-active .atm-slot-action { background: #edff83; color: #1c300b; }
+.atm-screen-goal, .atm-display .problem-feedback, .atm-display .set-progress {
+  margin: 0 0 .25rem;
+  font-size: clamp(.75rem, 3.2cqw, .95rem);
+  line-height: 1.25;
+  word-break: keep-all;
+}
+.atm-display .problem-feedback:not(:empty) { margin: .25rem 0 0; }
+.atm-display .next-order { min-height: var(--haru-touch); margin: 0; width: auto; font-size: .9rem; }
+
 
 .prompt, .problem-goal p, .problem-feedback, .kiosk-ticket-items span {
   word-break: keep-all;
@@ -313,8 +365,6 @@ html[data-haru] {
 @media (max-width: 430px) {
   .controls { gap: .35rem; }
   .controls button:not(.photo-card) { padding-inline: .55rem; font-size: .9rem; }
-  .atm-slot { padding-inline: .4rem; }
-  .atm-slot > strong { font-size: .85rem; }
 }
 
 /* 휴대폰 가로 화면: 카드를 한 줄에 더 많이, 사진은 낮게 (세로 공간이 좁다) */
@@ -339,12 +389,7 @@ html[data-haru] {
   .kiosk-products .kiosk-categories button { min-height: 40px; }
   .kiosk-products .items { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .kiosk-products .photo-card img { max-height: 80px; }
-  .atm-machine { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: .6rem; padding: .5rem; max-width: none; }
-  .atm-display { padding: .5rem .7rem; border-width: .3rem; }
-  .atm-screen-message { font-size: 1.15rem; margin: .3rem 0; }
-  .atm-slots { grid-template-columns: 1fr; margin-top: 0; gap: .4rem; }
-  .atm-slot { padding: .45rem; gap: .3rem; }
-  .atm-slot img { max-height: 3.6rem; }
+  .atm-machine { width: min(100%, 24rem); }
 }
 
 /* '다 했어요!' 화면의 '다음 주문' — 제목 바로 아래, 크게 */
