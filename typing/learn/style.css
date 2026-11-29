@@ -369,6 +369,23 @@ html[data-haru] {
 .atm-display .problem-feedback:empty { display: none; }
 .atm-display .problem-feedback { color: #a14a3c; }
 .atm-screen-message, .atm-display .problem-feedback, .atm-task .atm-screen-goal { text-wrap: balance; }   /* 마지막 줄에 낱말 하나만 남지 않게 */
+/* 거래 완료 — 종이 입금증·명세표 */
+.atm-receipt {
+  width: min(100%, 17rem); display: grid; gap: .45rem; padding: .8rem .9rem 1rem;
+  background: white; border: 1px solid #ddd8cc; border-radius: .3rem;
+  box-shadow: 0 4px 10px -6px rgba(60,50,30,.45);
+  font-variant-numeric: tabular-nums; text-align: left;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 6px repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 6px repeat-x;
+}
+.atm-receipt-title { text-align: center; font-size: 1.1rem; letter-spacing: .3em; padding-bottom: .35rem; border-bottom: 2px solid #2f3a33; }
+.atm-receipt-rows { margin: 0; display: grid; gap: .25rem; }
+.atm-receipt-rows div { display: flex; justify-content: space-between; gap: .6rem; font-size: .92rem; }
+.atm-receipt-rows dt { color: var(--haru-muted, #526456); font-weight: 700; }
+.atm-receipt-rows dd { margin: 0; font-weight: 800; white-space: nowrap; }
+.atm-receipt-rows .is-amount { padding-block: .3rem; border-block: 1px dashed #b9b2a2; font-size: 1.05rem; }
+.atm-receipt-rows .is-amount dd { color: var(--green); font-size: 1.15rem; }
+.atm-receipt small { text-align: center; color: var(--haru-muted, #526456); font-size: .8rem; border-top: 1px dashed #b9b2a2; padding-top: .35rem; }
 .atm-done-mark { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--green); color: white; font-size: 1.7rem; font-weight: 900; }
 .atm-display .next-order { min-height: 3.4rem; margin: 0; width: min(100%, 16rem); font-size: 1.1rem; }
 /* 가로 화면(휴대폰·태블릿): 화면과 투입구를 나란히 — 위아래로 쌓으면 한 화면을 넘는다 */
@@ -399,6 +416,11 @@ html[data-haru] {
   .atm-screen-buttons:not(.atm-service-menu) .photo-card { flex: 1 1 0; min-width: 0; grid-template-columns: 1fr; min-height: 0; }
   .atm-screen-buttons:not(.atm-service-menu) .photo-card img { height: 1.8rem; padding: .2rem .3rem 0; }
   .atm-screen-buttons:not(.atm-service-menu) .photo-card .card-copy { padding: .15rem .2rem .25rem; justify-content: center; font-size: 1rem; }
+  .atm-receipt { gap: .2rem; padding: .45rem .7rem .7rem; }
+  .atm-receipt-title { font-size: .95rem; padding-bottom: .2rem; }
+  .atm-receipt-rows div { font-size: .82rem; }
+  .atm-receipt small { display: none; }
+  .atm-display:has(.atm-receipt) .atm-screen-message { display: none; }   /* 가로에서는 입금증 제목으로 충분 */
   .atm-done-mark { width: 2.4rem; height: 2.4rem; font-size: 1.3rem; }
   .atm-display.is-done { gap: .35rem; }
   .atm-screen-buttons { gap: .35rem; }

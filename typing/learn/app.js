@@ -1,6 +1,6 @@
 import { selectionCounter } from '/haru/selection-count.js?v=1';
 import { screenHistory } from '/haru/navigation.js?v=2';
-import { atm, atmProblems, places, shopProblems, shops } from './content.js?v=18';
+import { atm, atmProblems, places, shopProblems, shops } from './content.js?v=19';
 import { showSpeechHelp, speak, stopSpeech } from './speech.js?v=2';
 import { randomQuestion } from '/haru/questions.js?v=1';
 import { notes, values as noteValues, total, won } from '/haru/money/currency.js?v=1';
@@ -657,6 +657,8 @@ function atmScreen(step, scene, choose) {
   }
   /* 처음 화면은 안내 없이 '어서 오세요' — 무엇을 먼저 할지는 아이가 고른다 */
   panel.append(node('p', 'atm-screen-message', scene.prompt || (step === atm.start ? '어서 오세요' : '')));
+  /* 거래 완료 — 입금증(출금은 거래 명세표)처럼 거래 내용을 보여 준다 */
+  if (step === 'returnCard') panel.append(atmReceipt(state.values));
   if (!cardAction && !cashAction) {
     const buttons = node('div', step === 'choice' ? 'atm-screen-buttons atm-service-menu' : 'atm-screen-buttons');
     for (const option of scene.options) {
@@ -676,7 +678,7 @@ function atmScreen(step, scene, choose) {
       else {
         const hints = {
           card: 'ATM은 먼저 내 계좌를 확인해야 해요.',
-          depositCash: '입금은 돈을 기기에 넣는 일이에요.',
+          depositCash: '돈은 어디에 넣을까요?',
           returnCard: '거래가 끝났어요. 아직 챙기지 않은 것이 있는지 살펴보세요.',
           takeCash: '카드는 챙겼어요. 출금한 돈은 어디에서 받을까요?'
         };
@@ -694,6 +696,28 @@ function atmScreen(step, scene, choose) {
     slot('현금 투입·수령구', 'bank-11', cashAction));
   machine.append(slots);
   app.append(task, machine);
+}
+
+function atmReceipt({ deposit, amount }) {
+  const paper = node('div', 'atm-receipt');
+  paper.setAttribute('aria-label', deposit ? '입금증' : '거래 명세표');
+  const now = new Date();
+  const two = n => String(n).padStart(2, '0');
+  const when = now.getFullYear() + '.' + two(now.getMonth() + 1) + '.' + two(now.getDate()) + ' ' + two(now.getHours()) + ':' + two(now.getMinutes());
+  paper.append(node('strong', 'atm-receipt-title', deposit ? '입금증' : '거래 명세표'));
+  const rows = node('dl', 'atm-receipt-rows');
+  for (const [label, value, strong] of [
+    ['거래 일시', when],
+    ['거래 종류', deposit ? '현금 입금' : '현금 출금'],
+    [deposit ? '입금 금액' : '출금 금액', amount.toLocaleString('ko-KR') + '원', true],
+    ['처리 결과', '정상 처리']
+  ]) {
+    const row = node('div', strong ? 'is-amount' : '');
+    row.append(node('dt', '', label), node('dd', '', value));
+    rows.append(row);
+  }
+  paper.append(rows, node('small', '', '이용해 주셔서 감사합니다.'));
+  return paper;
 }
 
 function atmActivityScreen() {
