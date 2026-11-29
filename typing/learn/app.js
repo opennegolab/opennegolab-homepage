@@ -1,6 +1,6 @@
 import { selectionCounter } from '/haru/selection-count.js?v=1';
 import { screenHistory } from '/haru/navigation.js?v=2';
-import { atm, atmProblems, places, shopProblems, shops } from './content.js?v=17';
+import { atm, atmProblems, places, shopProblems, shops } from './content.js?v=18';
 import { showSpeechHelp, speak, stopSpeech } from './speech.js?v=2';
 import { randomQuestion } from '/haru/questions.js?v=1';
 import { notes, values as noteValues, total, won } from '/haru/money/currency.js?v=1';
@@ -657,7 +657,7 @@ function atmScreen(step, scene, choose) {
   } else if (!cardAction && !cashAction) {
     const buttons = node('div', step === 'choice' ? 'atm-screen-buttons atm-service-menu' : 'atm-screen-buttons');
     for (const option of scene.options) {
-      const image = notes[option.values?.amount]?.image;
+      const image = option.image ?? notes[option.values?.amount]?.image;
       const action = () => choose(option);
       const control = image ? card(option.label, image, action) : button(option.label, action);
       control.classList.add('atm-screen-action');
@@ -666,9 +666,9 @@ function atmScreen(step, scene, choose) {
     panel.append(buttons);
   }
 
-  function slot(title, active) {
+  function slot(title, image, active) {
     const option = scene.options[0];
-    const control = button('', () => {
+    const control = card(title, image, () => {
       if (active) choose(option);
       else {
         const hints = {
@@ -681,15 +681,14 @@ function atmScreen(step, scene, choose) {
       }
     });
     control.classList.add('atm-slot');
-    control.append(node('span', 'atm-slot-action', title));
     return control;
   }
 
   feedbackLine(panel);
   const slots = node('div', 'atm-slots');
   slots.append(
-    slot('카드 투입구', cardAction),
-    slot('현금 투입·수령구', cashAction));
+    slot('카드 투입구', 'bank-9', cardAction),
+    slot('현금 투입·수령구', 'bank-11', cashAction));
   panel.append(slots);
   app.append(panel);
 }
