@@ -712,7 +712,9 @@ function atmScreen(step, scene, choose) {
     slot('카드 투입구', 'bank-9', cardAction),
     slot('현금 투입·수령구', 'bank-11', cashAction));
   machine.append(slots);
-  app.append(task, atmGuide(state.target?.deposit), machine);
+  /* 이용 순서 안내는 첫 화면('어서 오세요')에서만 (운영자 요청) */
+  if (step === atm.start) app.append(task, atmGuide(state.target?.deposit), machine);
+  else app.append(task, machine);
 }
 
 /* ATM 이용 순서 — 화면 밖(할 일 줄 아래)에 두는 안내문 (운영자 요청: 화면 안에 두면 버튼으로 알고 누른다).
