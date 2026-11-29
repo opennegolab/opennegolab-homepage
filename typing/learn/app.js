@@ -717,6 +717,7 @@ function atmScreen(step, scene, choose) {
 
 /* '어서 오세요' 화면 — ATM 쓰는 순서를 사진 4장으로 (운영자 요청). 3번은 문제에 따라 돈 넣기 / 돈 받기 */
 function atmWelcome(deposit) {
+  /* 버튼처럼 보이지 않게 — 작은 동그란 사진을 화살표로 잇는 '안내문' (아이들이 그림을 누르는 문제, 운영자 의견) */
   const box = node('div', 'atm-welcome');
   const steps = node('ol', 'atm-steps');
   steps.setAttribute('aria-label', 'ATM 쓰는 순서');
@@ -733,7 +734,9 @@ function atmWelcome(deposit) {
   const now = new Date();
   const two = n => String(n).padStart(2, '0');
   const date = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + '일월화수목금토'[now.getDay()] + ') ' + two(now.getHours()) + ':' + two(now.getMinutes());
-  box.append(steps, node('p', 'atm-welcome-date', date));
+  box.append(node('p', 'atm-steps-title', '이용 순서'), steps, node('p', 'atm-welcome-date', date));
+  /* 그림을 눌러도 아무 일도 없으면 헷갈리니, 누를 곳을 알려 준다 (감점 없음) */
+  box.addEventListener('click', () => feedback('그림은 순서 안내예요. 투입구를 눌러 보세요.'));
   return box;
 }
 
