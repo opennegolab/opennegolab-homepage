@@ -660,7 +660,7 @@ function atmScreen(step, scene, choose) {
   }
   /* 처음 화면은 안내 없이 '어서 오세요' — 무엇을 먼저 할지는 아이가 고른다 */
   panel.append(node('p', 'atm-screen-message', scene.prompt || (step === atm.start ? '어서 오세요' : '')));
-  if (step === atm.start) panel.append(atmWelcome());
+  if (step === atm.start) panel.append(atmWelcome(state.target?.deposit));
   /* 거래 완료 — 입금증(출금은 거래 명세표)처럼 거래 내용을 보여 준다 */
   if (step === 'returnCard') panel.append(atmReceipt(state.values));
   if (!cardAction && (!cashAction || depositPick)) {
@@ -715,22 +715,25 @@ function atmScreen(step, scene, choose) {
   app.append(task, machine);
 }
 
-/* '어서 오세요' 화면 — 쓸 수 있는 거래와 날짜를 보여 준다 (누르는 버튼이 아님, 무엇부터 할지는 알려 주지 않는다) */
-function atmWelcome() {
+/* '어서 오세요' 화면 — ATM 쓰는 순서를 사진 4장으로 (운영자 요청). 3번은 문제에 따라 돈 넣기 / 돈 받기 */
+function atmWelcome(deposit) {
   const box = node('div', 'atm-welcome');
-  const services = node('ul', 'atm-welcome-services');
-  services.setAttribute('aria-label', '이용할 수 있는 거래');
-  for (const [label, image] of [['입금', 'atm-menu-deposit'], ['출금', 'atm-menu-withdraw'], ['잔액 조회', 'atm-menu-balance'], ['거래 내역', 'atm-menu-history']]) {
+  const steps = node('ol', 'atm-steps');
+  steps.setAttribute('aria-label', 'ATM 쓰는 순서');
+  for (const [label, image] of [
+    ['카드 넣기', 'bank-9'],
+    ['거래 고르기', 'atm-menu-balance'],
+    [deposit ? '돈 넣기' : '돈 받기', deposit ? 'bank-10' : 'bank-11'],
+    ['카드 받기', 'bank-12']
+  ]) {
     const item = node('li');
     item.append(photo(image), node('span', '', label));
-    services.append(item);
+    steps.append(item);
   }
   const now = new Date();
   const two = n => String(n).padStart(2, '0');
   const date = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + '일월화수목금토'[now.getDay()] + ') ' + two(now.getHours()) + ':' + two(now.getMinutes());
-  box.append(services, node('p', 'atm-welcome-date', date));
-  /* 화면을 눌러도 거래는 시작되지 않는다 — 점수는 깎지 않고 안내만 */
-  box.addEventListener('click', () => feedback('ATM은 먼저 내 계좌를 확인해야 해요.'));
+  box.append(steps, node('p', 'atm-welcome-date', date));
   return box;
 }
 
