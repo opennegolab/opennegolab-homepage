@@ -107,6 +107,11 @@ section { display: grid; gap: 1.25rem; }
 .start li::before { content: counter(step); width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: var(--bg); font-weight: 800; }
 .start span { color: var(--muted); font-size: .95rem; }
 
+/* 맨 아래 '시작하기' — 다 읽고 바로 시작 (운영자 요청) */
+.start-wrap { margin: 0; display: flex; justify-content: center; }
+.start-button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; min-width: min(100%, 16rem); padding: .6rem 2rem; border-radius: 999px; background: var(--green); color: #fff; font-weight: 800; font-size: 1.15rem; text-decoration: none; box-shadow: 0 8px 18px -12px rgba(20, 60, 40, .7); }
+.start-button:hover { filter: brightness(1.08); }
+.start-button:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
 
 @media (max-width: 860px) {
@@ -280,6 +285,8 @@ body { margin: 0; }
       <li><strong>활동 고르기</strong><span>한글 공부·수학·키오스크·패스트푸드 중에서 골라 바로 시작해요.</span></li>
     </ol>
   </section>
+
+  <p class="start-wrap"><a class="start-button" href="/haru/start">시작하기</a></p>
 
   <footer>하루랑</footer>
 </div>
