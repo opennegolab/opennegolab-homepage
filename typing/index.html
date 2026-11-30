@@ -578,7 +578,7 @@ setTimeout(function () { document.documentElement.classList.add("ready"); }, 700
   </section>
 </div>
 
-<script src="/typing/store.js?v=11"></script>
+<script src="/typing/store.js?v=12"></script>
 <script src="/haru/rewards.js?v=5"></script>
 <script type="module">
 import { screenHistory } from "/haru/navigation.js?v=1";
@@ -1039,6 +1039,7 @@ import { prepareSpeech, showSpeechHelp, speak, speechAvailable, stopSpeech } fro
   function diffHtml(ops, side) {
     let h = "";
     for (const o of ops || []) {
+      if (o.quiet) { const c = side === "answer" ? o.a : o.u; if (c !== undefined) h += esc(c); continue; }   /* 띄어쓰기·문장부호 차이는 틀림 표시 안 함 */
       if (side === "answer") {
         if (o.t === "eq") h += esc(o.a);
         else if (o.t === "sub") h += ch(o.a, "fix");

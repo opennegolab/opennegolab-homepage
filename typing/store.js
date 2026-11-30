@@ -10,7 +10,8 @@
 
   /* ---------- 글자 다듬기 ----------
      유니코드 정규화(NFC) — 같은 '가'라도 자모를 따로 담아 보내는 기기가 있다.
-     앞뒤 공백은 지우고, 연달아 친 공백은 하나로 본다 (띄어쓰기 자체는 그대로 평가) */
+     앞뒤 공백은 지우고, 연달아 친 공백은 하나로 본다.
+     점수에는 띄어쓰기·문장부호(쉼표·마침표·물음표 등)를 넣지 않는다 (운영자 요청) — 아래 ignorable */
   function clean(s) {
     return String(s == null ? "" : s).normalize("NFC")
       .replace(/[​-‍﻿]/g, "")
@@ -18,6 +19,18 @@
       .trim();
   }
   const chars = s => Array.from(s);   /* 한글 음절 하나 = 한 글자 */
+  /* 채점에서 빼는 글자: 띄어쓰기와 문장부호 */
+  const ignorable = c => /[\s\p{P}\p{S}]/u.test(c) && !/[+\-=×÷]/.test(c);
+  /* 두 글자 줄의 편집거리 (점수용) */
+  function distance(a, b) {
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const row = [i];
+      for (let j = 1; j <= b.length; j++) row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = row;
+    }
+    return prev[b.length];
+  }
 
   /* ---------- 채점 ----------
      Levenshtein 편집거리로 점수를 내고, 같은 표를 거꾸로 따라가며
@@ -25,26 +38,35 @@
   function compare(answer, input) {
     const a = chars(answer), b = chars(input);
     const n = a.length, m = b.length;
+    /* 틀린 글자 표시용 정렬 — 띄어쓰기·문장부호를 빼거나 더한 것은 거의 비용 없이 (그래서 글자끼리 줄이 맞는다) */
+    const skip = c => ignorable(c) ? 0.01 : 1;
+    const step = (x, y) => x === y ? 0 : (ignorable(x) && ignorable(y) ? 0.01 : 1);
     const d = [];
-    for (let i = 0; i <= n; i++) { d.push(new Array(m + 1).fill(0)); d[i][0] = i; }
-    for (let j = 0; j <= m; j++) d[0][j] = j;
+    for (let i = 0; i <= n; i++) { d.push(new Array(m + 1).fill(0)); if (i) d[i][0] = d[i - 1][0] + skip(a[i - 1]); }
+    for (let j = 1; j <= m; j++) d[0][j] = d[0][j - 1] + skip(b[j - 1]);
     for (let i = 1; i <= n; i++) {
       for (let j = 1; j <= m; j++) {
-        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+        d[i][j] = Math.min(d[i - 1][j] + skip(a[i - 1]), d[i][j - 1] + skip(b[j - 1]), d[i - 1][j - 1] + step(a[i - 1], b[j - 1]));
       }
     }
+    const near = (x, y) => Math.abs(x - y) < 1e-9;
     const ops = [];
     let i = n, j = m;
     while (i > 0 || j > 0) {
-      if (i > 0 && j > 0 && a[i - 1] === b[j - 1] && d[i][j] === d[i - 1][j - 1]) { ops.push({ t: "eq", a: a[i - 1], u: b[j - 1] }); i--; j--; }
-      else if (i > 0 && j > 0 && d[i][j] === d[i - 1][j - 1] + 1) { ops.push({ t: "sub", a: a[i - 1], u: b[j - 1] }); i--; j--; }
-      else if (i > 0 && d[i][j] === d[i - 1][j] + 1) { ops.push({ t: "del", a: a[i - 1] }); i--; }
+      if (i > 0 && j > 0 && a[i - 1] === b[j - 1] && near(d[i][j], d[i - 1][j - 1])) { ops.push({ t: "eq", a: a[i - 1], u: b[j - 1] }); i--; j--; }
+      else if (i > 0 && j > 0 && near(d[i][j], d[i - 1][j - 1] + step(a[i - 1], b[j - 1]))) { ops.push({ t: "sub", a: a[i - 1], u: b[j - 1] }); i--; j--; }
+      else if (i > 0 && near(d[i][j], d[i - 1][j] + skip(a[i - 1]))) { ops.push({ t: "del", a: a[i - 1] }); i--; }
       else { ops.push({ t: "ins", u: b[j - 1] }); j--; }
     }
     ops.reverse();
-    const dist = d[n][m];
-    const len = Math.max(n, m);
+    /* 띄어쓰기·문장부호만 다른 곳은 틀린 표시를 하지 않는다 (quiet) */
+    for (const o of ops) {
+      if (o.t !== "eq" && [o.a, o.u].filter(c => c !== undefined).every(ignorable)) o.quiet = true;
+    }
+    /* 점수는 띄어쓰기·문장부호를 뺀 글자끼리 */
+    const ca = a.filter(c => !ignorable(c)), cb = b.filter(c => !ignorable(c));
+    const dist = distance(ca, cb);
+    const len = Math.max(ca.length, cb.length);
     const score = len === 0 ? 100 : Math.round(Math.max(0, 1 - dist / len) * 100);
     return { score, dist, ops };
   }
