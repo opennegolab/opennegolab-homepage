@@ -1,5 +1,5 @@
 import { randomQuestion } from '/haru/questions.js?v=1';
-import { stopSpeech } from '/typing/learn/speech.js?v=2';
+import { showSpeechHelp, speak, stopSpeech } from '/typing/learn/speech.js?v=2';
 
 const quiz = document.querySelector('#clock-quiz');
 const title = document.querySelector('#clock-title');
@@ -52,6 +52,10 @@ function newRound() {
 function hour(value) { return Math.floor(value / 4) + 1; }
 function minute(value) { return value % 4 * 15; }
 function label(value) { return hour(value) + '시' + (minute(value) ? ' ' + minute(value) + '분' : ''); }
+/* 고른 보기를 소리로 — 시는 고유어(한 시·두 시), 분은 한자어(십오 분)로 읽게 글자로 바꿔 준다 */
+const HOURS = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두'];
+const MINUTES = { 15: '십오', 30: '삼십', 45: '사십오' };
+function spoken(value) { return HOURS[hour(value)] + ' 시' + (minute(value) ? ' ' + MINUTES[minute(value)] + ' 분' : ''); }
 
 function dial(value) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -107,6 +111,7 @@ function draw(focus = false) {
     status.setAttribute('role', 'status');
     for (const value of question.choices) {
       const option = button(label(value), () => {
+        speak(spoken(value), () => showSpeechHelp(voiceStatus));   /* 고른 시각을 읽어 준다 (운영자 요청) */
         const current = state.question;
         if (current.solved || current.wrong.includes(value)) return;
         const correct = value === current.time;
