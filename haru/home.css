@@ -84,6 +84,17 @@ main { padding-bottom: 1.5rem; }
   .mascot { height: clamp(110px, 20vh, 170px); }
 }
 
-/* 처음 화면 아래 '하루랑 소개' 링크 — 선생님·보호자용 (/haru/about) */
-.about-link { margin: 1.2rem 0 0; text-align: center; }
-.about-link a { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .8rem; color: var(--haru-green); font-weight: 750; }
+/* 오른쪽 위 '소개' — 선생님·보호자용 하루랑 소개 (/haru/about) */
+.about-top {
+  display: inline-flex; align-items: center; min-height: 48px; padding: .45rem .8rem;
+  border: 1px solid var(--haru-line); border-radius: .85rem; background: white;
+  color: var(--haru-green); font-weight: 800; text-decoration: none; white-space: nowrap;
+}
+.about-top:hover { border-color: var(--haru-green); }
+@media (max-width: 430px) { .about-top { padding: .35rem .6rem; } }
+/* 아주 좁은 휴대폰(320~380px): 로고·간격을 줄여 '소개'까지 한 줄에 */
+@media (max-width: 380px) {
+  .home-header { gap: .35rem; }
+  .home-header img { width: 100px; }
+  .about-top { padding: .3rem .5rem; font-size: .9rem; }
+}
