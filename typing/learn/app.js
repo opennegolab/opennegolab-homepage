@@ -456,7 +456,7 @@ function paymentScreen(shop) {
           option.classList.add('right');
           grid.classList.add('is-done');
           feedback('');
-          setTimeout(() => { if (state.view === 'change') changeShop('receive'); }, 1200);
+          setTimeout(() => { if (state.view === 'change') changeShop('receive'); }, 500);   /* ✓ 만 잠깐 보이고 바로 받기 (1.2초는 느리다는 운영자 의견) */
         } else {
           option.classList.add('wrong');
           miss('낸 돈에서 주문 금액을 빼 보세요.');
