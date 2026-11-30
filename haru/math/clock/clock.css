@@ -37,3 +37,9 @@
 @media (prefers-reduced-motion: reduce) { .clock-options .clock-wrong { animation: none; } }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .clock-app .controls { justify-content: center; }
+
+/* 맞힌 뒤 저절로 다음 문제로 넘어가기까지 차오르는 막대 — 비교하기·돈 계산과 같은 모양 */
+.auto-next { display: block; width: min(100%, 240px); height: 6px; margin: .8rem auto 0; border-radius: 3px; background: #e1e6de; overflow: hidden; }
+.auto-next i { display: block; height: 100%; width: 0; background: var(--haru-green, #24543c); animation: auto-next-fill var(--t, 1500ms) linear forwards; }
+@keyframes auto-next-fill { to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .auto-next i { animation-duration: 0s; width: 100%; } }

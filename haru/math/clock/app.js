@@ -116,7 +116,7 @@ function draw(focus = false) {
           styleAnswer(choice, current.choices[index], state.question);
         }
         status.textContent = correct ? '정답' : '오답';
-        if (correct) advanceTimer = setTimeout(advance, feedbackTime);
+        if (correct) { options.after(nextBar()); advanceTimer = setTimeout(advance, feedbackTime); }
       });
       styleAnswer(option, value, question);
       options.append(option);
@@ -124,10 +124,20 @@ function draw(focus = false) {
     /* '문제 듣기' 버튼은 없앰 (운영자 요청) */
     quiz.append(progress, node('p', prompt, 'clock-prompt'), dial(question.time), options, status);
     if (question.solved) {
+      options.after(nextBar());
       advanceTimer = setTimeout(advance, feedbackTime);
     }
   }
   if (focus) title.focus({ preventScroll: true });
+}
+
+/* 맞힌 뒤 저절로 다음 문제로 넘어가기까지 차오르는 막대 (비교하기·돈 계산과 같음) */
+function nextBar() {
+  const bar = node('span', '', 'auto-next');
+  bar.style.setProperty('--t', feedbackTime + 'ms');
+  bar.setAttribute('aria-hidden', 'true');
+  bar.append(node('i'));
+  return bar;
 }
 
 function styleAnswer(option, value, question) {
