@@ -59,11 +59,9 @@ section { display: grid; gap: 1.25rem; }
 .hero-copy { display: grid; gap: 1rem; min-width: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; list-style: none; }
 .chips li { padding: .3rem .8rem; border-radius: 999px; background: var(--green-soft); color: var(--green); font-weight: 700; font-size: .9rem; }
-.address { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .75rem .9rem; border-radius: 1rem; background: var(--surface); border: 1px solid var(--line); }
-.address code { font-family: var(--body); font-weight: 800; font-size: 1.1rem; color: var(--ink); user-select: all; }
-.address button { margin-left: auto; padding: .45rem .9rem; border-radius: .7rem; border: 1.5px solid var(--green); background: transparent; color: var(--green); font: inherit; font-weight: 700; cursor: pointer; }
-.address button:focus-visible, .address a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
-.address a { color: var(--green); font-weight: 700; }
+
+.start-button { display: inline-flex; align-items: center; min-height: 3rem; padding: .5rem 1.5rem; border-radius: 999px; background: var(--green); color: #fff; font-weight: 800; font-size: 1.05rem; text-decoration: none; }
+.start-button:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 
 /* 휴대폰 틀 */
 .phone { margin: 0; display: grid; gap: .6rem; justify-items: center; min-width: 0; }
@@ -124,10 +122,6 @@ footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line
   .reward { grid-template-columns: minmax(0, 1fr); padding: 1.2rem; }
   .reward .phone .frame { max-width: 13rem; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .address button { transition: background-color .15s; }
-}
-.address button:hover { background: var(--green-soft); }
 
 body { margin: 0; }
 .haru-top .haru-top-action { margin-left: auto; }
@@ -153,11 +147,7 @@ body { margin: 0; }
         <li>설치 없이 브라우저로</li>
         <li>휴대폰·태블릿·PC</li>
       </ul>
-      <div class="address">
-        <code id="site-address">www.opennegolab.com/haru</code>
-        <a href="/haru/start">시작하기</a>
-        <button type="button" id="copy-address">주소 복사</button>
-      </div>
+      <p><a class="start-button" href="/haru/start">시작하기</a></p>
     </div>
     <figure class="phone">
       <div class="frame"><img src="/haru/about/images/home.webp" alt="하루랑 처음 화면: 하루 캐릭터와 한글 공부·수학·키오스크·패스트푸드 메뉴" width="480" height="683"></div>
@@ -291,32 +281,14 @@ body { margin: 0; }
   <section aria-labelledby="begin">
     <h2 id="begin">시작하기</h2>
     <ol class="start">
-      <li><strong>주소 열기</strong><span>휴대폰이나 태블릿 브라우저에서 www.opennegolab.com/haru 를 열어요. 카카오톡 안에서 열면 소리가 안 나서 크롬으로 여는 것이 좋아요.</span></li>
+      <li><strong>시작하기 누르기</strong><span>이 페이지의 '시작하기'를 눌러요. 카카오톡 안에서 열었다면 소리가 안 나서 크롬으로 여는 것이 좋아요.</span></li>
       <li><strong>보호자 로그인 또는 둘러보기</strong><span>계정이 있으면 로그인하고 공부할 아이를 고르고, 없으면 '둘러보기'를 눌러요.</span></li>
       <li><strong>활동 고르기</strong><span>한글 공부·수학·키오스크·패스트푸드 중에서 골라 바로 시작해요.</span></li>
     </ol>
   </section>
 
-  <footer>하루랑 · www.opennegolab.com/haru</footer>
+  <footer>하루랑</footer>
 </div>
-
-<script>
-(function () {
-  var btn = document.getElementById('copy-address');
-  var text = 'https://www.opennegolab.com/haru';
-  function selectAddress() {
-    var el = document.getElementById('site-address');
-    var range = document.createRange(); range.selectNodeContents(el);
-    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-  }
-  btn.addEventListener('click', function () {
-    var done = function () { btn.textContent = '복사했어요'; setTimeout(function () { btn.textContent = '주소 복사'; }, 1600); };
-    try {
-      navigator.clipboard.writeText(text).then(done, function () { selectAddress(); btn.textContent = '주소를 길게 눌러 복사해 주세요'; });
-    } catch (e) { selectAddress(); btn.textContent = '주소를 길게 눌러 복사해 주세요'; }
-  });
-})();
-</script>
   </main>
 </body>
 </html>
