@@ -18,19 +18,18 @@
   <link rel="stylesheet" href="/haru/brand.css?v=6">
   <link rel="stylesheet" href="/typing/learn/style.css?v=48">
   <style>
+    /* 키오스크 메뉴와 같은 카드: 흰 상자·얇은 테두리, 사진이 위를 꽉 채움 (운영자 요청) */
     #math-menu { max-width: 780px; }
     .math-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .math-menu .photo-card img {
-      height: clamp(66px, 17vw, 132px);
-      aspect-ratio: auto;
-      object-fit: contain;
-      background: var(--haru-cream);
+    .math-menu a.photo-card {
+      text-decoration: none; color: inherit; font-weight: 700;
+      border: 1px solid var(--line); border-radius: var(--haru-radius); background: var(--paper);
+      touch-action: manipulation;
     }
-    .math-menu .card-copy { gap: .15rem; }
-    .math-menu .card-copy strong { font-size: clamp(1.05rem, 2.6vw, 1.3rem); }
-    .math-menu .card-copy small { font-size: clamp(.85rem, 2vw, 1rem); word-break: keep-all; }
-    .math-menu a.photo-card { text-decoration: none; color: inherit; }
-    @media (max-width: 640px) { .math-menu .card-copy { padding: .5rem; } }
+    .math-menu a.photo-card:hover { border-color: var(--green); }
+    .math-menu a.photo-card:active { background: #dcece1; }
+    .math-menu .photo-card img { height: auto; }   /* width·height 속성 대신 16:9 비율로 (키오스크와 같은 높이) */
+    .math-menu .card-copy small { word-break: keep-all; }
   </style>
 </head>
 <body>
@@ -48,11 +47,11 @@
     <nav class="grid math-menu" aria-label="수학 학습">
       <a class="photo-card" href="/haru/math/calc">
         <img src="/haru/math/assets/calc.svg" alt="" width="480" height="270">
-        <span class="card-copy"><strong>덧셈·뺄셈</strong><small>1·2·3단계로 계산하기</small></span>
+        <span class="card-copy"><strong>덧셈·뺄셈</strong><small>1·2·3단계</small></span>
       </a>
       <a class="photo-card" href="/haru/math/compare">
         <img src="/haru/math/assets/compare.svg" alt="" width="480" height="270">
-        <span class="card-copy"><strong>비교하기</strong><small>길이·크기·개수 비교</small></span>
+        <span class="card-copy"><strong>비교하기</strong><small>길이·크기·개수</small></span>
       </a>
       <a class="photo-card" href="/haru/money">
         <img src="/typing/learn/images/bank-6.webp" alt="" width="480" height="300">
