@@ -86,7 +86,7 @@ main { padding-bottom: 1.5rem; }
 
 /* 오른쪽 위 '소개' — 선생님·보호자용 하루랑 소개 (/haru/about) */
 .about-top {
-  display: inline-flex; align-items: center; min-height: 48px; padding: .45rem .8rem;
+  display: inline-flex; align-items: center; min-height: 48px; padding: .45rem 1.1rem; font-size: 1.05rem;
   border: 1px solid var(--haru-line); border-radius: .85rem; background: white;
   color: var(--haru-green); font-weight: 800; text-decoration: none; white-space: nowrap;
 }
@@ -96,5 +96,10 @@ main { padding-bottom: 1.5rem; }
 @media (max-width: 380px) {
   .home-header { gap: .35rem; }
   .home-header img { width: 100px; }
-  .about-top { padding: .3rem .5rem; font-size: .9rem; }
+  .about-top { padding: .3rem .6rem; font-size: .95rem; }
+}
+@media (max-width: 340px) {
+  .home-header { gap: .25rem; padding-inline: .75rem; }
+  .home-header img { width: 84px; }
+  .stars-link { padding: .3rem .45rem; }
 }
