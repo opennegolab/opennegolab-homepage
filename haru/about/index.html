@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko" data-haru>
+<head>
+  <meta charset="utf-8">
+  <script src="/haru/external-browser.js?v=2"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="아이의 생활 자립을 돕는 학습 앱 하루랑 소개 — 한글 공부, 수학, 키오스크·ATM 생활 연습.">
+  <link rel="canonical" href="https://www.opennegolab.com/haru/about">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="하루랑 소개">
+  <meta property="og:description" content="아이의 생활 자립을 돕는 학습 앱 — 한글 공부, 수학, 키오스크·ATM 생활 연습">
+  <meta property="og:url" content="https://www.opennegolab.com/haru/about">
+  <meta property="og:image" content="https://www.opennegolab.com/haru/assets/share.png?v=2">
+  <meta name="theme-color" content="#fff8e9">
+  <title>하루랑 소개</title>
+  <link rel="icon" href="/haru/assets/favicon.png">
+  <link rel="manifest" href="/haru/manifest.webmanifest">
+  <link rel="stylesheet" href="/haru/brand.css?v=6">
+  <style>
+/* 하루랑 소개 (/haru/about) — 선생님·보호자에게 보여 주는 한 장짜리 소개. 앱과 같은 톤 — 따뜻한 아이보리 바탕, 짙은 초록 글씨, 파스텔 영역 카드. 위에서 아래로 한 줄 흐름, 실제 화면은 휴대폰 틀 안에 */
+:root {
+  --bg: var(--haru-background, #fbfaf5);
+  --surface: #ffffff;
+  --ink: #1f2e26;
+  --muted: #56655b;
+  --green: var(--haru-green, #24543c);
+  --green-soft: #e3efe4;
+  --sky: #e1edf6;
+  --lilac: #ece6f5;
+  --apricot: #fbe8d8;
+  --honey: #fcf1cc;
+  --line: #e4ddcd;
+  --phone: #2b3530;
+  --display: var(--haru-font);
+  --body: var(--haru-font);
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.7;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.wrap {
+  max-width: 64rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 3rem; display: grid; gap: 3.5rem;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); color: var(--green); }
+h3 { font-size: 1.3rem; }
+p { margin: 0; }
+.eyebrow { font-size: .85rem; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
+section { display: grid; gap: 1.25rem; }
+.lead { font-size: 1.1rem; color: var(--muted); max-width: 40rem; }
+
+/* 첫 부분 */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+.hero h1 { font-size: clamp(3rem, 9vw, 4.6rem); color: var(--green); }
+.hero .tagline { text-wrap: balance; font-family: var(--display); font-weight: 800; font-size: clamp(1.35rem, 3.6vw, 1.8rem); }
+.hero-copy { display: grid; gap: 1rem; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; list-style: none; }
+.chips li { padding: .3rem .8rem; border-radius: 999px; background: var(--green-soft); color: var(--green); font-weight: 700; font-size: .9rem; }
+.address { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .75rem .9rem; border-radius: 1rem; background: var(--surface); border: 1px solid var(--line); }
+.address code { font-family: var(--body); font-weight: 800; font-size: 1.1rem; color: var(--ink); user-select: all; }
+.address button { margin-left: auto; padding: .45rem .9rem; border-radius: .7rem; border: 1.5px solid var(--green); background: transparent; color: var(--green); font: inherit; font-weight: 700; cursor: pointer; }
+.address button:focus-visible, .address a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.address a { color: var(--green); font-weight: 700; }
+
+/* 휴대폰 틀 */
+.phone { margin: 0; display: grid; gap: .6rem; justify-items: center; min-width: 0; }
+.phone .frame { width: 100%; max-width: 15rem; padding: .45rem; border-radius: 1.6rem; background: var(--phone); box-shadow: 0 14px 30px -18px rgba(20, 40, 30, .55); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 1.2rem; }
+.phone figcaption { font-size: .9rem; color: var(--muted); text-align: center; }
+.hero .phone .frame { max-width: 17rem; }
+
+/* 학습 영역 세 칸 */
+.areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.area { padding: 1.3rem 1.3rem 1.4rem; border-radius: 1.25rem; display: grid; align-content: start; gap: .7rem; min-width: 0; }
+.area.korean { background: var(--sky); }
+.area.math { background: var(--lilac); }
+.area.life { background: var(--apricot); }
+.area ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+.area li::marker { color: var(--green); }
+.area small { display: block; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+
+/* 실제 화면 */
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 1rem; max-width: 52rem; }
+
+/* 만든 방식 */
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.ways li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .9rem; align-items: start; padding: 1.1rem; border-radius: 1rem; background: var(--surface); border: 1px solid var(--line); }
+.ways svg { width: 2.6rem; height: 2.6rem; padding: .5rem; border-radius: .8rem; background: var(--green-soft); stroke: var(--green); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ways strong { display: block; font-size: 1.05rem; }
+.ways span { color: var(--muted); font-size: .95rem; }
+
+/* 별 */
+.reward { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); gap: 2rem; align-items: center; padding: 1.6rem; border-radius: 1.5rem; background: var(--honey); }
+.reward-copy { display: grid; gap: .9rem; min-width: 0; }
+.reward dl { margin: 0; display: grid; gap: .6rem; }
+.reward dt { font-weight: 800; }
+.reward dd { margin: 0; color: var(--muted); }
+
+/* 보호자 */
+.guardian { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.guardian li { padding: 1.1rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--surface); display: grid; gap: .3rem; align-content: start; }
+.guardian strong { font-size: 1.05rem; }
+.guardian span { color: var(--muted); font-size: .95rem; }
+
+/* 시작하기 — 실제 순서라 번호 */
+.start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; counter-reset: step; }
+.start li { counter-increment: step; display: grid; gap: .4rem; padding: 1.1rem 1.1rem 1.2rem; border-radius: 1rem; background: var(--green-soft); }
+.start li::before { content: counter(step); width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: var(--bg); font-weight: 800; }
+.start span { color: var(--muted); font-size: .95rem; }
+
+footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+
+@media (max-width: 860px) {
+  .areas, .guardian, .start { grid-template-columns: minmax(0, 1fr); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .wrap { gap: 2.75rem; padding-block: 1.5rem 2.5rem; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .ways { grid-template-columns: minmax(0, 1fr); }
+  .reward { grid-template-columns: minmax(0, 1fr); padding: 1.2rem; }
+  .reward .phone .frame { max-width: 13rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .address button { transition: background-color .15s; }
+}
+.address button:hover { background: var(--green-soft); }
+
+body { margin: 0; }
+.haru-top .haru-top-action { margin-left: auto; }
+</style>
+</head>
+<body>
+  <header class="haru-top">
+    <nav class="haru-top-inner" aria-label="하루랑">
+      <a class="haru-return" href="/haru" aria-label="하루랑 처음으로"><img src="/haru/assets/logo.png" width="123" height="44" alt="하루랑"></a>
+      <a class="haru-return haru-top-action" href="/haru/start">시작하기</a>
+    </nav>
+  </header>
+  <main>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">열린협상연구소가 만든 생활 학습 앱</p>
+      <h1>하루랑</h1>
+      <p class="tagline">아이의 생활 자립을 돕는 학습 앱</p>
+      <p class="lead">한글·수학부터 키오스크 주문, ATM 이용까지. 아이가 생활에 필요한 글·수·생활 기술을 하루와 함께 반복해서 연습해요.</p>
+      <ul class="chips" aria-label="쓰는 방법">
+        <li>무료</li>
+        <li>설치 없이 브라우저로</li>
+        <li>휴대폰·태블릿·PC</li>
+      </ul>
+      <div class="address">
+        <code id="site-address">www.opennegolab.com/haru</code>
+        <a href="/haru/start">시작하기</a>
+        <button type="button" id="copy-address">주소 복사</button>
+      </div>
+    </div>
+    <figure class="phone">
+      <div class="frame"><img src="/haru/about/images/home.webp" alt="하루랑 처음 화면: 하루 캐릭터와 한글 공부·수학·키오스크·패스트푸드 메뉴" width="480" height="683"></div>
+      <figcaption>처음 화면</figcaption>
+    </figure>
+  </header>
+
+  <section aria-labelledby="who">
+    <h2 id="who">누구를 위한 앱인가요</h2>
+    <p class="lead">초등 저학년, 그리고 특수교육이 필요한 아이를 위해 만들었어요. 같은 활동을 여러 번 반복하며 스스로 해 보는 경험을 쌓도록, 화면마다 할 일을 하나씩만 보여 줘요.</p>
+  </section>
+
+  <section aria-labelledby="what">
+    <h2 id="what">무엇을 연습하나요</h2>
+    <div class="areas">
+      <article class="area korean">
+        <h3>한글 공부</h3>
+        <ul>
+          <li>받아쓰기 <small>소리만 듣고 쓰기</small></li>
+          <li>질문에 답하기</li>
+          <li>보고 쓰기 <small>생활 문장 따라 쓰기</small></li>
+        </ul>
+        <small>보호자·선생님이 아이에게 맞는 문제를 직접 넣을 수 있어요.</small>
+      </article>
+      <article class="area math">
+        <h3>수학</h3>
+        <ul>
+          <li>덧셈·뺄셈 3단계 <small>받아올림·받아내림까지</small></li>
+          <li>비교하기 <small>길이·높이·크기·무게·개수·수</small></li>
+          <li>시계 읽기 <small>정각·15분·30분·45분</small></li>
+          <li>돈 계산 <small>지폐 알아보기·금액 비교·금액 만들기·거스름돈</small></li>
+        </ul>
+      </article>
+      <article class="area life">
+        <h3>생활 연습</h3>
+        <ul>
+          <li>키오스크 <small>마트·카페·음식점에서 주문하고 현금으로 결제한 뒤 거스름돈 받기</small></li>
+          <li>패스트푸드 주문</li>
+          <li>ATM 입금·출금 <small>카드 넣기 → 거래 선택 → 돈 넣기·받기 → 카드 받기</small></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="screens">
+    <h2 id="screens">실제 화면</h2>
+    <div class="gallery">
+      <figure class="phone">
+        <div class="frame"><img src="/haru/about/images/typing.webp" alt="한글 공부 보고 쓰기: 맞힌 뒤 큰 초록 체크 표시" width="480" height="500" loading="lazy"></div>
+        <figcaption>한글 공부 — 맞으면 ✓</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="frame"><img src="/haru/about/images/clock.webp" alt="시계 읽기: 시계 그림과 보기 3개, 고른 보기에 체크" width="480" height="550" loading="lazy"></div>
+        <figcaption>시계 읽기</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="frame"><img src="/haru/about/images/kiosk-order.webp" alt="카페 키오스크 주문 화면: 음료 사진과 가격" width="480" height="600" loading="lazy"></div>
+        <figcaption>카페 키오스크 주문</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="frame"><img src="/haru/about/images/change.webp" alt="거스름돈 받기: 주문 금액과 낸 돈, 지폐 그림이 있는 보기 3개" width="480" height="566" loading="lazy"></div>
+        <figcaption>거스름돈은 얼마일까요?</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="frame"><img src="/haru/about/images/atm.webp" alt="ATM 연습: 이용 순서 사진, 어서 오세요 화면, 카드·현금 투입구" width="480" height="550" loading="lazy"></div>
+        <figcaption>ATM 입금·출금</figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="frame"><img src="/haru/about/images/compare.webp" alt="길이 비교: 더 긴 연필 고르기" width="480" height="383" loading="lazy"></div>
+        <figcaption>비교하기 — 길이</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">이렇게 만들었어요</h2>
+    <ul class="ways">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        <div><strong>결과는 ✓ / ✕만</strong><span>칭찬이나 지적 문장 없이 맞았는지만 보여 줘서 부담을 줄였어요.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+        <div><strong>맞히면 저절로 다음 문제</strong><span>틀리면 남은 보기에서 다시 골라 볼 수 있어요. 기다리지 않고 바로 이어서 연습해요.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>
+        <div><strong>소리로 읽어 줘요</strong><span>문제를 기기 음성으로 읽어 주고, 다시 듣기도 할 수 있어요.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 15l5-4 4 3 3-2 6 4"/><circle cx="15.5" cy="9" r="1.5"/></svg>
+        <div><strong>실제 사진과 큰 글씨</strong><span>지폐·음식·ATM 투입구를 실제 사진으로 보여 줘서 생활로 옮기기 쉬워요.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h9M5 17h11"/></svg>
+        <div><strong>한글은 글자만 채점</strong><span>띄어쓰기와 쉼표·마침표 같은 문장부호는 점수에 넣지 않아요.</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+        <div><strong>휴대폰에서 바로</strong><span>갤럭시 같은 휴대폰을 세로·가로로 들어도, 태블릿이나 PC에서도 쓸 수 있어요.</span></div>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="stars">
+    <h2 id="stars">계속하고 싶게</h2>
+    <div class="reward">
+      <div class="reward-copy">
+        <dl>
+          <div><dt>별</dt><dd>한 세트를 70점 이상으로 마치면 별 1개를 받아요. (예: 10문제 중 7개 이상, 키오스크는 같은 곳에서 주문 3번)</dd></div>
+          <div><dt>하루 꾸미기</dt><dd>별을 모으면 모자·안경·목도리·옷·신발·배경이 하나씩 열려요. 별을 쓰지 않고, 모은 수만큼 열려요.</dd></div>
+          <div><dt>도장</dt><dd>한글 공부·수학·마트·카페·ATM 같은 곳을 처음 해냈을 때 도장이 찍혀요.</dd></div>
+        </dl>
+      </div>
+      <figure class="phone">
+        <div class="frame"><img src="/haru/about/images/stars.webp" alt="내 별 화면: 모은 별 수와 하루 꾸미기" width="480" height="666" loading="lazy"></div>
+        <figcaption>내 별 · 하루 꾸미기</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="for-adults">
+    <h2 id="for-adults">보호자·선생님께</h2>
+    <ul class="guardian">
+      <li><strong>아이별 기록</strong><span>보호자 계정 하나로 아이를 여러 명 등록할 수 있어요. 아이마다 별·도장이 따로 저장되어 다른 기기에서도 이어서 해요.</span></li>
+      <li><strong>문제 직접 넣기</strong><span>'문제 설정'에서 받아쓰기·질문·보고 쓰기 문제를 아이 수준에 맞게 만들 수 있어요. 기본 문제도 늘 함께 나와요.</span></li>
+      <li><strong>둘러보기</strong><span>로그인 없이 바로 써 볼 수 있어요. 둘러보기에서 모은 별은 그 기기에만 남아요.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="begin">
+    <h2 id="begin">시작하기</h2>
+    <ol class="start">
+      <li><strong>주소 열기</strong><span>휴대폰이나 태블릿 브라우저에서 www.opennegolab.com/haru 를 열어요. 카카오톡 안에서 열면 소리가 안 나서 크롬으로 여는 것이 좋아요.</span></li>
+      <li><strong>보호자 로그인 또는 둘러보기</strong><span>계정이 있으면 로그인하고 공부할 아이를 고르고, 없으면 '둘러보기'를 눌러요.</span></li>
+      <li><strong>활동 고르기</strong><span>한글 공부·수학·키오스크·패스트푸드 중에서 골라 바로 시작해요.</span></li>
+    </ol>
+  </section>
+
+  <footer>하루랑 · 열린협상연구소 · www.opennegolab.com/haru</footer>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy-address');
+  var text = 'https://www.opennegolab.com/haru';
+  function selectAddress() {
+    var el = document.getElementById('site-address');
+    var range = document.createRange(); range.selectNodeContents(el);
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+  }
+  btn.addEventListener('click', function () {
+    var done = function () { btn.textContent = '복사했어요'; setTimeout(function () { btn.textContent = '주소 복사'; }, 1600); };
+    try {
+      navigator.clipboard.writeText(text).then(done, function () { selectAddress(); btn.textContent = '주소를 길게 눌러 복사해 주세요'; });
+    } catch (e) { selectAddress(); btn.textContent = '주소를 길게 눌러 복사해 주세요'; }
+  });
+})();
+</script>
+  </main>
+</body>
+</html>

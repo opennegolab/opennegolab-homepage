@@ -83,3 +83,7 @@ main { padding-bottom: 1.5rem; }
   .learning-menu img { height: clamp(100px, 16vh, 150px); }
   .mascot { height: clamp(110px, 20vh, 170px); }
 }
+
+/* 처음 화면 아래 '하루랑 소개' 링크 — 선생님·보호자용 (/haru/about) */
+.about-link { margin: 1.2rem 0 0; text-align: center; }
+.about-link a { display: inline-flex; align-items: center; min-height: 44px; padding: .3rem .8rem; color: var(--haru-green); font-weight: 750; }
