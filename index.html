@@ -430,6 +430,20 @@ header.solid .hd .ask:hover{background:#173763}
 .vplay span{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:.2s}
 .vthumb:hover .vplay span{transform:scale(1.08)}
 .vplay svg{width:20px;height:20px;margin-left:3px}
+.vthumb:focus-visible{outline:3px solid var(--lime-b);outline-offset:-3px}
+/* 영상 오버레이 — 썸네일을 누르면 화면 가운데 큰 창으로 재생한다.
+   창 크기는 화면 너비와 높이 둘 다에 맞춘다 (가로 휴대폰에서도 위아래가 잘리지 않게) */
+.vmodal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
+        padding:clamp(16px,4vw,48px);background:rgba(6,10,18,.84);backdrop-filter:blur(4px)}
+.vmodal.open{display:flex}
+.vmodal .vbox{position:relative;width:min(1120px,100%,calc((100vh - 120px) * 16 / 9));aspect-ratio:16/9;
+              background:#000;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.vmodal iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vmodal .vclose{position:absolute;top:clamp(10px,2vw,22px);right:clamp(10px,2vw,22px);width:46px;height:46px;
+                border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;
+                display:flex;align-items:center;justify-content:center;transition:.18s}
+.vmodal .vclose:hover,.vmodal .vclose:focus-visible{background:rgba(255,255,255,.26)}
+.vmodal .vclose svg{width:20px;height:20px}
 .vmeta{padding:18px 20px 22px;text-align:center}
 .vmeta h4{font-size:15.5px;font-weight:700;letter-spacing:-.4px;line-height:1.45}
 .vmeta p{margin-top:6px;font-size:13px;color:var(--ink-2);font-weight:500;line-height:1.6}
@@ -1088,13 +1102,49 @@ footer a:hover{color:#C9D4E1}
     if (!reduced) play();
   });
 
-  /* ---------- 유튜브 : 썸네일만 먼저, 누르면 그때 재생 ---------- */
+  /* ---------- 유튜브 : 썸네일만 먼저, 누르면 화면 가운데 오버레이로 재생 ----------
+     재생 창은 하나만 만들어 두고 같이 쓴다. 닫을 때 iframe 을 지워야 소리가 멈춘다 */
+  var vmodal = document.createElement('div');
+  vmodal.className = 'vmodal';
+  vmodal.setAttribute('role', 'dialog');
+  vmodal.setAttribute('aria-modal', 'true');
+  vmodal.setAttribute('aria-label', '영상 재생');
+  vmodal.innerHTML = '<div class="vbox"></div>' +
+    '<button class="vclose" type="button" aria-label="영상 닫기"><svg viewBox="0 0 24 24" fill="none">' +
+    '<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>';
+  document.body.appendChild(vmodal);
+  var vbox = vmodal.querySelector('.vbox');
+  var vback = null;                                   /* 닫은 뒤 눌렀던 썸네일로 초점을 돌려준다 */
+
+  function openVideo(id, from){
+    vback = from || null;
+    vbox.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) +
+      '?autoplay=1&rel=0&playsinline=1" title="영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    vmodal.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';  /* 뒤 화면이 스크롤되지 않게 */
+    vmodal.querySelector('.vclose').focus();
+  }
+  function closeVideo(){
+    if (!vmodal.classList.contains('open')) return;
+    vmodal.classList.remove('open');
+    vbox.innerHTML = '';
+    document.documentElement.style.overflow = '';
+    if (vback) vback.focus();
+  }
+  vmodal.querySelector('.vclose').addEventListener('click', closeVideo);
+  vmodal.addEventListener('click', function(e){ if (e.target === vmodal) closeVideo(); });   /* 바깥 어두운 곳 */
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeVideo(); });
+
   [].slice.call(document.querySelectorAll('.vthumb')).forEach(function(el){
     var id = el.getAttribute('data-yt');
     el.style.backgroundImage = "url(https://i.ytimg.com/vi/" + id + "/hqdefault.jpg)";
     el.innerHTML = '<div class="vplay"><span><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5z" fill="#1A1D21"/></svg></span></div>';
-    el.addEventListener('click', function(){
-      el.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0" title="영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('aria-label', '영상 재생');
+    el.addEventListener('click', function(){ openVideo(id, el); });
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVideo(id, el); }
     });
   });
 
