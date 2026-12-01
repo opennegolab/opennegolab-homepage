@@ -477,6 +477,11 @@ header.solid .hd .ask:hover{background:#173763}
 
 /* 시뮬레이터 섹션 마무리 — 박스 없이 버튼 하나만 가운데 */
 .simgo{justify-content:center;margin-top:clamp(34px,4.4vw,52px)}
+/* 시뮬레이터 영상 — 어두운 바탕이라 카드 테두리를 은은하게. 3개는 한 줄, 휴대폰은 세로로 */
+.simvids{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.simvids .vcard{background:rgba(255,255,255,.045);border-color:var(--line-d)}
+.simvids .vcard:hover{border-color:rgba(154,211,52,.32);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+@media(max-width:820px){.simvids{grid-template-columns:1fr;gap:14px}}
 .btn.goSim{background:#fff;border-color:#fff;color:#0E1C33;box-shadow:0 12px 32px rgba(0,0,0,.26)}
 .btn.goSim:hover{background:#F2F6FC;border-color:#F2F6FC;transform:translateY(-2px)}
 
@@ -865,6 +870,13 @@ footer a:hover{color:#C9D4E1}
           <li>교육 전후를 같은 기준으로 비교한 성장 기록</li>
         </ul>
       </div>
+    </div>
+
+    <!-- 시뮬레이터 영상 : data-yt 에 유튜브 영상 ID 만 넣으면 됩니다 (썸네일·재생은 아래 공용 코드가 처리) -->
+    <div class="simvids">
+      <div class="vcard"><div class="vthumb" data-yt="SkHhjPeJmkE"></div></div>
+      <div class="vcard"><div class="vthumb" data-yt="B6cFvif9VaA"></div></div>
+      <div class="vcard"><div class="vthumb" data-yt="_VpG3ozqLos"></div></div>
     </div>
 
     <div class="acts simgo">
