@@ -17,6 +17,7 @@
   <link rel="manifest" href="/haru/manifest.webmanifest">
   <link rel="stylesheet" href="/haru/brand.css?v=6">
   <link rel="stylesheet" href="/typing/learn/style.css?v=48">
+  <link rel="stylesheet" href="/haru/practice.css?v=1">
   <style>
     #compare-app { max-width: 900px; }
     .compare-menu .photo-card, .compare-option { background: white; }
@@ -70,7 +71,6 @@
     .compare-option:disabled { cursor: default; opacity: 1; color: inherit; }
     .compare-scene { display: grid; place-items: center; margin-bottom: 1rem; padding: .6rem; border-radius: 1rem; background: #f7f3ea; }
     .compare-scene svg { width: min(100%, 420px); height: auto; }
-    .compare-progress { margin: 0 0 .2rem; font-weight: 800; color: var(--haru-muted, #526456); font-size: .95rem; }
     .compare-done { display: grid; gap: .35rem; padding: 1.2rem; border-radius: 1rem; background: #fffbea; border: 2px solid #f0d27a; }
     .compare-done strong { font-size: 1.3rem; }
     .compare-done span { color: var(--haru-muted, #526456); font-weight: 700; }
@@ -82,8 +82,8 @@
     @keyframes compare-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
     @media (prefers-reduced-motion: reduce) { .compare-option.wrong { animation: none; } }
   </style>
-  <script src="/haru/rewards.js?v=5"></script>
-  <script type="module" src="/haru/math/compare/app.js?v=10"></script>
+  <script src="/haru/rewards.js?v=6"></script>
+  <script type="module" src="/haru/math/compare/app.js?v=11"></script>
 </head>
 <body>
   <header class="haru-top">

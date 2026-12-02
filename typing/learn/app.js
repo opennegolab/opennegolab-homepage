@@ -4,6 +4,7 @@ import { atm, atmProblems, places, shopProblems, shops } from './content.js?v=24
 import { showSpeechHelp, speak, stopSpeech } from './speech.js?v=2';
 import { randomQuestion } from '/haru/questions.js?v=1';
 import { notes, values as noteValues, total, won } from '/haru/money/currency.js?v=1';
+import { showAnswer } from '/haru/practice.js?v=1';
 
 const app = document.querySelector('#app');
 const back = document.querySelector('#back');
@@ -64,14 +65,17 @@ const SET = 3;
 let kioskSet = { id: null, scores: [] };
 let continueSet = false;   /* '다음 주문'으로 왔으면 세트를 이어 간다 */
 let orderMisses = 0;
+let orderErrors = {};   /* 이 주문에서 틀린 종류 — 학습 기록에 남긴다 (센터 선생님 의견) */
 function startOrder(id) {
   if (!continueSet && id !== 'burger') kioskSet = { id, scores: [] };   /* 패스트푸드는 목록 없이 계속 새 문제라 늘 이어 간다 */
   continueSet = false;
   orderMisses = 0;
+  orderErrors = {};
 }
 /* 틀렸을 때의 안내 — 점수에서 10점 뺀다 */
-function miss(message) {
+function miss(message, kind = '') {
   orderMisses++;
+  if (kind) orderErrors[kind] = (orderErrors[kind] || 0) + 1;
   feedback(message);
 }
 
@@ -234,7 +238,7 @@ function feedbackLine(parent = app) {
 
 function submitCart() {
   const { cart, target } = state;
-  if (!cart.length) return miss('상품을 하나 이상 골라 주세요.');
+  if (!cart.length) return miss('상품을 하나 이상 골라 주세요.', '물건 고르기');
   if (!target) {
     changeShop('cash', { cash: [] });
     return;
@@ -244,10 +248,10 @@ function submitCart() {
   const different = cart.find(line => target.some(goal => goal.item === line.item && goal.count !== line.count));
   if (extra) {
     const action = usesOrderScreen ? '의 수량을 줄여 빼 보세요.' : ' 옆의 빼기를 눌러 보세요.';
-    return miss('문제에 없는 물건이 담겼어요. ' + extra.item.name + action);
+    return miss('문제에 없는 물건이 담겼어요. ' + extra.item.name + action, '물건 고르기');
   }
-  if (missing) return miss('아직 담지 않은 물건이 있어요. 문제와 고른 목록을 비교해 보세요.');
-  if (different) return miss(different.item.name + '의 수량을 문제와 비교해 보세요.');
+  if (missing) return miss('아직 담지 않은 물건이 있어요. 문제와 고른 목록을 비교해 보세요.', '물건 고르기');
+  if (different) return miss(different.item.name + '의 수량을 문제와 비교해 보세요.', '수량');
   changeShop('cash', { cash: [] });
 }
 
@@ -459,7 +463,9 @@ function paymentScreen(shop) {
           setTimeout(() => { if (state.view === 'change') changeShop('receive'); }, 500);   /* ✓ 만 잠깐 보이고 바로 받기 (1.2초는 느리다는 운영자 의견) */
         } else {
           option.classList.add('wrong');
-          miss('낸 돈에서 주문 금액을 빼 보세요.');
+          miss('낸 돈에서 주문 금액을 빼 보세요.', '거스름돈');
+          /* 남은 보기에서 아무거나 누르지 않게 — 정답을 강조해 보여 주고 따라 누르게 한다 (센터 선생님 의견) */
+          showAnswer(grid.children[choices.indexOf(payment.change)], [...grid.children]);
         }
       });
       option.classList.add('change-choice');
@@ -503,7 +509,7 @@ function paymentScreen(shop) {
   const submitCash = button('결제하기', () => {
     const tendered = total(state.cash);
     if (tendered < due) {
-      miss(won(due - tendered) + '이 더 필요해요. 지폐를 더 담아 보세요.');
+      miss(won(due - tendered) + '이 더 필요해요. 지폐를 더 담아 보세요.', '돈 내기');
       return;
     }
     const change = tendered - due;
@@ -653,6 +659,8 @@ function rewardOnce(parent = app) {
   if (!state.set) {
     if (kioskSet.id !== state.id) kioskSet = { id: state.id, scores: [] };
     kioskSet.scores.push(Math.max(0, 100 - orderMisses * 10));
+    /* 학습 기록 — 주문(ATM 은 문제) 하나마다: 실수 없이 끝냈나, 무엇을 틀렸나 */
+    window.HaruRewards?.record?.({ place: state.id, total: 1, first: orderMisses ? 0 : 1, errors: orderErrors });
     const done = kioskSet.scores.length;
     const result = { done, star: null };
     if (done >= SET) {
@@ -710,7 +718,7 @@ function atmScreen(step, scene, choose) {
       const image = option.image ?? notes[option.values?.amount]?.image;
       const action = () => {
         if (!depositPick) { choose(option); return; }
-        if (option.values.amount !== state.target.amount) { miss('문제에 나온 금액을 다시 확인하고 골라 보세요.'); return; }
+        if (option.values.amount !== state.target.amount) { miss('문제에 나온 금액을 다시 확인하고 골라 보세요.', 'ATM 금액'); return; }
         /* 맞는 금액 — 고른 표시만 하고, 현금 투입구를 누르면 다음으로 */
         picked = option;
         feedback('');
@@ -732,7 +740,7 @@ function atmScreen(step, scene, choose) {
     const control = card(title, image, () => {
       if (active && depositPick) {
         if (picked) choose(picked);
-        else miss('넣을 금액을 먼저 골라 주세요.');
+        else miss('넣을 금액을 먼저 골라 주세요.', 'ATM 순서');
       } else if (active) choose(option);
       else {
         const hints = {
@@ -740,7 +748,7 @@ function atmScreen(step, scene, choose) {
           amount: state.values?.deposit ? '돈은 어디에 넣을까요?' : '돈은 어디에서 받을까요?',
           returnCard: '거래가 끝났어요. 아직 챙기지 않은 것이 있는지 살펴보세요.',
         };
-        miss(hints[step] ?? '거래 화면에서 할 일을 먼저 확인해 보세요.');
+        miss(hints[step] ?? '거래 화면에서 할 일을 먼저 확인해 보세요.', 'ATM 순서');
       }
     });
     control.classList.add('atm-slot');
@@ -831,11 +839,11 @@ function atmActivityScreen() {
   atmScreen(step, scene, option => {
     if (step === 'choice' && option.values?.deposit !== state.target.deposit) {
       miss(option.values ? '돈을 넣는 일인지, 꺼내는 일인지 생각해 보세요.' :
-        '돈이 오가는 거래를 골라 보세요.');
+        '돈이 오가는 거래를 골라 보세요.', 'ATM 거래 종류');
       return;
     }
     if (step === 'amount' && option.values.amount !== state.target.amount) {
-      miss('문제에 나온 금액을 다시 확인하고 골라 보세요.');
+      miss('문제에 나온 금액을 다시 확인하고 골라 보세요.', 'ATM 금액');
       return;
     }
     show({ ...state, step: option.next, values: { ...values, ...option.values } });

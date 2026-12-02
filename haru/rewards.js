@@ -1,6 +1,7 @@
 /* 하루랑 보상 — 별 스티커, 장소 도장, 하루 꾸미기
    ------------------------------------------------------------
-   - 학습을 한 판 끝까지 하면 별 1개. 점수와 상관없이 '끝까지 한 것'에 준다
+   - 학습을 한 판 70점 이상으로 끝내면 별 1개 (PASS)
+   - 한 판마다 학습 기록(record)도 남긴다 — /haru/records 에서 본다
    - 장소(한글 공부·수학·돈 계산·마트·카페·음식점·ATM·패스트푸드)에서 처음 성공하면 그 장소 도장
    - 별이 모이면 하루 꾸미기(모자·안경·목도리·옷·신발·배경)가 하나씩 열린다. 별을 쓰지는 않는다
    어디에 저장하나
@@ -111,7 +112,38 @@
   const passed = (right, total) => total > 0 && right * 100 >= PASS * total;
   const needed = total => Math.ceil(total * PASS / 100);
 
-  const rules = { PASS, passed, needed, BOARD, PLACES, PLACE_OF, SLOTS, ITEMS, normalize, applyAward, applyWear, merge, unlocked };
+  /* ---------- 학습 기록 (센터 선생님 의견: 별·도장 말고 첫 시도 정답률·날짜별 추이·자주 틀리는 유형) ----------
+     한 판을 끝낼 때마다 하나씩 남긴다. 키오스크·ATM 은 주문(문제) 하나마다.
+     { place, title, total: 문제 수, first: 처음에 바로 맞힌 수,
+       tags: { 문제 유형: [나온 수, 처음에 틀린 수] }, errors: { 실수 종류: 횟수 } } */
+  const ACTIVITIES = [
+    ["typing", "한글 공부"], ["calc", "덧셈·뺄셈"], ["compare", "비교하기"], ["clock", "시계 읽기"], ["routine", "하루 일과"],
+    ["money", "돈 계산"], ["mart", "마트"], ["cafe", "카페"], ["food", "음식점"], ["atm", "ATM"], ["burger", "패스트푸드"],
+  ];
+  const ACTIVITY_NAME = Object.fromEntries(ACTIVITIES);
+  const shortText = (v, n) => typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : "";
+  const count = (v, max) => Math.min(max, Math.max(0, Math.floor(Number(v) || 0)));
+  function cleanRecord(raw) {
+    const r = raw && typeof raw === "object" ? raw : {};
+    const place = PLACE_OF[r.place] || r.place;
+    if (!ACTIVITY_NAME[place]) return null;
+    const total = count(r.total, 200);
+    if (!total) return null;
+    const tags = {}, errors = {};
+    for (const [name, v] of Object.entries(r.tags && typeof r.tags === "object" ? r.tags : {}).slice(0, 16)) {
+      const key = shortText(name, 24);
+      if (!key || !Array.isArray(v)) continue;
+      const seen = count(v[0], 200);
+      if (seen) tags[key] = [seen, Math.min(seen, count(v[1], 200))];
+    }
+    for (const [name, v] of Object.entries(r.errors && typeof r.errors === "object" ? r.errors : {}).slice(0, 16)) {
+      const key = shortText(name, 24), n = count(v, 200);
+      if (key && n) errors[key] = n;
+    }
+    return { place, title: shortText(r.title, 40) || ACTIVITY_NAME[place], total, first: Math.min(total, count(r.first, 200)), tags, errors };
+  }
+
+  const rules = { PASS, passed, needed, BOARD, PLACES, PLACE_OF, SLOTS, ITEMS, ACTIVITIES, normalize, applyAward, applyWear, merge, unlocked, cleanRecord };
   if (typeof module === "object" && module.exports) { module.exports = rules; return; }
 
   /* ---------- 그림 — 하루 그림(haru-base.webp, 420×508) 위에 얹는다. 같은 좌표계 ---------- */
@@ -270,6 +302,37 @@
     return d;
   }
 
+  /* ---------- 학습 기록 — 아이를 골랐으면 서버, 둘러보기는 이 기기에 (최근 400개) ---------- */
+  const RECORDS = "haru.records.v1";
+  async function record(raw) {
+    const rec = cleanRecord(raw);
+    if (!rec) return;
+    await ready;
+    if (!childMode()) {
+      const list = Array.isArray(read(RECORDS)) ? read(RECORDS) : [];
+      list.push({ ...rec, at: new Date().toISOString() });
+      write(RECORDS, list.slice(-400));
+      return;
+    }
+    try {
+      await fetch("/api/typing/records", {
+        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(rec), keepalive: true,
+      });
+    } catch (e) {}   /* 기록은 놓쳐도 공부는 그대로 */
+  }
+  /* 기록 읽기 — child: 보호자가 고른 아이 번호 (없으면 지금 고른 아이). 둘러보기면 이 기기 기록 */
+  async function records(child) {
+    await ready;
+    if (!profile.guardian) return { who: null, list: Array.isArray(read(RECORDS)) ? read(RECORDS) : [] };
+    const id = child || (profile.child && profile.child.id);
+    if (!id) return { who: null, list: [] };
+    const r = await fetch("/api/typing/records?child=" + encodeURIComponent(id), { credentials: "same-origin", cache: "no-store" });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.ok) throw new Error(data.message || "기록을 불러오지 못했어요.");
+    return { who: id, list: data.records };
+  }
+
   /* ---------- 별을 받았다는 알림 ---------- */
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z" fill="#f7c948" stroke="#b07d12" stroke-width="1.4" stroke-linejoin="round"/></svg>';
   function style() {
@@ -321,7 +384,8 @@
   }
 
   root.HaruRewards = {
-    ...rules, ART, load, award, wear, figure, preview, ready, refresh,
+    ...rules, ART, load, award, wear, figure, preview, ready, refresh, record, records,
+    clearLocalRecords: () => write(RECORDS, null),
     profile: () => profile, setProfile, readLocal: () => normalize(read(LOCAL)), clearLocal: () => { write(LOCAL, null); changed(); },
   };
 })(typeof window !== "undefined" ? window : globalThis);

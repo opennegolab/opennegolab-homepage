@@ -2,13 +2,13 @@
 .clock-app h1 { font-size: clamp(1.45rem, 4vw, 2.2rem); }
 .clock-progress { margin: .45rem 0; color: var(--haru-muted); font-weight: 750; }
 .clock-prompt { margin: .35rem 0; font-size: clamp(1.05rem, 3vw, 1.35rem); font-weight: 800; }
-#clock-quiz svg {
+#clock-quiz > svg {
   display: block;
   width: min(100%, clamp(11rem, 38svh, 19rem));
   margin: .4rem auto .65rem;
 }
 .clock-rim { fill: #fffdf6; stroke: var(--haru-green); stroke-width: 9; }
-#clock-quiz svg text {
+#clock-quiz .clock-dial text {
   fill: var(--haru-ink);
   font-size: 19px;
   font-weight: 800;
@@ -43,3 +43,45 @@
 .auto-next i { display: block; height: 100%; width: 0; background: var(--haru-green, #24543c); animation: auto-next-fill var(--t, 1500ms) linear forwards; }
 @keyframes auto-next-fill { to { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .auto-next i { animation-duration: 0s; width: 100%; } }
+
+/* 고르는 화면 — 시계 읽기 / 하루 일과 */
+.clock-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: .6rem; }
+.clock-card { display: grid; justify-items: center; gap: .25rem; padding: .9rem .6rem 1rem; border-radius: 1.1rem; background: white; }
+.clock-card strong { font-size: clamp(1.1rem, 3vw, 1.35rem); }
+.clock-card small { color: var(--haru-muted); font-weight: 700; word-break: keep-all; }
+.clock-card-art { display: grid; place-items: center; height: clamp(90px, 24vw, 140px); }
+.clock-card-art svg { height: 100%; width: auto; }
+.routine-art { display: flex; gap: .3rem; align-items: center; }
+.routine-art .routine-icon { width: clamp(38px, 10vw, 56px); height: clamp(38px, 10vw, 56px); }
+.clock-done { display: grid; gap: .35rem; margin: .6rem 0 1rem; padding: 1.2rem; border-radius: 1rem; background: #fffbea; border: 2px solid #f0d27a; }
+.clock-done h2 { margin: 0; }
+.clock-done strong { font-size: 1.3rem; }
+.clock-done span { color: var(--haru-muted); font-weight: 700; word-break: keep-all; }
+.clock-app .haru-progress { justify-items: center; }
+.clock-app .haru-progress ol { width: 100%; }
+.clock-dial text.is-small { font-size: 24px; }
+
+/* 하루 일과 — 선 아이콘 (이모지 대신) */
+.routine-icon { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; flex: none; border-radius: 50%; background: #eef4ea; color: var(--haru-green, #24543c); }
+.routine-icon svg { width: 70%; height: 70%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.routine-options button { display: grid; justify-items: center; gap: .25rem; padding: .55rem .3rem .6rem; font-weight: 800; }
+.routine-options .routine-icon { width: 3.2rem; height: 3.2rem; }
+.routine-name { word-break: keep-all; }
+.dial-options button { padding: .35rem; }
+.dial-options .clock-dial { display: block; width: 100%; height: auto; }
+.routine-task { display: inline-flex; align-items: center; gap: .6rem; margin: .2rem auto .7rem; padding: .5rem 1rem .5rem .5rem; border-radius: 999px; background: white; border: 2px solid #dfe6da; }
+.routine-task .routine-icon { width: 3.2rem; height: 3.2rem; }
+.routine-task strong { font-size: 1.25rem; }
+.routine-task span { font-weight: 800; color: var(--haru-muted); }
+/* 하루 일과표 — 시각 순서. 두 줄 칸 (아이콘 | 할 일·시각), 한 화면에 시계·보기·일과표가 보이게 낮게 */
+.routine-schedule { margin-top: .8rem; padding: .5rem; border-radius: 1rem; background: #f7f3ea; text-align: left; }
+.routine-schedule h2 { margin: 0 0 .35rem; font-size: .95rem; }
+.routine-schedule ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; margin: 0; padding: 0; list-style: none; }
+.routine-schedule li { display: grid; grid-template-columns: auto 1fr; column-gap: .4rem; align-items: center; padding: .25rem .4rem; border-radius: .7rem; background: white; font-size: .88rem; line-height: 1.2; }
+.routine-schedule li .routine-icon { grid-row: span 2; width: 2rem; height: 2rem; }
+.routine-schedule li .routine-name { font-weight: 800; }
+.routine-schedule b { font-size: .8rem; color: var(--haru-muted); white-space: nowrap; }
+@media (min-width: 720px) { .routine-schedule ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* 시계 보고 할 일 고르기 — 시계를 조금 작게 */
+#clock-quiz:has(.routine-schedule) > svg { width: min(100%, clamp(9rem, 27svh, 15rem)); }
+.clock-options button.not-answer { opacity: .45; }

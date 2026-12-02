@@ -1,0 +1,27 @@
+/* 하루랑 학습 공용 모양 — 진행 막대, 틀렸을 때 정답 보여 주기 (/haru/practice.js) */
+
+/* 진행 막대 — 칸 하나가 한 문제. 끝낸 칸은 초록, 지금 칸은 테두리. 아래에 '3문제 남았어요' */
+.haru-progress { display: grid; gap: .3rem; margin: 0 0 .45rem; }
+.haru-progress ol { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; max-width: 420px; }
+.haru-progress li { flex: 1; height: 10px; border-radius: 5px; background: #e4e8df; }
+.haru-progress li.is-done { background: var(--haru-green, #24543c); }
+.haru-progress li.is-now { background: #fff; box-shadow: inset 0 0 0 2.5px var(--haru-green, #24543c); }
+.haru-progress p { margin: 0; font-weight: 800; font-size: .98rem; color: var(--haru-muted, #526456); display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; word-break: keep-all; }
+.haru-retry-tag { padding: .05rem .5rem; border-radius: 999px; background: #fff4d6; border: 1.5px solid #f0d27a; color: #7a5a12; font-size: .85rem; }
+
+/* 틀렸을 때 — 정답 보기를 노란 테두리로 깜빡이며 '정답' 표시, 나머지는 흐리게 잠금. 아이가 정답을 따라 누른다 */
+.show-answer { position: relative; outline: 4px solid #f0b429; outline-offset: 3px; animation: haru-answer-pulse 1.2s ease-in-out infinite; }
+.not-answer { opacity: .45; }
+.answer-tag {
+  position: absolute; left: .45rem; top: .45rem; z-index: 2;
+  display: inline-flex; align-items: center; gap: .2rem; padding: .15rem .6rem .15rem .4rem; border-radius: 999px;
+  background: #f0b429; color: #3d2c05; font-weight: 900; font-size: .95rem; line-height: 1.3; white-space: nowrap;
+  box-shadow: 0 3px 8px -3px rgba(0,0,0,.35); pointer-events: none;
+}
+.answer-tag svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.show-answer.right { animation: none; outline-color: transparent; }
+.show-answer.right .answer-tag { display: none; }
+@keyframes haru-answer-pulse { 0%, 100% { outline-color: #f0b429; } 50% { outline-color: rgba(240, 180, 41, .25); } }
+@media (prefers-reduced-motion: reduce) { .show-answer { animation: none; } }
+/* 작은 버튼(시계 보기 등)은 표시를 버튼 위로 */
+.answer-above .answer-tag { top: -1rem; left: 50%; transform: translateX(-50%); }

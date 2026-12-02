@@ -128,6 +128,14 @@ async function prepare(p) {
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
   )`);
   await p.query(`CREATE INDEX IF NOT EXISTS haru_children_guardian_idx ON haru_children (guardian, id)`);
+  /* 하루랑 학습 기록 — 한 판마다 하나 (첫 시도 정답 수·문제 유형별 틀린 수). 아이를 지우면 같이 지운다 */
+  await p.query(`CREATE TABLE IF NOT EXISTS haru_records (
+    id       BIGSERIAL PRIMARY KEY,
+    child_id BIGINT NOT NULL REFERENCES haru_children(id) ON DELETE CASCADE,
+    at       TIMESTAMPTZ NOT NULL DEFAULT now(),
+    data     JSONB NOT NULL
+  )`);
+  await p.query(`CREATE INDEX IF NOT EXISTS haru_records_child_idx ON haru_records (child_id, at)`);
   /* 보호자 로그인 세션 (30일) — 서버가 다시 켜져도 로그인이 유지되게. key 는 쿠키 값의 SHA-256 */
   await p.query(`CREATE TABLE IF NOT EXISTS typing_sessions (
     key        TEXT PRIMARY KEY,
@@ -396,6 +404,7 @@ const rules = require("./haru/rewards.js");
 const MAX_CHILDREN = 8;
 const MAX_CHILD_NAME = 12;
 const kidMemory = { list: [], seq: 0 };
+const recordMemory = [];
 const kidOut = x => ({ id: Number(x.id), name: x.name, rewards: rules.normalize(x.rewards) });
 /* 오늘 날짜 (한국 시간) — 도장에 적는다 */
 const todayKst = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -433,6 +442,20 @@ const kids = {
       return before - kidMemory.list.length;
     }
     return (await (await db()).query(`DELETE FROM haru_children WHERE guardian = $1 AND id = $2`, [guardian, id])).rowCount;
+  },
+  /* 학습 기록 — 넣기, 최근 것 읽기 (기본 180일, 많아야 2000개) */
+  async addRecord(id, rec) {
+    if (!usingDb()) { recordMemory.push({ child: id, at: new Date().toISOString(), ...rec }); return; }
+    await (await db()).query(`INSERT INTO haru_records (child_id, data) VALUES ($1, $2)`, [id, JSON.stringify(rec)]);
+  },
+  async records(id, days = 180) {
+    if (!usingDb()) {
+      const from = Date.now() - days * 86400000;
+      return recordMemory.filter(x => x.child === id && Date.parse(x.at) >= from).map(({ child, ...x }) => x).slice(-2000);
+    }
+    const r = await (await db()).query(`SELECT at, data FROM haru_records WHERE child_id = $1 AND at >= now() - make_interval(days => $2::int)
+      ORDER BY at DESC LIMIT 2000`, [id, days]);
+    return r.rows.reverse().map(x => ({ at: x.at, ...x.data }));
   },
   /* 별 바꾸기 — 같은 아이에게 두 기기에서 동시에 별을 줘도 하나가 사라지지 않게 줄을 세운다 */
   async change(guardian, id, fn) {
@@ -689,6 +712,12 @@ async function route(req, res, urlPath) {
       return send(res, 200, { ok: true, storage: usingDb() ? "db" : "memory", note });
     }
     /* 문제집 목록과 문제집마다의 문제 수 */
+    /* 하루랑 학습 기록 — 보호자 자기 아이 것만 (child 가 없으면 지금 고른 아이) */
+    if (sub === "/records") {
+      const id = url.searchParams.get("child") ? toId(url.searchParams.get("child")) : session.child;
+      if (id == null || !(await kids.list(owner)).some(x => x.id === id)) return send(res, 404, { ok: false, message: "없는 아이예요." });
+      return send(res, 200, { ok: true, records: await kids.records(id) });
+    }
     if (sub === "/sets") return send(res, 200, { ok: true, sets: await store.sets(owner) });
     if (sub === "/items") {
       const st = await mustSet(url.searchParams.get("set"));
@@ -747,6 +776,17 @@ async function route(req, res, urlPath) {
     } else throw new BadRequest("모르는 요청이에요.");
     if (!out) { await auth.setChild(req, null); return send(res, 409, { ok: false, message: "공부할 아이를 먼저 골라 주세요." }); }
     return send(res, 200, { ok: true, ...out });
+  }
+
+  /* 학습 기록 남기기 — 한 판을 끝낸 아이(지금 고른 아이)에게 */
+  if (sub === "/records" && method === "POST") {
+    const rec = rules.cleanRecord(await readJson(req));
+    if (!rec) throw new BadRequest("기록 형식이 맞지 않아요.");
+    if (session.child == null || !(await kids.list(owner)).some(x => x.id === session.child)) {
+      return send(res, 409, { ok: false, message: "공부할 아이를 먼저 골라 주세요." });
+    }
+    await kids.addRecord(session.child, rec);
+    return send(res, 200, { ok: true });
   }
 
   if (sub === "/sets" && method === "POST") {

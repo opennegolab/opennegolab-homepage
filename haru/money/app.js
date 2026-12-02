@@ -3,6 +3,7 @@ import { screenHistory } from '/haru/navigation.js?v=1';
 import { showSpeechHelp, speak, stopSpeech } from '/typing/learn/speech.js?v=2';
 
 import { randomQuestion } from '/haru/questions.js?v=1';
+import { progressBar, showAnswer, tally } from '/haru/practice.js?v=1';
 import { notes, values, won, total } from './currency.js?v=1';
 
 const comparisons = [
@@ -67,7 +68,7 @@ let wallet = [];
 /* 금액 비교하기·금액 만들기·거스름돈 계산은 한 판 10문제 (운영자 요청). 지폐 알아보기는 판 없음 */
 const ROUND = 10;
 const QUIZ = ['compare', 'build', 'change'];
-let round = null;          /* { section, i, firstTry, missed } */
+let round = null;          /* { section, i, firstTry, missed, retry, extra: 다시 낼 문제 [{ at, question }], tally } */
 /* '문제 다시 듣기'는 위쪽 줄 오른쪽에 (키오스크와 같은 자리). 문제 화면에서만 보인다 */
 const replay = document.querySelector('#problem-replay');
 let replayText = '';
@@ -135,7 +136,7 @@ function open(next) {
 /* 새 판 시작 — '한 번 더 하기'도 여기로 (뒤로가기 기록은 남기지 않는다: 뒤로가기는 언제나 돈 계산 처음 화면으로) */
 function startRound(section) {
   page = section;
-  round = QUIZ.includes(section) ? { section, i: 0, firstTry: 0, missed: false } : null;
+  round = QUIZ.includes(section) ? { section, i: 0, firstTry: 0, missed: false, retry: false, extra: [], tally: tally() } : null;
   question = firstQuestion(section);
   draw(true);
 }
@@ -143,15 +144,35 @@ function firstQuestion(section, previous) {
   return section === 'compare' ? randomQuestion(comparisons, previous) : section === 'build' ? randomQuestion(targets, previous)
     : section === 'change' ? changeQuestion(previous) : undefined;
 }
-/* 맞힌 뒤: 10문제째면 '다 했어요', 아니면 다음 문제 */
+/* 이 판의 문제 수 — 10문제 + 틀려서 다시 내는 문제 */
+const roundTotal = () => ROUND + round.extra.length;
+/* 맞힌 뒤: 마지막 문제면 '다 했어요', 아니면 다음 문제 (다시 내기로 정해 둔 자리면 그 문제) */
 function advanceRound() {
-  if (round.i + 1 >= ROUND) { page = 'done'; draw(true); return; }
+  if (round.i + 1 >= roundTotal()) { page = 'done'; draw(true); return; }
   round.i++;
   round.missed = false;
-  question = firstQuestion(round.section, question);
+  const again = round.extra.find(x => x.at === round.i);
+  round.retry = !!again;
+  question = again ? again.question : firstQuestion(round.section, question);
   draw(true);
 }
-function solvedNow() { if (!round.missed) round.firstTry++; }
+/* 맞혔을 때 — 다시 낸 문제는 점수·기록에 넣지 않는다 */
+function solvedNow(tag) {
+  if (round.retry) return;
+  if (!round.missed) round.firstTry++;
+  round.tally.see(tag, round.missed);
+}
+/* 처음 틀렸을 때 — 이 문제를 조금 뒤(사이에 두 문제)에 한 번 더 낸다 (센터 선생님 의견 — 오류 교정) */
+function missedNow(error) {
+  if (round.missed) return;
+  round.missed = true;
+  if (round.retry) return;
+  round.tally.error(error);
+  let at = Math.min(round.i + 3, roundTotal());
+  while (round.extra.some(x => x.at === at)) at++;
+  round.extra.push({ at, question });
+  app.querySelector('.haru-progress')?.replaceWith(progressBar(round.i, roundTotal(), round.retry));
+}
 
 /* 맞힌 뒤 잠시 기다렸다가 저절로 다음 문제로 ('다음 문제' 버튼 없이).
    칭찬 말이 끝날 만큼 기다리고, 그동안 막대가 차오른다 */
@@ -202,7 +223,7 @@ function draw(focus = false) {
   else if (page === 'change') showChange();
   else showWallet();
   /* 몇 번째 문제인지 — 제목 위에 '3 / 10' */
-  if (round && QUIZ.includes(page)) app.querySelector('.heading div').prepend(element('p', (round.i + 1) + ' / ' + ROUND, 'money-progress'));
+  if (round && QUIZ.includes(page)) app.querySelector('.heading div').prepend(progressBar(round.i, roundTotal(), round.retry));
   if (focus) {
     stopSpeech();
     voiceStatus.hidden = true;
@@ -255,6 +276,7 @@ function showDone() {
   announce('다 했어요! 처음에 바로 맞힌 문제는 ' + round.firstTry + '개예요.');
   /* 하루랑 별 — 10문제 한 판을 70점 이상(7개)으로 끝내면 하나 */
   if (star) window.HaruRewards.award('money');
+  round.tally.save({ place: 'money', title: '돈 계산 · ' + title, total: ROUND, first: round.firstTry });
 }
 
 function showComparison() {
@@ -266,13 +288,19 @@ function showComparison() {
   const status = messageLine();
   const choices = element('div', '', 'grid money-compare');
   /* 정답 여부만 표시 — 문장·음성 없이 ✓ / ✕ (운영자 요청) */
+  const tag = left.length === 1 && right.length === 1 ? '한 장끼리 비교' : '여러 장 비교';
   function check(choice, option) {
     if (choice === correct) {
       markRight(option);
-      solvedNow();
+      solvedNow(tag);
       for (const control of choices.querySelectorAll('button')) control.disabled = true;
       autoNext(advanceRound, status);
-    } else { round.missed = true; markWrong(option); }
+    } else {
+      markWrong(option);
+      /* 틀리면 정답을 강조해 보여 주고 따라 누르게 한다 (남은 보기에서 아무거나 누르지 않게) */
+      missedNow((left.length !== right.length) ? '지폐 장 수에 헷갈림' : '');
+      showAnswer(choices.children[correct], [...choices.children]);
+    }
   }
   for (const [side, notesToShow] of [left, right].entries()) {
     const option = button('', () => check(side, option), 'photo-card money-option');
@@ -309,10 +337,14 @@ function showChange() {
     const option = button('', () => {
       if (amount === answer) {
         markRight(option);
-        solvedNow();
+        solvedNow('낸 돈 ' + won(paid));
         for (const control of choices.querySelectorAll('button')) control.disabled = true;
         autoNext(advanceRound, status);
-      } else { round.missed = true; markWrong(option); }
+      } else {
+        markWrong(option);
+        missedNow(amount === price ? '물건값을 고름' : Math.abs(amount - answer) === 1000 ? '천 원 차이' : '다른 금액');
+        showAnswer(choices.querySelector('[data-amount="' + answer + '"]'), [...choices.children]);
+      }
     }, 'photo-card money-option');
     option.dataset.amount = amount;
     const photos = element('span', '', 'money-pictures');
@@ -343,11 +375,25 @@ function showWallet() {
     const sum = total(wallet);
     if (sum === target) {
       markRight(selection);
-      solvedNow();
+      solvedNow(won(target) + ' 만들기');
+      model?.remove();
       for (const control of [...choices.querySelectorAll('button'), reset, check]) control.disabled = true;
       autoNext(advanceRound, status);
-    } else { round.missed = true; markWrong(selection); }   /* 담은 금액은 상자에 늘 보인다 — 아이가 더 담거나 '다시 선택' */
+    } else {
+      markWrong(selection);
+      missedNow(sum > target ? '너무 많이 담음' : '모자라게 담음');
+      /* 틀리면 담을 지폐를 보여 주고(본보기) 처음부터 따라 담게 한다 (센터 선생님 의견 — 오류 교정) */
+      if (!model) {
+        model = element('div', '', 'money-model');
+        const notesRow = element('span', '', 'money-pictures');
+        for (const value of breakdown(target)) notesRow.append(picture(value));
+        model.append(element('strong', '이렇게 담아요'), notesRow);
+        selection.before(model);
+      }
+      setTimeout(() => { if (!selection.isConnected) return; wallet = []; update(); }, 700);
+    }
   }, 'primary');
+  let model = null;
   const counters = new Map();
   function update() {
     for (const [value, updateCount] of counters) {

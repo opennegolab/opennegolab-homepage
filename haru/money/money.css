@@ -78,3 +78,9 @@
 .money-done { display: grid; gap: .35rem; padding: 1.2rem; border-radius: 1rem; background: #fffbea; border: 2px solid #f0d27a; }
 .money-done strong { font-size: 1.3rem; }
 .money-done span { color: var(--haru-muted, #526456); font-weight: 700; }
+
+/* 금액 만들기에서 틀렸을 때 — 담을 지폐 본보기 (따라 담기) */
+.money-model { display: grid; gap: .3rem; margin: 0 0 .6rem; padding: .5rem .7rem; border-radius: 1rem; border: 3px solid #f0b429; background: #fffbea; animation: haru-answer-pulse 1.2s ease-in-out infinite; }
+.money-model strong { font-weight: 900; color: #5a4208; }
+.money-model .money-pictures { background: transparent; padding: 0; }
+.money-model .money-pictures img { width: min(30%, 96px); }

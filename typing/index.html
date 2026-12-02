@@ -244,6 +244,9 @@ setTimeout(function () { document.documentElement.classList.add("ready"); }, 700
   .segs i.x{ background:#d0605a; opacity:1; }     /* 틀린 문제 */
   .segs.dense{ gap:0; border-radius:999px; overflow:hidden; background:var(--blue-mid); }
   .segs.dense i{ border-radius:0; }
+  /* 남은 문제 수 — 끝을 미리 알 수 있게 (센터 선생님 의견) */
+  .left-count{ margin-top:6px; font-size:.92rem; font-weight:800; color:var(--ink-soft); }
+  @media (orientation: landscape) and (max-height: 540px){ .left-count{ margin-top:2px; font-size:.8rem; } }
 
   .stage{ min-height:250px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; position:relative; overflow:hidden; padding:30px 24px; }
   .qtag{ display:inline-flex; align-items:center; gap:6px; font-size:.82rem; font-weight:800; padding:5px 12px; border-radius:999px; background:var(--blue-soft); color:var(--blue-d); margin-bottom:16px; }
@@ -532,6 +535,7 @@ setTimeout(function () { document.documentElement.classList.add("ready"); }, 700
       <div class="progress">
         <div class="txt"><span><b id="qNo">1</b> / <span id="qTotal">10</span> 문제</span><span class="avg">맞힘 <b id="avgNow">0</b>개</span></div>
         <div class="segs" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="100" id="barWrap"></div>
+        <div class="left-count" id="qLeft"></div>
       </div>
     </div>
 
@@ -579,7 +583,7 @@ setTimeout(function () { document.documentElement.classList.add("ready"); }, 700
 </div>
 
 <script src="/typing/store.js?v=12"></script>
-<script src="/haru/rewards.js?v=5"></script>
+<script src="/haru/rewards.js?v=6"></script>
 <script type="module">
 import { screenHistory } from "/haru/navigation.js?v=1";
 import { prepareSpeech, showSpeechHelp, speak, speechAvailable, stopSpeech } from "/typing/learn/speech.js?v=2";
@@ -870,6 +874,7 @@ import { prepareSpeech, showSpeechHelp, speak, speechAvailable, stopSpeech } fro
     S.set = req.set;
     S.setName = (currentSet() || {}).name || "";
     S.last = req;
+    S.retake = Array.isArray(req.ids);   /* '틀린 문제만 다시'·'다시 풀기'는 기록에 넣지 않는다 */
     show("play");
     $("stage").innerHTML = "<div class='loading'><div class='spinner'></div>문제를 준비하고 있어요</div>";
     /* 시작할 때 서버에서 문제를 받아 그대로 들고 간다 — 푸는 중에 누가 문제를 고쳐도 흔들리지 않게 */
@@ -919,6 +924,8 @@ import { prepareSpeech, showSpeechHelp, speak, speechAvailable, stopSpeech } fro
     }
     bar.innerHTML = h;
     $("avgNow").textContent = S.results.filter(r => r.score === 100).length;
+    const left = S.items.length - Math.min(S.i, S.items.length);
+    $("qLeft").textContent = left <= 1 ? "마지막 문제예요" : left + "문제 남았어요";
   }
 
   function showQuestion(read = true) {
@@ -1149,6 +1156,20 @@ import { prepareSpeech, showSpeechHelp, speak, speechAvailable, stopSpeech } fro
     /* 하루랑 보상 — 한 판을 70점 이상(맞힌 비율)으로 끝내면 별 하나 (운영자 요청) */
     const star = !!window.HaruRewards && window.HaruRewards.passed(right, total);
     if (star) window.HaruRewards.award(mathOnly ? "math" : "typing");
+    /* 학습 기록 — 처음 푸는 판만 (첫 시도 정답 수, 문제 유형별 틀린 수) */
+    if (!S.retake && total && window.HaruRewards && window.HaruRewards.record) {
+      const tags = {};
+      S.items.forEach((item, k) => {
+        const tag = mathOnly ? (/-/.test(item.prompt) ? "뺄셈" : "덧셈")
+          : (MODE_NAME[item.mode] || "") + (/\s/.test(String((item.answers || [])[0] || item.prompt).trim()) ? " · 문장" : " · 낱말");
+        const t = tags[tag] || (tags[tag] = [0, 0]);
+        t[0]++;
+        if (!rs[k] || rs[k].score !== 100) t[1]++;
+      });
+      window.HaruRewards.record({ place: mathOnly ? "calc" : "typing",
+        title: mathOnly ? "덧셈·뺄셈 " + (Number(String(S.mode).slice(4)) || 1) + "단계" : "한글 공부 · " + (MODE_NAME[S.mode] || ""),
+        total, first: right, tags });
+    }
 
     const medal = right === total ? icon("trophy") + "모두 맞았어요" : pct >= 80 ? icon("star") + "아주 잘했어요" : icon("check") + "연습 완료";
     const say = right === total ? "모두 맞았어요! 정말 멋져요." : pct >= 80 ? "아주 잘했어요!" : pct >= 50 ? "끝까지 잘했어요! 조금만 더 연습해요." : "끝까지 해낸 것이 대단해요. 다시 해 봐요!";
