@@ -4,7 +4,7 @@ import { atm, atmProblems, places, shopProblems, shops } from './content.js?v=24
 import { showSpeechHelp, speak, stopSpeech } from './speech.js?v=2';
 import { randomQuestion } from '/haru/questions.js?v=1';
 import { notes, values as noteValues, total, won } from '/haru/money/currency.js?v=1';
-import { showAnswer } from '/haru/practice.js?v=1';
+import { showAnswer, clearAnswer, progressBar } from '/haru/practice.js?v=2';
 
 const app = document.querySelector('#app');
 const back = document.querySelector('#back');
@@ -207,6 +207,7 @@ function openAtm() {
 function problemScreen() {
   const activity = shops[state.id];
   heading(activity.name + ' 문제', state.goal, undefined, 'guide');
+  app.querySelector('.heading > div')?.prepend(setProgress());
   if (state.target) {
     group('goal-items', ...state.target.map(({ item, count }) => {
       const figure = node('div', 'goal-item');
@@ -218,8 +219,17 @@ function problemScreen() {
     button('문제 다시 듣기', readProblem));
 }
 
+/* 세트(3번)에서 몇 번째인지 — 주문하는 동안 늘 보이게, 끝을 미리 알 수 있게 (센터 선생님 의견) */
+function setProgress() {
+  const done = kioskSet.id === state.id ? Math.min(kioskSet.scores.length, SET - 1) : 0;
+  const bar = progressBar(done, SET, false, state.id === 'atm' ? {} : { left: n => '주문 ' + n + '번 남았어요', last: '마지막 주문이에요' });
+  bar.classList.add('is-compact');
+  return bar;
+}
+
 function showProblemGoal() {
   const card = node('aside', 'problem-goal');
+  card.append(setProgress());
   card.setAttribute('aria-label', '지금 푸는 문제');
   card.append(node('p', '', state.goal));
   app.append(card);
@@ -693,6 +703,7 @@ function atmScreen(step, scene, choose) {
   const replayProblem = button('다시 듣기', readProblem);
   replayProblem.classList.add('atm-task-replay');
   task.append(node('p', 'atm-screen-goal', state.goal), replayProblem);
+  if (scene) task.prepend(setProgress());
   /* 기계 몸통 — 위는 화면, 아래는 카드 투입구·현금 투입·수령구 */
   const machine = node('section', 'atm-machine');
   machine.setAttribute('aria-label', 'ATM');
@@ -714,13 +725,27 @@ function atmScreen(step, scene, choose) {
   if (step === 'returnCard') panel.append(atmReceipt(state.values));
   if (!cardAction && (!cashAction || depositPick)) {
     const buttons = node('div', step === 'choice' ? 'atm-screen-buttons atm-service-menu' : 'atm-screen-buttons');
+    /* 거래 종류·금액에서 틀리면 남은 버튼을 아무거나 누르지 않게 — 정답 버튼을 강조하고 나머지는 잠근다 (센터 선생님 의견) */
+    const isRight = o => step === 'choice' ? !!o.values && o.values.deposit === state.target.deposit
+      : step === 'amount' ? o.values?.amount === state.target.amount : false;
+    const showRight = () => {
+      const index = scene.options.findIndex(isRight);
+      if (index >= 0) showAnswer(buttons.children[index], [...buttons.children]);
+    };
     for (const option of scene.options) {
       const image = option.image ?? notes[option.values?.amount]?.image;
       const action = () => {
-        if (!depositPick) { choose(option); return; }
-        if (option.values.amount !== state.target.amount) { miss('문제에 나온 금액을 다시 확인하고 골라 보세요.', 'ATM 금액'); return; }
+        if (!depositPick) {
+          const before = state;
+          choose(option);
+          if (state === before) showRight();   /* 틀렸으면(화면 그대로) 정답 보기를 강조해 따라 누르게 */
+          return;
+        }
+        if (option.values.amount !== state.target.amount) { miss('문제에 나온 금액을 다시 확인하고 골라 보세요.', 'ATM 금액'); showRight(); return; }
         /* 맞는 금액 — 고른 표시만 하고, 현금 투입구를 누르면 다음으로 */
         picked = option;
+        clearAnswer([...buttons.children]);
+        for (const other of buttons.children) other.disabled = false;
         feedback('');
         for (const other of buttons.children) {
           other.classList.toggle('is-picked', other === control);

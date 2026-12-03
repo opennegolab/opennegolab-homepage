@@ -117,13 +117,13 @@
 
     <section class="card" aria-labelledby="trend-title">
       <h2 id="trend-title">날짜별 첫 시도 정답률</h2>
-      <p class="sub" id="trend-sub">공부한 날만 보여요 (최근 14일까지). 점선은 별을 받는 기준 70%예요.</p>
+      <p class="sub" id="trend-sub">공부한 날만 보여요 (최근 30일까지). 점선은 별을 받는 기준 70%예요.</p>
       <div class="chart" id="chart"></div>
     </section>
 
     <section class="card" aria-labelledby="weak-title">
       <h2 id="weak-title">자주 틀리는 유형</h2>
-      <p class="sub">처음에 틀린 비율이 높은 순서예요. 목표와 지도 방법을 정할 때 참고해 주세요.</p>
+      <p class="sub">처음에 틀린 횟수가 많은 순서예요. 목표와 지도 방법을 정할 때 참고해 주세요.</p>
       <div class="two">
         <div><h3>문제 유형</h3><ul class="weak" id="weak-tags"></ul></div>
         <div><h3>자주 하는 실수</h3><ul class="weak" id="weak-errors"></ul></div>
@@ -235,7 +235,8 @@
         x.first += r.first; x.total += r.total; x.rounds++;
         byDay.set(d, x);
       }
-      const daysList = [...byDay.keys()].sort().slice(-14);
+      const daysList = [...byDay.keys()].sort().slice(-30);
+      const every = Math.ceil(daysList.length / 8);   /* 날짜 글자는 8개 안팎만 (겹치지 않게) */
       if (!daysList.length) { box.innerHTML = "<p class='empty'>이 기간에는 기록이 없어요.</p>"; return; }
       const W = Math.max(280, Math.round(box.clientWidth || 640)), H = 230, L = 36, T = 22, B = 30, plotH = H - T - B, plotW = W - L - 8;
       const step = plotW / daysList.length, bw = Math.min(42, step * .62);
@@ -252,7 +253,7 @@
         s += "<g data-tip='" + esc(label) + "' data-x='" + cx + "' data-y='" + top + "'>" +
           (path ? "<path class='bar' d='" + path + "'/>" : "") +
           ((daysList.length <= 10 || i === daysList.length - 1) ? "<text class='val' x='" + cx + "' y='" + (top - 6) + "' text-anchor='middle'>" + rate + "</text>" : "") +
-          "<text class='axis' x='" + cx + "' y='" + (H - 10) + "' text-anchor='middle'>" + short(d) + "</text>" +
+          ((daysList.length - 1 - i) % every === 0 ? "<text class='axis' x='" + cx + "' y='" + (H - 10) + "' text-anchor='middle'>" + short(d) + "</text>" : "") +
           "<rect class='hit' tabindex='0' x='" + (cx - step / 2) + "' y='" + T + "' width='" + step + "' height='" + (plotH + B) + "' aria-label='" + esc(label) + "'/></g>";
       });
       s += "<line class='pass' x1='" + L + "' x2='" + (W - 8) + "' y1='" + y(70) + "' y2='" + y(70) + "'/>" +
@@ -298,7 +299,8 @@
         }
       }
       const label = key => { const [a, t] = key.split("|"); return esc(t) + (a ? " <small>· " + esc(a) + "</small>" : ""); };
-      const tagRows = [...tags].filter(([, [s, w]]) => w > 0).sort((a, b) => b[1][1] / b[1][0] - a[1][1] / a[1][0] || b[1][1] - a[1][1]).slice(0, 8);
+      /* '자주' 틀리는 유형 — 틀린 횟수가 많은 순, 같으면 틀린 비율이 높은 순 (한 번 나와 한 번 틀린 것이 맨 위로 오지 않게) */
+      const tagRows = [...tags].filter(([, [s, w]]) => w > 0).sort((a, b) => b[1][1] - a[1][1] || b[1][1] / b[1][0] - a[1][1] / a[1][0]).slice(0, 8);
       $("weak-tags").innerHTML = tagRows.length ? tagRows.map(([k, [s, w]]) =>
         "<li><span class='name'>" + label(k) + "</span><span class='num'>" + s + "번 중 " + w + "번 틀림</span><span class='track' aria-hidden='true'><i style='width:" + pct(w, s) + "%'></i></span></li>").join("")
         : "<li><p class='empty'>" + (tags.size ? "처음에 틀린 유형이 없어요." : "아직 기록이 없어요.") + "</p></li>";

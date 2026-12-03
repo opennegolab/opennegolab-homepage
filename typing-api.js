@@ -445,7 +445,7 @@ const kids = {
   },
   /* 학습 기록 — 넣기, 최근 것 읽기 (기본 180일, 많아야 2000개) */
   async addRecord(id, rec) {
-    if (!usingDb()) { recordMemory.push({ child: id, at: new Date().toISOString(), ...rec }); return; }
+    if (!usingDb()) { recordMemory.push({ child: id, at: new Date().toISOString(), ...rec }); recordMemory.splice(0, recordMemory.length - 5000); return; }
     await (await db()).query(`INSERT INTO haru_records (child_id, data) VALUES ($1, $2)`, [id, JSON.stringify(rec)]);
   },
   async records(id, days = 180) {

@@ -6,7 +6,7 @@
    - 그림은 모두 SVG 도형 — 문제마다 크기·색을 새로 정한다 */
 import { screenHistory } from '/haru/navigation.js?v=1';
 import { showSpeechHelp, speak, stopSpeech, prepareSpeech } from '/typing/learn/speech.js?v=2';
-import { progressBar, showAnswer, requeue, tally } from '/haru/practice.js?v=1';
+import { progressBar, showAnswer, requeue, tally } from '/haru/practice.js?v=2';
 
 const ROUND = 5;
 const app = document.querySelector('#compare-app');

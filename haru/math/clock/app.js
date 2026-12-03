@@ -10,7 +10,7 @@
    - 한 판마다 학습 기록 (분 종류별·문제 종류별 틀린 수)
    - 보기를 누르면 그 시각을 소리로 읽어 준다 (운영자 요청) */
 import { showSpeechHelp, speak, stopSpeech } from '/typing/learn/speech.js?v=2';
-import { progressBar, showAnswer, requeue, tally } from '/haru/practice.js?v=1';
+import { progressBar, showAnswer, requeue, tally } from '/haru/practice.js?v=2';
 
 const quiz = document.querySelector('#clock-quiz');
 const title = document.querySelector('#clock-title');
@@ -223,7 +223,7 @@ function draw(focus = false) {
   } else {
     const task = node('div', '', 'routine-task');
     task.append(icon(q.act.icon), node('strong', q.act.name), node('span', q.act.when + ' ' + label(q.time)));
-    quiz.append(head, node('p', q.act.name + '는 ' + label(q.time) + '이에요. 어느 시계일까요?', 'clock-prompt'), task, options, status);
+    quiz.append(head, node('p', q.act.name + '는 ' + label(q.time) + (minute(q.time) ? '이에요' : '예요') + '. 어느 시계일까요?', 'clock-prompt'), task, options, status);
   }
   if (focus) title.focus({ preventScroll: true });
 }

@@ -9,7 +9,7 @@
    쓰는 곳: 비교하기, 돈 계산, 시계 읽기·하루 일과 (ES 모듈). 모양은 /haru/practice.css */
 
 /* 진행 막대 — done: 이미 끝낸 문제 수, total: 이 판의 문제 수(다시 내는 문제 포함) */
-export function progressBar(done, total, retry = false) {
+export function progressBar(done, total, retry = false, words = {}) {
   const box = document.createElement('div');
   box.className = 'haru-progress';
   const left = total - done;
@@ -24,7 +24,7 @@ export function progressBar(done, total, retry = false) {
     bar.append(step);
   }
   const text = document.createElement('p');
-  text.textContent = left <= 1 ? '마지막 문제예요' : left + '문제 남았어요';
+  text.textContent = left <= 1 ? (words.last || '마지막 문제예요') : (words.left ? words.left(left) : left + '문제 남았어요');
   if (retry) {
     const tag = document.createElement('span');
     tag.className = 'haru-retry-tag';

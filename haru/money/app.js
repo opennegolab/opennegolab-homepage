@@ -3,7 +3,7 @@ import { screenHistory } from '/haru/navigation.js?v=1';
 import { showSpeechHelp, speak, stopSpeech } from '/typing/learn/speech.js?v=2';
 
 import { randomQuestion } from '/haru/questions.js?v=1';
-import { progressBar, showAnswer, tally } from '/haru/practice.js?v=1';
+import { progressBar, showAnswer, tally } from '/haru/practice.js?v=2';
 import { notes, values, won, total } from './currency.js?v=1';
 
 const comparisons = [
@@ -170,7 +170,9 @@ function missedNow(error) {
   round.tally.error(error);
   let at = Math.min(round.i + 3, roundTotal());
   while (round.extra.some(x => x.at === at)) at++;
-  round.extra.push({ at, question });
+  /* 다시 낼 때 금액 비교는 왼쪽·오른쪽을 바꾼다 (자리를 외워서 맞히지 않게. 거스름돈 보기는 늘 새로 섞임) */
+  const again = round.section === 'compare' ? { ...question, left: question.right, right: question.left } : question;
+  round.extra.push({ at, question: again });
   app.querySelector('.haru-progress')?.replaceWith(progressBar(round.i, roundTotal(), round.retry));
 }
 

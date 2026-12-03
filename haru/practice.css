@@ -25,3 +25,14 @@
 @media (prefers-reduced-motion: reduce) { .show-answer { animation: none; } }
 /* 작은 버튼(시계 보기 등)은 표시를 버튼 위로 */
 .answer-above .answer-tag { top: -1rem; left: 50%; transform: translateX(-50%); }
+/* 키오스크·ATM — 주문 화면 위에 작게 (한 줄: 막대 옆에 글자) */
+.haru-progress.is-compact { grid-template-columns: minmax(0, 150px) auto; align-items: center; column-gap: .6rem; margin: 0 0 .3rem; }
+.haru-progress.is-compact li { height: 7px; }
+.haru-progress.is-compact p { font-size: .85rem; }
+.atm-task { flex-wrap: wrap; row-gap: .2rem; }
+.atm-task .haru-progress { flex: 1 0 100%; margin: 0; }
+@media (orientation: landscape) and (max-height: 540px) {
+  /* 휴대폰 가로: 막대를 할 일 문장 옆에 두어 투입구가 화면 안에 들어오게 */
+  .atm-task { flex-wrap: nowrap; }
+  .atm-task .haru-progress { flex: 0 0 7.5rem; grid-template-columns: 1fr; row-gap: .2rem; }
+}
