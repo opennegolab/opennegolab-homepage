@@ -30,7 +30,7 @@
 | https://www.opennegolab.com/typing | 하루랑 타자 연습으로 이동 |
 | https://www.opennegolab.com/haru/start | 하루랑 시작 화면 — 보호자 로그인 → 공부할 아이 고르기 (또는 둘러보기) |
 | https://www.opennegolab.com/haru/stars | 아이의 별·꾸미기·도장 |
-| https://www.opennegolab.com/haru/about | **하루랑 소개** — 선생님·보호자에게 보여 주는 한 장짜리 소개 (로그인 없이 열림). 처음 화면·시작 화면 **오른쪽 위 '소개 보기'** 버튼으로 들어감. 사이트 주소는 없고 (앱 안에서 보는 페이지), **맨 아래에만 '시작하기'** 버튼 → /haru/start (운영자 요청). 화면 사진은 `haru/about/images/` |
+| https://www.opennegolab.com/haru/about | **하루랑 소개** — 선생님·보호자에게 보여 주는 한 장짜리 소개 (로그인 없이 열림). 처음 화면·시작 화면 **오른쪽 위 '소개 보기'** 버튼으로 들어감. 사이트 주소는 없고 (앱 안에서 보는 페이지), **맨 아래에만 '시작하기'** 버튼 → /haru/start (운영자 요청). 화면 사진은 `haru/about/images/`. 학습 방식이 바뀌면 '이렇게 만들었어요'·'보호자·선생님께' 문장도 함께 고칠 것 (2026-12: 틀리면 정답 따라 하기·다음 판에 다시·남은 문제 안내·학습 기록·하루 일과 반영) |
 | https://www.opennegolab.com/haru/typing | 하루랑 한글 공부 — 공개 기본 문제집 + 로그인한 보호자의 문제집 |
 | https://www.opennegolab.com/haru/math | **수학** — 덧셈·뺄셈 / 비교하기 / 돈 계산 고르기 |
 | https://www.opennegolab.com/haru/math/calc | 덧셈·뺄셈 1·2·3단계 (한글 공부와 같은 풀이 화면, `data-math`) |
