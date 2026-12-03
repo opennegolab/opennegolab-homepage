@@ -3,7 +3,7 @@ import { screenHistory } from '/haru/navigation.js?v=1';
 import { showSpeechHelp, speak, stopSpeech } from '/typing/learn/speech.js?v=2';
 
 import { randomQuestion } from '/haru/questions.js?v=1';
-import { progressBar, showAnswer, tally } from '/haru/practice.js?v=2';
+import { progressBar, showAnswer, saveLater, tally } from '/haru/practice.js?v=3';
 import { notes, values, won, total } from './currency.js?v=1';
 
 const comparisons = [
@@ -68,7 +68,7 @@ let wallet = [];
 /* 금액 비교하기·금액 만들기·거스름돈 계산은 한 판 10문제 (운영자 요청). 지폐 알아보기는 판 없음 */
 const ROUND = 10;
 const QUIZ = ['compare', 'build', 'change'];
-let round = null;          /* { section, i, firstTry, missed, retry, extra: 다시 낼 문제 [{ at, question }], tally } */
+let round = null;          /* { section, i, firstTry, missed, retry, times, extra: 지난 판에 틀린 문제 [{ at, question, times }], tally } */
 /* '문제 다시 듣기'는 위쪽 줄 오른쪽에 (키오스크와 같은 자리). 문제 화면에서만 보인다 */
 const replay = document.querySelector('#problem-replay');
 let replayText = '';
@@ -136,7 +136,12 @@ function open(next) {
 /* 새 판 시작 — '한 번 더 하기'도 여기로 (뒤로가기 기록은 남기지 않는다: 뒤로가기는 언제나 돈 계산 처음 화면으로) */
 function startRound(section) {
   page = section;
-  round = QUIZ.includes(section) ? { section, i: 0, firstTry: 0, missed: false, retry: false, extra: [], tally: tally() } : null;
+  round = QUIZ.includes(section) ? { section, i: 0, firstTry: 0, missed: false, retry: false, times: 0, extra: [], tally: tally() } : null;
+  /* 지난 판에 틀린 문제를 2·4·6번째 자리에 (센터 선생님 의견 — 오류 교정. 판의 문제 수는 그대로 10문제) */
+  if (round) {
+    const saved = window.HaruRewards?.takeRetry?.('money:' + section, 3) || [];
+    round.extra = saved.map((entry, n) => ({ at: 1 + n * 2, question: entry.item, times: entry.times }));
+  }
   question = firstQuestion(section);
   draw(true);
 }
@@ -144,36 +149,31 @@ function firstQuestion(section, previous) {
   return section === 'compare' ? randomQuestion(comparisons, previous) : section === 'build' ? randomQuestion(targets, previous)
     : section === 'change' ? changeQuestion(previous) : undefined;
 }
-/* 이 판의 문제 수 — 10문제 + 틀려서 다시 내는 문제 */
-const roundTotal = () => ROUND + round.extra.length;
-/* 맞힌 뒤: 마지막 문제면 '다 했어요', 아니면 다음 문제 (다시 내기로 정해 둔 자리면 그 문제) */
+/* 맞힌 뒤: 마지막 문제면 '다 했어요', 아니면 다음 문제 (지난 판에 틀린 문제를 넣기로 한 자리면 그 문제) */
 function advanceRound() {
-  if (round.i + 1 >= roundTotal()) { page = 'done'; draw(true); return; }
+  if (round.i + 1 >= ROUND) { page = 'done'; draw(true); return; }
   round.i++;
   round.missed = false;
   const again = round.extra.find(x => x.at === round.i);
   round.retry = !!again;
+  round.times = again ? again.times : 0;
   question = again ? again.question : firstQuestion(round.section, question);
   draw(true);
 }
-/* 맞혔을 때 — 다시 낸 문제는 점수·기록에 넣지 않는다 */
+/* 맞혔을 때 */
 function solvedNow(tag) {
-  if (round.retry) return;
   if (!round.missed) round.firstTry++;
   round.tally.see(tag, round.missed);
 }
-/* 처음 틀렸을 때 — 이 문제를 조금 뒤(사이에 두 문제)에 한 번 더 낸다 (센터 선생님 의견 — 오류 교정) */
+/* 처음 틀렸을 때 — 이 문제를 다음 판 앞쪽에 한 번 더 낸다 (센터 선생님 의견 — 오류 교정).
+   이 판 안에서 다시 내지 않는다 — '남은 문제'가 늘어나지 않게 (운영자 결정) */
 function missedNow(error) {
   if (round.missed) return;
   round.missed = true;
-  if (round.retry) return;
   round.tally.error(error);
-  let at = Math.min(round.i + 3, roundTotal());
-  while (round.extra.some(x => x.at === at)) at++;
   /* 다시 낼 때 금액 비교는 왼쪽·오른쪽을 바꾼다 (자리를 외워서 맞히지 않게. 거스름돈 보기는 늘 새로 섞임) */
   const again = round.section === 'compare' ? { ...question, left: question.right, right: question.left } : question;
-  round.extra.push({ at, question: again });
-  app.querySelector('.haru-progress')?.replaceWith(progressBar(round.i, roundTotal(), round.retry));
+  saveLater('money:' + round.section, again, round.times);
 }
 
 /* 맞힌 뒤 잠시 기다렸다가 저절로 다음 문제로 ('다음 문제' 버튼 없이).
@@ -225,7 +225,7 @@ function draw(focus = false) {
   else if (page === 'change') showChange();
   else showWallet();
   /* 몇 번째 문제인지 — 제목 위에 '3 / 10' */
-  if (round && QUIZ.includes(page)) app.querySelector('.heading div').prepend(progressBar(round.i, roundTotal(), round.retry));
+  if (round && QUIZ.includes(page)) app.querySelector('.heading div').prepend(progressBar(round.i, ROUND, round.retry));
   if (focus) {
     stopSpeech();
     voiceStatus.hidden = true;

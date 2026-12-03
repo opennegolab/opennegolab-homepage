@@ -5,12 +5,12 @@
        · 할 일과 시각을 보고 맞는 시계 고르기
    공통 (센터 선생님 의견, /haru/practice.js)
    - 위에 진행 막대와 '3문제 남았어요'
-   - 틀리면 그 보기에 ✕, 정답 보기를 강조해 보여 주고 따라 누르게 한 뒤, 그 문제를 조금 뒤에 한 번 더 낸다
-   - 처음에 바로 맞힌 문제만 점수로 센다 (다시 낸 문제는 넣지 않음). 70% 이상이면 별
+   - 틀리면 그 보기에 ✕, 정답 보기를 강조해 보여 주고 따라 누르게 한 뒤, 그 문제를 다음 판 앞쪽에 한 번 더 낸다
+   - 처음에 바로 맞힌 문제만 점수로 센다. 70% 이상이면 별
    - 한 판마다 학습 기록 (분 종류별·문제 종류별 틀린 수)
    - 보기를 누르면 그 시각을 소리로 읽어 준다 (운영자 요청) */
 import { showSpeechHelp, speak, stopSpeech } from '/typing/learn/speech.js?v=2';
-import { progressBar, showAnswer, requeue, tally } from '/haru/practice.js?v=2';
+import { progressBar, showAnswer, saveLater, mixLater, tally } from '/haru/practice.js?v=3';
 
 const quiz = document.querySelector('#clock-quiz');
 const title = document.querySelector('#clock-title');
@@ -156,6 +156,13 @@ function start(mode) {
     const used = [];
     for (let n = 0; n < LENGTH.read; n++) { const q = readQuestion(used); used.push(q.time); list.push(q); }
   } else list = routineQuestions();
+  /* 지난 판에 틀린 문제를 2·4·6번째 자리에 — 같은 시각·같은 일과가 이미 있으면 넣지 않는다 */
+  mixLater(list, 'clock:' + mode, mode === 'read' ? 3 : 2, item => {
+    const act = item.act && ROUTINE.find(x => x.name === item.act.name);
+    if (item.act && !act) return null;
+    if (list.some(x => x.time === item.time)) return null;
+    return again({ ...item, act, choices: item.type === 'what' ? item.choices.map(c => ROUTINE.find(x => x.name === c.name)).filter(Boolean) : item.choices });
+  });
   round = { mode, list, i: 0, score: 0, tally: tally() };
   back.hidden = false;
   title.textContent = NAME[mode];
@@ -182,10 +189,8 @@ function draw(focus = false) {
       if (state.solved || option.classList.contains('clock-wrong')) return;
       if (isRight(choice)) {
         state.solved = true;
-        if (!q.retry) {
-          if (!state.wrong) round.score++;
-          round.tally.see(q.type === 'read' ? MINUTE_TAG[minute(q.time) / 15] : q.type === 'what' ? '시계 보고 할 일 고르기' : '할 일 보고 시계 고르기', state.wrong);
-        }
+        if (!state.wrong) round.score++;
+        round.tally.see(q.type === 'read' ? MINUTE_TAG[minute(q.time) / 15] : q.type === 'what' ? '시계 보고 할 일 고르기' : '할 일 보고 시계 고르기', state.wrong);
         option.classList.add('clock-correct');
         for (const b of options.children) b.disabled = true;
         status.textContent = '정답';
@@ -193,17 +198,17 @@ function draw(focus = false) {
         advanceTimer = setTimeout(() => { round.i++; draw(true); }, feedbackTime);
         return;
       }
-      /* 틀렸을 때 — ✕, 정답 보기를 강조해 보여 주고 따라 누르게 한다. 그 문제는 조금 뒤에 한 번 더 */
+      /* 틀렸을 때 — ✕, 정답 보기를 강조해 보여 주고 따라 누르게 한다. 그 문제는 다음 판에 한 번 더 */
       option.classList.add('clock-wrong');
       status.textContent = '오답. 정답을 눌러 보세요';
-      if (!state.wrong && !q.retry && q.type !== 'what') {
+      if (!state.wrong && q.type !== 'what') {
         round.tally.error(choice === q.otherMinute ? '긴 바늘(분) 헷갈림' : choice === q.neighbor ? '짧은 바늘(시) 헷갈림' : '');
       }
+      if (!state.wrong) saveLater('clock:' + round.mode, q, q.times);
       state.wrong = true;
       const answer = [...options.children][q.choices.findIndex(isRight)];
       showAnswer(answer, [...options.children]);
       option.disabled = true;
-      if (requeue(round.list, round.i, again(q))) quiz.querySelector('.haru-progress')?.replaceWith(progressBar(round.i, round.list.length, q.retry));
     }, q.type === 'read' ? 'answer-above' : '');
     if (q.type === 'what') {
       option.append(icon(choice.icon), node('span', choice.name, 'routine-name'));
@@ -228,7 +233,7 @@ function draw(focus = false) {
   if (focus) title.focus({ preventScroll: true });
 }
 
-/* 다시 낼 때는 보기 자리를 섞는다 (자리를 외워서 맞히지 않게) */
+/* 다음 판에 다시 낼 때는 보기 자리를 섞는다 (자리를 외워서 맞히지 않게) */
 function again(q) { return { ...q, choices: shuffle(q.choices) }; }
 
 /* 하루 일과표 — 시계를 보고 할 일을 찾을 때 아래에 늘 보인다 (시각 순서대로) */

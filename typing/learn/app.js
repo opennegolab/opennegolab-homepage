@@ -4,7 +4,7 @@ import { atm, atmProblems, places, shopProblems, shops } from './content.js?v=24
 import { showSpeechHelp, speak, stopSpeech } from './speech.js?v=2';
 import { randomQuestion } from '/haru/questions.js?v=1';
 import { notes, values as noteValues, total, won } from '/haru/money/currency.js?v=1';
-import { showAnswer, clearAnswer, progressBar } from '/haru/practice.js?v=2';
+import { showAnswer, clearAnswer, progressBar } from '/haru/practice.js?v=3';
 
 const app = document.querySelector('#app');
 const back = document.querySelector('#back');

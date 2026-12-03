@@ -333,6 +333,40 @@
     return { who: id, list: data.records };
   }
 
+  /* ---------- 틀린 문제는 다음 판으로 (운영자 결정, 2026-12) ----------
+     틀린 문제를 그 판 안에서 다시 내면 '남은 문제'가 늘어나 끝을 예측하기 어렵다.
+     그래서 이 기기에 적어 두었다가 같은 학습의 다음 판 앞쪽에 섞어 낸다 (한 판의 문제 수는 그대로).
+     아이마다 따로(둘러보기는 'guest'), 학습마다 6개까지. 같은 문제는 두 번까지만 미룬다 */
+  const RETRY = "haru.retry.v1";
+  const retryOwner = () => childMode() ? "c" + profile.child.id : "guest";
+  const retrySig = item => JSON.stringify(item && typeof item === "object"
+    ? Object.fromEntries(Object.entries(item).filter(([k]) => !["retry", "tries", "times"].includes(k))) : item);
+  function saveRetry(key, item, times) {
+    const n = (Number(times) || 0) + 1;
+    if (item == null || n > 2) return false;
+    const all = read(RETRY) || {};
+    const slot = retryOwner() + "|" + key;
+    const sig = retrySig(item);
+    const list = (Array.isArray(all[slot]) ? all[slot] : []).filter(x => retrySig(x.item) !== sig);
+    list.push({ item: JSON.parse(JSON.stringify(item)), times: n });
+    all[slot] = list.slice(-6);
+    write(RETRY, all);
+    return true;
+  }
+  /* 다음 판을 시작할 때 — 미뤄 둔 문제를 오래된 것부터 max 개 꺼낸다 (꺼낸 것은 지움). [{ key, item, times }] */
+  function takeRetry(keys, max) {
+    const all = read(RETRY) || {};
+    const out = [];
+    for (const key of [].concat(keys)) {
+      const slot = retryOwner() + "|" + key;
+      const list = Array.isArray(all[slot]) ? all[slot] : [];
+      while (list.length && out.length < max) out.push({ key, ...list.shift() });
+      if (list.length) all[slot] = list; else delete all[slot];
+    }
+    if (out.length) write(RETRY, all);
+    return out;
+  }
+
   /* ---------- 별을 받았다는 알림 ---------- */
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z" fill="#f7c948" stroke="#b07d12" stroke-width="1.4" stroke-linejoin="round"/></svg>';
   function style() {
@@ -384,7 +418,7 @@
   }
 
   root.HaruRewards = {
-    ...rules, ART, load, award, wear, figure, preview, ready, refresh, record, records,
+    ...rules, ART, load, award, wear, figure, preview, ready, refresh, record, records, saveRetry, takeRetry,
     clearLocalRecords: () => write(RECORDS, null),
     profile: () => profile, setProfile, readLocal: () => normalize(read(LOCAL)), clearLocal: () => { write(LOCAL, null); changed(); },
   };

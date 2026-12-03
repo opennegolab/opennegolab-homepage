@@ -4,7 +4,7 @@
       — 끝을 예측할 수 있으면 버거움·이탈이 준다
    2) 오류 교정: 틀리면 남은 보기에서 아무거나 다시 누르게 하지 않는다.
       정답을 강조해 보여 주고(다른 보기는 잠금) 아이가 그 정답을 따라 누르게 한 뒤,
-      같은 문제를 조금 뒤에 한 번 더 낸다 ('아무거나 누르다 보면 맞는다'를 배우지 않게)
+      같은 문제를 다음 판 앞쪽에 한 번 더 낸다 ('아무거나 누르다 보면 맞는다'를 배우지 않게)
    3) 기록: 문제 유형별로 나온 수·처음에 틀린 수를 모아 한 판 끝에 HaruRewards.record() 로 남긴다
    쓰는 곳: 비교하기, 돈 계산, 시계 읽기·하루 일과 (ES 모듈). 모양은 /haru/practice.css */
 
@@ -60,13 +60,23 @@ export function clearAnswer(options) {
   }
 }
 
-/* 틀린 문제를 조금 뒤에 한 번 더 — 사이에 다른 문제 두 개를 두고(남은 문제가 적으면 맨 끝에).
-   다시 낸 문제는 점수에 넣지 않고, 또 틀려도 더 다시 내지 않는다 */
-export function requeue(list, index, item) {
-  if (item.retry) return false;
-  const copy = { ...item, retry: true };
-  list.splice(Math.min(list.length, index + 3), 0, copy);
-  return true;
+/* 틀린 문제는 다음 판으로 — 이 판 안에서 다시 내지 않는다 ('남은 문제'가 늘지 않게, 운영자 결정 2026-12).
+   saveLater(key, 문제, 몇 번째 미루기): 이 기기에 적어 둔다 (HaruRewards.saveRetry, 같은 문제는 두 번까지)
+   mixLater(list, keys, max, 고치기): 판을 시작할 때 미뤄 둔 문제를 2·4·6번째 자리에 섞는다 (문제 수는 그대로).
+     꺼낸 문제에는 retry: true(위에 '한 번 더' 표시)와 times 가 붙는다. 점수·기록에는 다른 문제처럼 넣는다 */
+export function saveLater(key, item, times = 0) {
+  return !!window.HaruRewards?.saveRetry?.(key, item, times);
+}
+export function mixLater(list, keys, max, fix = x => x) {
+  const saved = window.HaruRewards?.takeRetry?.(keys, max) || [];
+  const length = list.length;
+  saved.forEach((entry, n) => {
+    const item = fix(entry.item, entry.key);
+    if (item == null) return;
+    list.splice(Math.min(list.length, 1 + n * 2), 0, { ...item, retry: true, times: entry.times });
+  });
+  list.length = Math.min(list.length, length);
+  return list;
 }
 
 /* 기록 모으기 — tally.see('15분', 처음에 틀렸나), tally.error('긴 바늘 헷갈림') → tally.record({...}) */

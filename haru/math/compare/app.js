@@ -1,12 +1,12 @@
 /* 수학 › 비교하기 — 길이·높이·크기·무게·개수·수를 그림으로 비교한다
    - 한 판 5문제. 두 그림 중 맞는 것을 누른다. 틀리면 정답을 강조해 보여 주고 따라 누르게 한 뒤,
-     그 문제를 조금 뒤에 한 번 더 낸다 (센터 선생님 의견 — /haru/practice.js). 위에 진행 막대·남은 문제 수
+     그 문제를 다음 판 앞쪽에 한 번 더 낸다 (센터 선생님 의견 — /haru/practice.js). 위에 진행 막대·남은 문제 수
    - 한 판마다 학습 기록 (첫 시도 정답 수, 종류별 틀린 수)
    - 한 판을 70점 이상으로 끝내면 하루랑 별 1개 (HaruRewards.award('math'))
    - 그림은 모두 SVG 도형 — 문제마다 크기·색을 새로 정한다 */
 import { screenHistory } from '/haru/navigation.js?v=1';
 import { showSpeechHelp, speak, stopSpeech, prepareSpeech } from '/typing/learn/speech.js?v=2';
-import { progressBar, showAnswer, requeue, tally } from '/haru/practice.js?v=2';
+import { progressBar, showAnswer, saveLater, mixLater, tally } from '/haru/practice.js?v=3';
 
 const ROUND = 5;
 const app = document.querySelector('#compare-app');
@@ -235,7 +235,10 @@ function start(key) {
   const kinds = Object.keys(KINDS);
   /* 모두 섞어서: 여섯 가지 중 다섯 가지를 겹치지 않게 */
   const order = key === 'mix' ? kinds.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]) : [];
-  round = { i: 0, firstTry: 0, tally: tally(), list: Array.from({ length: ROUND }, (_, n) => makeQuestion(key === 'mix' ? order[n] : key)) };
+  const list = Array.from({ length: ROUND }, (_, n) => makeQuestion(key === 'mix' ? order[n] : key));
+  /* 지난 판에 틀린 문제를 2·4번째 자리에 (모두 섞어서는 어느 종류든) */
+  mixLater(list, (key === 'mix' ? kinds : [key]).map(x => 'compare:' + x), 2, item => KINDS[item.kind] ? again(item) : null);
+  round = { i: 0, firstTry: 0, tally: tally(), list };
   page = 'question';
   drawQuestion();
 }
@@ -247,7 +250,7 @@ function drawQuestion() {
   const q = round.list[round.i];
   const k = KINDS[q.kind];
   heading(k.title + ' 비교', q.prompt);
-  /* 진행 막대 — 다시 내는 문제까지 넣어 '몇 문제 남았는지' (센터 선생님 의견) */
+  /* 진행 막대 — '몇 문제 남았는지' (센터 선생님 의견). 지난 판에 틀린 문제면 '한 번 더' */
   app.querySelector('.heading div').prepend(progressBar(round.i, round.list.length, q.retry));
   if (q.scene) { const scene = el('div', '', 'compare-scene'); scene.innerHTML = q.scene; app.append(scene); }
   const choices = el('div', '', 'grid compare-options kind-' + q.kind);
@@ -257,10 +260,8 @@ function drawQuestion() {
   q.options.forEach((option, i) => {
     const card = btn('', () => {
       if (i === q.answer) {
-        if (!q.retry) {
-          if (!q.tries) round.firstTry++;
-          round.tally.see(k.title, q.tries > 0);
-        }
+        if (!q.tries) round.firstTry++;
+        round.tally.see(k.title, q.tries > 0);
         /* 정답 여부만 표시 — 칭찬 문장·음성 없이 ✓ 표시 후 잠시 뒤 다음 문제 (운영자 요청) */
         stopSpeech();
         card.classList.add('right');
@@ -273,9 +274,9 @@ function drawQuestion() {
         stopSpeech();
         card.classList.remove('wrong'); void card.offsetWidth; card.classList.add('wrong');   /* ✕ 표시와 흔들림 */
         card.setAttribute('aria-label', (option.name || '') + ' 틀렸어요');
-        /* 남은 보기에서 아무거나 다시 고르게 하지 않는다 — 정답을 보여 주고 따라 누르게, 그리고 조금 뒤에 다시 낸다 */
+        /* 남은 보기에서 아무거나 다시 고르게 하지 않는다 — 정답을 보여 주고 따라 누르게, 그리고 다음 판에 다시 낸다 */
         showAnswer(choices.children[q.answer], [...choices.children]);
-        if (requeue(round.list, round.i, again(q))) app.querySelector('.haru-progress')?.replaceWith(progressBar(round.i, round.list.length, q.retry));
+        if (q.tries === 1) saveLater('compare:' + q.kind, q, q.times);
       }
     }, 'photo-card compare-option');
     card.dataset.option = i;
