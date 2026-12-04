@@ -182,7 +182,7 @@ function refName(ref) {
   let host;
   try { host = new URL(ref).hostname.toLowerCase().replace(/^www\./, ""); }
   catch { return "직접 방문"; }
-  if (/(^|\.)opennegolab\.com$/.test(host)) return "직접 방문";   /* 우리 사이트 안에서 옮겨 다닌 것 */
+  if (/(^|\.)opennegolab\.com$/.test(host)) return "홈페이지에서";   /* 우리 사이트 안에서 옮겨 다닌 것 (홈 → 랜딩 등) */
   for (const [re, name] of SOURCES) if (re.test(host)) return name;
   return host;
 }
