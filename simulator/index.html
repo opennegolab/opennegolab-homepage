@@ -259,11 +259,17 @@ header.solid{background:rgba(247,249,252,.86);backdrop-filter:blur(14px);border-
 .tips div:nth-child(3) em{background:var(--teal)}
 
 /* 평가 방식 카드 */
-.howh{font-size:clamp(19px,2.2vw,23px);font-weight:800;text-align:center;margin:clamp(44px,5vw,60px) 0 18px;letter-spacing:-.02em}
-.how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.how div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
-.how b{display:block;font-size:15.5px;font-weight:800;margin-bottom:8px;letter-spacing:-.01em}
-.how p{font-size:14px;color:var(--ink-2);line-height:1.6}
+.howh{margin-top:clamp(72px,9vw,120px)}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.how div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 22px 24px;box-shadow:0 10px 30px rgba(20,40,80,.06);position:relative;overflow:hidden;counter-increment:how}
+.how div:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--blue)}
+.how div:nth-child(2):before{background:var(--violet)}
+.how div:nth-child(3):before{background:var(--teal)}
+.how div:nth-child(4):before{background:var(--amber)}
+.how div:after{content:"0" counter(how);position:absolute;right:18px;top:16px;font-size:13px;font-weight:800;color:var(--ink-3);letter-spacing:.04em}
+.how{counter-reset:how}
+.how b{display:block;font-size:19px;font-weight:800;margin:8px 0 10px;letter-spacing:-.6px;line-height:1.35;padding-right:24px}
+.how p{font-size:15px;color:var(--ink-2);line-height:1.65}
 @media(max-width:1000px){ .how{grid-template-columns:repeat(2,1fr)} }
 @media(max-width:560px){ .how{grid-template-columns:1fr} }
 
@@ -274,19 +280,21 @@ header.solid{background:rgba(247,249,252,.86);backdrop-filter:blur(14px);border-
 .rtabs button{border:0;background:transparent;font-family:inherit;font-size:16px;font-weight:800;color:var(--ink-2);padding:12px 22px;border-radius:11px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
 .rtabs button:hover{background:var(--bg-2);color:var(--ink)}
 .rtabs button.on{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff}
-.rview{position:relative;max-height:880px;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px -24px rgba(15,27,45,.25)}
-.rview.open{max-height:none;padding-bottom:64px}
-.rview::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(rgba(255,255,255,0),#fff 75%);pointer-events:none}
-.rview.open::after{display:none}
-.rimg{display:block}
 @media(max-width:720px){   /* 탭 6개가 한 줄에 안 들어가면 3개씩 두 줄 */
   .rtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px;width:100%;max-width:460px}
   .rtabs button{padding:10px 4px;font-size:14.5px}
 }
+.rview{position:relative;height:680px;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px -24px rgba(15,27,45,.25)}
+.rimg{display:block}
 .rimg img{display:block;width:100%;height:auto}
-.rmore{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:1;border:1px solid var(--line-2);background:#fff;font-family:inherit;font-size:14px;font-weight:800;color:var(--ink);padding:10px 22px;border-radius:999px;cursor:pointer;box-shadow:0 6px 16px -8px rgba(15,27,45,.3)}
+/* 아래쪽은 흐리게 가린다 — 다 보여 주지 않는다 */
+.rlock{position:absolute;left:0;right:0;bottom:0;height:240px;pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.25) 50%,rgba(255,255,255,.5));
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  -webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
 @media(max-width:560px){
-  .rview{max-height:480px}
+  .rview{height:460px}
+  .rlock{height:180px}
 }
 
 /* 리포트 화면 */
@@ -596,7 +604,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
         <div><em>전</em><p><b>Strategy AI — 전략 완성</b><span>안건 정의, ZOPA, 최종안 A·B·C에 <span class="nw">보고서·제안서·브리프까지</span></span></p></div>
         <div><em>중</em><p><b>8-Block Coach — 막히는 순간 대응책</b><span>질문 → 대안 → 교환 순서로 바로 제시</span></p></div>
       </div>
-      <div class="fv"><div class="vcard"><div class="vthumb" data-yt="_VpG3ozqLos"></div><div class="vm"><b>영상으로 보는 Strategy AI · 8-Block Coach</b><span>협상 전엔 전략을, 협상 중엔 해법을</span></div></div></div>
+      <div class="fv right"><div class="vcard"><div class="vthumb" data-yt="_VpG3ozqLos"></div><div class="vm"><b>영상으로 보는 Strategy AI · 8-Block Coach</b><span>협상 전엔 전략을, 협상 중엔 해법을</span></div></div></div>
     </div>
     <!-- 화면 예시: 전략 카드와 코치 (03편 영상의 자동차 부품 사례를 줄여 그림, 가상 사례) -->
     <div>
@@ -653,23 +661,26 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
         <button type="button" role="tab" data-r="scenario" aria-selected="false">시나리오</button>
       </div>
       <div class="rview">
-        <a class="rimg" data-r="summary" href="/simulator/img/report-summary.webp" target="_blank" rel="noopener"><img src="/simulator/img/report-summary.webp" width="1171" height="1828" alt="평가 리포트 요약: 종합 등급 B 77점, 협상 결과, 최종 합의 조건, 역량별 점수와 판정 근거, 협상 결과 판정"></a>
-        <a class="rimg" data-r="detail" href="/simulator/img/report-detail.webp" target="_blank" rel="noopener" hidden><img src="/simulator/img/report-detail.webp" loading="lazy" width="1171" height="1731" alt="상세 분석: ZOPA와 합의 위치, 실전 행동 지표 5가지, 협상 흐름을 바꾼 발언, 설계 이행도"></a>
-        <a class="rimg" data-r="coach" href="/simulator/img/report-coach.webp" target="_blank" rel="noopener" hidden><img src="/simulator/img/report-coach.webp" loading="lazy" width="1171" height="1746" alt="코칭: 우선순위별 개선점, 실제 장면과 근거, 무엇을 바꿔야 하나, 이렇게 말할 수 있었다"></a>
-        <a class="rimg" data-r="design" href="/simulator/img/report-design.webp" target="_blank" rel="noopener" hidden><img src="/simulator/img/report-design.webp" loading="lazy" width="704" height="871" alt="설계 평가: 욕구 탐색과 창조적 대안 도출 블록의 설계 내용, 잘한 점, 사후 해설"></a>
-        <a class="rimg" data-r="replay" href="/simulator/img/report-replay.webp" target="_blank" rel="noopener" hidden><img src="/simulator/img/report-replay.webp" loading="lazy" width="1171" height="1250" alt="다시보기: 협상 대화 전체를 발언 순서대로 다시 보는 화면, 상대의 감정 상태 표시"></a>
-        <a class="rimg" data-r="scenario" href="/simulator/img/report-scenario.webp" target="_blank" rel="noopener" hidden><img src="/simulator/img/report-scenario.webp" loading="lazy" width="1103" height="1648" alt="시나리오: 협상 당사자, 상황, 협상 의제, 나의 미션, 공개 정보와 그래프, 우리 측 내부 정보가 담긴 협상 브리핑"></a>
-        <button class="rmore" type="button">펼쳐 보기</button>
+        <div class="rimg" data-r="summary"><img src="/simulator/img/report-summary.webp" width="1171" height="1828" alt="평가 리포트 요약: 종합 등급 B 77점, 협상 결과, 최종 합의 조건, 역량별 점수와 판정 근거, 협상 결과 판정"></div>
+        <div class="rimg" data-r="detail" hidden><img src="/simulator/img/report-detail.webp" loading="lazy" width="1171" height="1731" alt="상세 분석: ZOPA와 합의 위치, 실전 행동 지표 5가지, 협상 흐름을 바꾼 발언, 설계 이행도"></div>
+        <div class="rimg" data-r="coach" hidden><img src="/simulator/img/report-coach.webp" loading="lazy" width="1171" height="1746" alt="코칭: 우선순위별 개선점, 실제 장면과 근거, 무엇을 바꿔야 하나, 이렇게 말할 수 있었다"></div>
+        <div class="rimg" data-r="design" hidden><img src="/simulator/img/report-design.webp" loading="lazy" width="704" height="871" alt="설계 평가: 욕구 탐색과 창조적 대안 도출 블록의 설계 내용, 잘한 점, 사후 해설"></div>
+        <div class="rimg" data-r="replay" hidden><img src="/simulator/img/report-replay.webp" loading="lazy" width="1171" height="1250" alt="다시보기: 협상 대화 전체를 발언 순서대로 다시 보는 화면, 상대의 감정 상태 표시"></div>
+        <div class="rimg" data-r="scenario" hidden><img src="/simulator/img/report-scenario.webp" loading="lazy" width="1103" height="1648" alt="시나리오: 협상 당사자, 상황, 협상 의제, 나의 미션, 공개 정보와 그래프, 우리 측 내부 정보가 담긴 협상 브리핑"></div>
+        <div class="rlock" aria-hidden="true"></div>
       </div>
-      <p class="note">실제 평가 리포트 화면입니다 <span class="nw">(가상 기업 케이스)</span> · <span class="nw">누르면 크게 볼 수 있습니다</span></p>
+      <p class="note">실제 평가 리포트 화면의 일부입니다 <span class="nw">(가상 기업 케이스)</span></p>
     </div>
     <!-- 평가 방식 — '믿을 만하다'고 말하지 않고, 시뮬레이터 평가 기준에 실제로 있는 규칙만 적는다 (8-block-simulator 평가 지시문) -->
-    <h3 class="howh">이렇게 평가합니다</h3>
+    <div class="shead howh">
+      <span class="kicker"><i>HOW</i>Evaluation</span>
+      <h2>이렇게 <span class="grad">평가합니다</span></h2>
+    </div>
     <div class="how">
       <div><b>근거와 함께 판정</b><p>역량마다 다섯 단계로 판정하고, 그렇게 본 <span class="nw">근거가 된</span> <span class="nw">실제 발언을</span> 함께 보여 줍니다.</p></div>
       <div><b>말솜씨는 점수가 아닙니다</b><p>길게, 공손하게, 유창하게 말한 것만으로는 높게 평가하지 않습니다.</p></div>
       <div><b>결과로 과정을 덮지 않습니다</b><p>전략 설계는 그때 알 수 있던 정보로 평가합니다. 결과가 좋았다고 설계까지 좋게 보지 않습니다.</p></div>
-      <div><b>상대의 숨은 정보를 공개합니다</b><p>끝나면 상대의 결렬선과 숨은 사정을 공개해, <span class="nw">내 판단과</span> 비교해 볼 수 있습니다.</p></div>
+      <div><b>상대의 숨은 정보를 공개합니다</b><p>끝나면 상대의 결렬선과 숨은 사정을 공개해, <span class="nw">내 판단과</span> 비교해 <span class="nw">볼 수 있습니다.</span></p></div>
     </div>
   </div>
 </section>
@@ -680,7 +691,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
     <div class="shead">
       <span class="kicker"><i>HOW</i>Use Cases</span>
       <h2>이렇게 <span class="grad">활용하세요</span></h2>
-      <p class="lead">혼자 연습하는 개인부터, 수업을 운영하는 교수자, <span class="nw">함께 훈련하는</span> 팀과 회사까지.</p>
+      <p class="lead">혼자 연습하는 개인부터, 수업을 운영하는 <span class="nw">교수자·사내 강사,</span> <span class="nw">함께 훈련하는</span> 팀과 회사까지.</p>
     </div>
     <div class="uses">
       <article class="use u-me">
@@ -697,7 +708,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
       <article class="use u-edu">
         <span class="utag">교수자 · 강사</span>
         <h3>수업에서 AI 협상 훈련</h3>
-        <p class="who2"><span>대학 강의</span><span>기업 연수</span><span>협상 워크숍</span></p>
+        <p class="who2"><span>대학 강의</span><span>사내 교육</span><span>기업 연수</span><span>협상 워크숍</span></p>
         <ol>
           <li><b>크레딧 구매하면 접속 코드 발급</b><span>교육생은 가입 없이 코드·이름으로 입장</span></li>
           <li><b>교육생마다 AI 상대와 훈련</b><span>케이스 설계 → 실전 협상 → 평가 리포트</span></li>
@@ -842,9 +853,10 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
       </details>
       <details>
         <summary>교수자 요금제(Educator)는 무엇이 다른가요?</summary>
-        <p>강의·연수에서 쓰도록 만든 요금제입니다. 구매하면 접속 코드가 발급되고, 교육생은 가입 없이 코드와 이름으로 입장합니다.
+        <p>강의·연수에서 쓰도록 만든 요금제로, 대학 교수자뿐 아니라 사내 강사·기업 연수 강사도 쓸 수 있습니다. 구매하면 접속 코드가 발급되고, 교육생은 가입 없이 코드와 이름으로 입장합니다.
           교육생은 각자 AI 상대와 케이스 훈련(설계 → 실전 협상 → 평가)을 하고, My Case·Strategy AI·8-Block Coach도 쓸 수 있습니다.
-          교육생 1인당 이용 횟수는 교수자가 정하고, 원하면 교육생끼리 실전 협상도 할 수 있습니다. 교수자 결과 대시보드에서 교육생별 점수와 리포트를 엑셀·PDF로 받을 수 있습니다.</p>
+          교육생 1인당 이용 횟수는 교수자가 정하고, 원하면 교육생끼리 실전 협상도 할 수 있습니다. 교수자 결과 대시보드에서 교육생별 점수와 리포트를 엑셀·PDF로 받을 수 있습니다.
+          강사가 교육생을 모아 진행하면 교수자 요금제, 팀원이 함께 설계하고 협상하며 크레딧을 같이 쓰려면 팀 요금제가 맞습니다.</p>
       </details>
       <details>
         <summary>협상을 잘 몰라도 할 수 있나요?</summary>
@@ -977,19 +989,13 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
   var tips = [].slice.call(document.querySelectorAll('#coachbox .tips div'));
   whenSeen(document.getElementById('coachbox'), function(now){ now ? tips.forEach(function(r){ r.classList.add('on'); }) : seq(tips, 500); });
 
-  /* 리포트 화면 탭 — 요약·상세 분석·코칭·설계 평가. 처음에는 위쪽만 보이고 '펼쳐 보기'로 전체 */
-  var rview = document.querySelector('.rview'), rmore = document.querySelector('.rmore');
-  var rtabs = [].slice.call(document.querySelectorAll('.rtabs button'));
+  /* 리포트 화면 탭 — 요약·상세 분석·코칭·설계 평가·다시보기·시나리오. 위쪽만 보이고 아래는 흐리게 */
+    var rtabs = [].slice.call(document.querySelectorAll('.rtabs button'));
   rtabs.forEach(function(b){
     b.addEventListener('click', function(){
       rtabs.forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
       [].slice.call(document.querySelectorAll('.rimg')).forEach(function(a){ a.hidden = a.getAttribute('data-r') !== b.getAttribute('data-r'); });
     });
-  });
-  rmore.addEventListener('click', function(){
-    var open = rview.classList.toggle('open');
-    rmore.textContent = open ? '접기' : '펼쳐 보기';
-    if (!open) rview.scrollIntoView({ block: 'nearest' });
   });
 
   /* 요금제 탭 — 개인·교수자 / 팀·기업 */
