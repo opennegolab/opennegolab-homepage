@@ -579,6 +579,23 @@ footer a:hover{color:#C9D4E1}
   .rv{opacity:1;transform:none}
 }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2732002973919091');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -1234,6 +1251,8 @@ footer a:hover{color:#C9D4E1}
         if (r.ok && r.d.ok) {
           /* 실제로 접수된 것만 센다 — 눌렀다가 실패한 건 문의가 아니다 */
           track('generate_lead', { form_name: '홈페이지 문의', inquiry_type: payload.kind || '기타' });
+          /* Meta 픽셀 전환 — 실제로 접수된 문의만. 광고 차단기로 fbq 가 없어도 문의 처리는 계속된다 */
+          try { if (typeof fbq === 'function') fbq('track', 'Lead'); } catch (err) {}
           form.reset(); closeInquiry();
           alert('문의가 정상적으로 접수되었습니다. 빠른 시일 내에 연락드리겠습니다.');
         } else {
