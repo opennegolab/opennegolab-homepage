@@ -46,6 +46,12 @@ h2{font-size:14px;font-weight:800;color:var(--ink-3);letter-spacing:.06em;
    margin:34px 0 12px;text-transform:uppercase}
 h2:first-of-type{margin-top:0}
 
+/* 홈페이지 / 시뮬레이터 랜딩 탭 */
+.ptab{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;width:max-content;max-width:100%;margin-bottom:22px}
+.ptab button{border:0;background:transparent;font-family:inherit;font-size:14.5px;font-weight:800;color:var(--ink-3);
+             padding:10px 18px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.ptab button.on{background:var(--navy);color:#fff}
+
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px}
 .card .k{font-size:12.5px;font-weight:700;color:var(--ink-3);margin-bottom:8px}
@@ -67,6 +73,9 @@ h2:first-of-type{margin-top:0}
                background:var(--dark-2);color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap;
                padding:5px 9px;border-radius:7px;opacity:0;pointer-events:none;transition:.15s}
 .bars div:hover span{opacity:1}
+/* 양 끝 막대의 말풍선은 안쪽으로 붙인다 — 가운데 정렬이면 화면 밖으로 삐져나와 휴대폰에서 옆으로 밀린다 */
+.bars div:nth-child(-n+3) span{left:0;transform:none}
+.bars div:nth-last-child(-n+3) span{left:auto;right:0;transform:none}
 .axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);margin-top:9px}
 
 /* 이 기기 방문을 통계에서 빼는지 */
@@ -143,6 +152,23 @@ function pct(a, b){ return b ? Math.round(a / b * 1000) / 10 : 0; }
 
 function cards(d){
   var 오늘 = d.오늘, 어제 = d.어제, w = d.최근7일, m = d.최근30일;
+  /* 시뮬레이터 랜딩 — 문의 폼이 없으니 체험 클릭과 클릭률만 */
+  if (d.범위 === 'sim') {
+    var rate = function(x){ return x.방문자 ? pct(x.시뮬레이터, x.방문자) + '%' : '—'; };
+    var row = function(x, sub){
+      return card('방문자', N(x.방문자), sub || (N(x.조회수) + '회 조회')) +
+             card('조회수', N(x.조회수), '') +
+             card('체험하기 클릭', N(x.시뮬레이터), '', true) +
+             card('체험 클릭률', rate(x), '방문자 대비 클릭');
+    };
+    return '<h2>오늘</h2><div class="cards">' +
+        card('방문자', N(오늘.방문자), '어제 ' + N(어제.방문자) + '명') +
+        card('조회수', N(오늘.조회수), '어제 ' + N(어제.조회수) + '회') +
+        card('체험하기 클릭', N(오늘.시뮬레이터), '어제 ' + N(어제.시뮬레이터) + '회', true) +
+        card('체험 클릭률', rate(오늘), '방문자 대비 클릭') + '</div>' +
+      '<h2>최근 7일</h2><div class="cards">' + row(w) + '</div>' +
+      '<h2>최근 30일</h2><div class="cards">' + row(m) + '</div>';
+  }
   return '' +
   '<h2>오늘</h2><div class="cards">' +
     card('방문자', N(오늘.방문자), '어제 ' + N(어제.방문자) + '명') +
@@ -213,15 +239,18 @@ function render(d){
             : '<span><b>이 기기 방문도 셉니다.</b></span>' +
               '<button class="btn" type="button" data-on="1">이 기기는 빼기</button>') +
           '</div>';
+  html = '<div class="ptab" role="tablist">' +
+          [['home', '홈페이지'], ['sim', '시뮬레이터 랜딩']].map(function(t){
+            var on = (d.범위 || 'home') === t[0];
+            return '<button type="button" role="tab" data-page="' + t[0] + '" aria-selected="' + on + '"' + (on ? ' class="on"' : '') + '>' + t[1] + '</button>';
+          }).join('') + '</div>' + html;
   html += cards(d);
   html += chart(d.일별);
   html += '<h2>어디서 들어왔나</h2><div class="grid2">' +
           ranking('유입 경로', d.유입경로, '회') +
           ranking('기기', d.기기, '회') + '</div>';
-  /* 홈페이지와 시뮬레이터 랜딩(/simulator)을 나눠 본다 — 최근 30일 */
-  html += '<h2>페이지별 (최근 30일)</h2><div class="grid2">' +
-          ranking('조회수', d.페이지별 || [], '회') +
-          ranking('시뮬레이터 클릭', d.시뮬레이터클릭위치 || [], '회') + '</div>';
+  /* 홈페이지 탭은 홈 안의 페이지별 조회수도 — 최근 30일 */
+  if (d.범위 !== 'sim') html += '<h2>페이지별 (최근 30일)</h2>' + ranking('조회수', d.페이지별 || [], '회');
   document.getElementById('app').innerHTML = html;
 
   var t = new Date(d.기준시각);
@@ -267,9 +296,13 @@ function showLogin(msg){
   });
 }
 
+/* 보던 탭은 이 브라우저에 기억한다 */
+var PAGE = 'home';
+try { if (localStorage.getItem('stats.page') === 'sim') PAGE = 'sim'; } catch (e) {}
+
 function load(){
   document.getElementById('app').innerHTML = '<p class="empty">불러오는 중…</p>';
-  fetch('/api/stats', { cache: 'no-store' })
+  fetch('/api/stats?page=' + PAGE, { cache: 'no-store' })
     .then(function(r){
       if (r.status === 401) { showLogin(); return null; }
       if (r.status === 503) {
@@ -301,6 +334,14 @@ document.getElementById('app').addEventListener('click', function(e){
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ on: b.getAttribute('data-on') === '1' })
   }).then(function(){ load(); }, function(){ b.disabled = false; });
+});
+
+document.getElementById('app').addEventListener('click', function(e){
+  var t = e.target.closest('.ptab button');
+  if (!t || t.classList.contains('on')) return;
+  PAGE = t.getAttribute('data-page') === 'sim' ? 'sim' : 'home';
+  try { localStorage.setItem('stats.page', PAGE); } catch (err) {}
+  load();
 });
 
 document.getElementById('reload').addEventListener('click', load);

@@ -284,9 +284,15 @@ function summarize(rows, days) {
   };
 }
 
-async function summary() {
+/* 통계 화면은 홈페이지와 시뮬레이터 랜딩(/simulator)을 탭으로 나눠 본다.
+   scope "sim" = 시뮬레이터 랜딩 기록만, 그 밖("home") = 시뮬레이터 랜딩을 뺀 나머지 */
+const isSim = r => pageName(r.path) === "시뮬레이터 랜딩";
+
+async function summary(scope) {
+  scope = scope === "sim" ? "sim" : "home";
   const since = new Date(Date.now() - 30 * 86400000);
-  const { rows, mode } = await rowsSince(since);
+  const { rows: all, mode } = await rowsSince(since);
+  const rows = all.filter(r => scope === "sim" ? isSim(r) : !isSim(r));
   const views = rows.filter(r => r.kind === "view");
 
   /* 최근 30일 일별 — 하루도 빠짐없이 채운다. 방문이 없던 날이 빠지면 그래프가 거짓말을 한다 */
@@ -306,6 +312,7 @@ async function summary() {
   const 어제행 = rows.filter(r => today(new Date(r.at)) === 어제);
 
   return {
+    범위: scope,
     저장방식: mode,
     저장이유: mode === "db" ? "" : note,
     기준시각: new Date().toISOString(),
@@ -322,7 +329,6 @@ async function summary() {
     일별: daily,
     유입경로: countTop(views, "ref", 10),
     페이지별: countTop(views.map(r => ({ page: pageName(r.path) })), "page", 6),
-    시뮬레이터클릭위치: countTop(rows.filter(r => r.kind === "simulator_click").map(r => ({ page: pageName(r.path) })), "page", 6),
     기기: countTop(views, "device", 4),
   };
 }

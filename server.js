@@ -205,7 +205,7 @@ function handle(req, res) {
       return res.end(JSON.stringify({ error: "로그인이 필요합니다." }));
     }
     const me = stats.mineState(req);
-    stats.summary()
+    stats.summary(new URL(req.url, "http://x").searchParams.get("page"))
       .then(d => {
         d.내기기제외 = me.mine;
         const head = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
