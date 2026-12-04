@@ -323,6 +323,15 @@ header.solid{background:rgba(247,249,252,.86);backdrop-filter:blur(14px);border-
             box-shadow:0 8px 24px rgba(0,0,0,.2);transition:.2s}
 .vthumb:hover .vplay span{transform:scale(1.08)}
 .vplay svg{width:20px;height:20px;margin-left:3px}
+/* 랜딩 영상 — 화면에 보이면 소리 없이 자동 재생, 누르면 소리와 함께 크게 */
+.vthumb{overflow:hidden}
+.vthumb .vauto{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .4s}
+.vthumb.playing .vauto{opacity:1}
+.vthumb.playing .vplay{display:none}
+.vsound{position:absolute;right:12px;bottom:12px;display:none;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;
+  background:rgba(15,27,45,.78);color:#fff;font-size:13px;font-weight:700;pointer-events:none}
+.vsound svg{width:16px;height:16px}
+.vthumb.playing .vsound{display:inline-flex}
 .vcard .vm{padding:14px 16px}
 .vcard .vm b{display:block;font-size:15px;letter-spacing:-.3px}
 .vcard .vm span{font-size:13px;color:var(--ink-3)}
@@ -1080,11 +1089,19 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
     '<svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>';
   document.body.appendChild(vmodal);
   var vbox = vmodal.querySelector('.vbox'), vback = null;
+  /* 자동 재생 미리 보기를 한꺼번에 멈추거나(창을 열 때) 다시 재생(창을 닫을 때 — 화면에 보이는 것만) */
+  function autoAll(func){
+    [].slice.call(document.querySelectorAll('.vthumb .vauto')).forEach(function(f){
+      if (func === 'playVideo' && f.parentNode.getAttribute('data-vis') !== '1') return;
+      try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: [] }), '*'); } catch (e) {}
+    });
+  }
   function openVideo(id, from){
     vback = from || null;
     vbox.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) +
       '?autoplay=1&rel=0&playsinline=1" title="영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
     vmodal.classList.add('open');
+    autoAll('pauseVideo');
     document.documentElement.style.overflow = 'hidden';
     vmodal.querySelector('.vclose').focus();
     try { if (typeof gtag === 'function') gtag('event', 'video_open', { video_id: id }); } catch (e) {}
@@ -1094,6 +1111,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
     vmodal.classList.remove('open');
     vbox.innerHTML = '';
     document.documentElement.style.overflow = '';
+    autoAll('playVideo');
     if (vback) vback.focus();
   }
   vmodal.querySelector('.vclose').addEventListener('click', closeVideo);
@@ -1103,6 +1121,8 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
     var id = el.getAttribute('data-yt');
     el.style.backgroundImage = "url(https://i.ytimg.com/vi/" + id + "/hqdefault.jpg)";
     el.innerHTML = '<div class="vplay"><span><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5z" fill="#0F1B2D"/></svg></span></div>';
+    el.insertAdjacentHTML('beforeend', '<span class="vsound"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/>' +
+      '<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>소리 켜고 보기</span>');
     el.setAttribute('role', 'button');
     el.setAttribute('tabindex', '0');
     el.setAttribute('aria-label', '영상 재생');
@@ -1111,6 +1131,36 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVideo(id, el); }
     });
   });
+  /* 화면에 절반 넘게 보이면 소리 없이 자동 재생(반복), 벗어나면 멈춤. 동작 줄이기 설정이면 하지 않는다 */
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm && 'IntersectionObserver' in window) {
+    var cmd = function(f, func){ try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: [] }), '*'); } catch (e) {} };
+    var io = new IntersectionObserver(function(list){
+      list.forEach(function(en){
+        var el = en.target, id = el.getAttribute('data-yt'), f = el.querySelector('.vauto');
+        el.setAttribute('data-vis', en.isIntersecting ? '1' : '0');
+        if (en.isIntersecting) {
+          if (!f) {
+            f = document.createElement('iframe');
+            f.className = 'vauto';
+            f.title = '영상 미리 보기 (소리 없음)';
+            f.tabIndex = -1;
+            f.setAttribute('aria-hidden', 'true');
+            f.allow = 'autoplay; encrypted-media; picture-in-picture';
+            f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&mute=1&loop=1&playlist=' + encodeURIComponent(id) +
+              '&controls=0&disablekb=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&enablejsapi=1';
+            f.addEventListener('load', function(){ setTimeout(function(){ el.classList.add('playing'); }, 600); });
+            el.insertBefore(f, el.firstChild);
+          } else if (!vmodal.classList.contains('open')) {
+            cmd(f, 'playVideo');
+          }
+        } else if (f) {
+          cmd(f, 'pauseVideo');
+        }
+      });
+    }, { threshold: 0.5 });
+    [].slice.call(document.querySelectorAll('.vthumb')).forEach(function(el){ io.observe(el); });
+  }
   [].slice.call(document.querySelectorAll('button[data-yt]')).forEach(function(b){
     b.addEventListener('click', function(){ openVideo(b.getAttribute('data-yt'), b); });
   });
