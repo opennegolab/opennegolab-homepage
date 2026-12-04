@@ -171,23 +171,35 @@ header.solid{background:rgba(10,21,38,.9);backdrop-filter:blur(14px);border-bott
 .why-grid b{display:block;font-size:18px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px}
 .why-grid p{font-size:15px;color:var(--ink-2)}
 
-/* 훈련 방법 3단계 */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.step{background:rgba(255,255,255,.045);border:1px solid var(--line-d);border-radius:20px;padding:32px 28px}
-.step .no{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--lime-b);margin-bottom:12px}
-.step h3{margin-bottom:8px}
-.step p{font-size:14.5px;color:var(--on-dark-2);font-weight:500}
-.step ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:9px}
-.step li{position:relative;padding-left:16px;font-size:14px;color:var(--on-dark);font-weight:600;line-height:1.6}
-.step li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--lime-b)}
-.vids{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:900px;margin:clamp(40px,5vw,60px) auto 0}
-.vids .vcard{box-shadow:none}
+/* 핵심 4가지 (01편) */
+.core{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.core div{background:rgba(255,255,255,.045);border:1px solid var(--line-d);border-radius:20px;padding:28px 24px}
+.core .no{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--lime-b);margin-bottom:12px}
+.core b{display:block;font-size:18px;font-weight:800;letter-spacing:-.5px;color:#fff;margin-bottom:8px;line-height:1.4}
+.core p{font-size:14.5px;color:var(--on-dark-2);font-weight:500}
 .mid-go{text-align:center;margin-top:clamp(40px,5vw,56px)}
 
+/* 기능 — 영상 하나에 설명 하나. 컴퓨터에서는 좌우로 번갈아 놓는다 (02편·03편) */
+.feature{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
+.feature.flip .fvid{order:2}
+.feature .vcard{border-color:var(--line);background:#fff;box-shadow:0 20px 50px rgba(26,29,33,.12)}
+.ftag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--navy);background:#EDF2F9;
+      border-radius:999px;padding:6px 13px;margin-bottom:16px}
+.feature h2{font-size:clamp(26px,3vw,38px)}
+.feature .lead{margin-top:14px}
+.flow{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:12px;counter-reset:f}
+.flow li{position:relative;padding-left:44px;counter-increment:f}
+.flow li:before{content:counter(f);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;
+                background:var(--navy);color:#fff;font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.flow b{display:block;font-size:16px;font-weight:800;letter-spacing:-.4px}
+.flow span{font-size:14.5px;color:var(--ink-2)}
+.phase{display:inline-block;font-size:12px;font-weight:800;color:var(--lime);margin:22px 0 -10px}
+.feat2{background:#fff}
+
 /* 리포트 — 끝나면 무엇이 남는지 */
-.report{background:#fff}
+.report{background:var(--warm)}
 .rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.rgrid div{background:var(--warm);border:1px solid var(--line);border-radius:18px;padding:26px 22px}
+.rgrid div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 22px}
 .rgrid b{display:block;font-size:17.5px;font-weight:800;letter-spacing:-.5px;color:var(--navy);margin-bottom:8px}
 .rgrid p{font-size:14.5px;color:var(--ink-2);font-weight:500}
 .coach{margin-top:16px;border-radius:18px;padding:24px 26px;background:#EDF2F9;text-align:center}
@@ -195,8 +207,9 @@ header.solid{background:rgba(10,21,38,.9);backdrop-filter:blur(14px);border-bott
 .coach p{font-size:14.5px;color:var(--ink-2)}
 
 /* 자주 묻는 질문 */
+#faq{background:#fff}
 .faq{max-width:780px;margin:0 auto}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.faq details{background:var(--warm);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
 .faq summary{cursor:pointer;list-style:none;padding:20px 54px 20px 22px;font-weight:700;font-size:16px;position:relative}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary:after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:500;color:var(--ink-3)}
@@ -220,10 +233,12 @@ footer i{display:inline-block;width:1px;height:11px;margin:0 12px;vertical-align
 /* 휴대폰 — 아래에 늘 보이는 체험 버튼 */
 .bar{display:none}
 @media(max-width:980px){
-  .who,.rgrid{grid-template-columns:repeat(2,1fr)}
+  .who,.rgrid,.core{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:760px){
-  .why-grid,.steps,.vids{grid-template-columns:1fr}
+  .why-grid,.core{grid-template-columns:1fr}
+  .feature{grid-template-columns:1fr}
+  .feature.flip .fvid{order:0}
   .who{grid-template-columns:1fr}
   .rgrid{grid-template-columns:1fr}
   .hd .btn{display:none}
@@ -331,55 +346,61 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
   </div>
 </section>
 
-<!-- ===================== 훈련 방법 ===================== -->
+<!-- ===================== 핵심 4가지 (01편 서비스 소개) ===================== -->
 <section class="dark" id="how">
   <div class="wrap">
     <div class="shead">
       <div class="eyebrow">How It Works</div>
-      <h2>준비하고, 부딪히고, 돌아봅니다</h2>
+      <h2>실전처럼 훈련하는<br>AI 비즈니스 협상</h2>
       <p class="lead">케이스를 고르고, AI 상대와 협상하고, 리포트로 돌아봅니다.</p>
     </div>
-    <div class="steps">
-      <div class="step">
-        <div class="no">01 · 준비</div>
-        <h3>내 협상을 케이스로</h3>
-        <p>지금 앞둔 협상도 훈련 케이스가 됩니다</p>
-        <ul>
-          <li>협상 유형 · 업종 · 난이도별 실전 케이스</li>
-          <li>실제 사례를 반영한 협상 케이스 설계</li>
-          <li>지금 준비 중인 협상도 훈련 케이스로</li>
-        </ul>
-      </div>
-      <div class="step">
-        <div class="no">02 · 실전</div>
-        <h3>실전의 긴장감 그대로</h3>
-        <p>제한 시간 안에서 실제로 말을 주고받습니다</p>
-        <ul>
-          <li>분석·데이터형 / 관계·명분형 / 강압·포지션형 상대</li>
-          <li>발언마다 실시간으로 움직이는 상대의 감정</li>
-          <li>동료와 사람 대 사람으로 1:1부터 2:2까지</li>
-        </ul>
-      </div>
-      <div class="step">
-        <div class="no">03 · 리뷰</div>
-        <h3>데이터로 돌아보기</h3>
-        <p>과정과 근거를 짚고, 다음 협상을 코칭합니다</p>
-        <ul>
-          <li>협상력 종합 등급과 역량 5축 진단</li>
-          <li>설계 이행도 · ZOPA 분석 · 감정 곡선</li>
-          <li>다음 협상을 위한 맞춤 코칭과 성장 기록</li>
-        </ul>
-      </div>
+    <div class="core">
+      <div><div class="no">01</div><b>100여 종 이상의<br>업종별 케이스</b><p>전기·전자, IT·SaaS, 유통·리테일, 건설·플랜트까지. 내 업종의 협상으로 연습합니다.</p></div>
+      <div><div class="no">02</div><b>실전과 같은<br>맞춤 시나리오</b><p>협상 당사자와 상황, 상대의 예상 입장, 나의 미션까지 실제처럼 주어집니다.</p></div>
+      <div><div class="no">03</div><b>다양한 성향의<br>AI와 협상</b><p>거절하고 버티는 상대와 직접 조건을 주고받으며 합의까지 갑니다.</p></div>
+      <div><div class="no">04</div><b>데이터 기반<br>분석과 코칭</b><p>종합 등급과 역량별 점수, 협상 성과로 무엇을 잘했는지 확인합니다.</p></div>
     </div>
-
-    <!-- 첫 화면에 1번 영상이 있으므로 여기는 나머지 두 개 -->
-    <div class="vids">
-      <div class="vcard"><div class="vthumb" data-yt="B6cFvif9VaA"></div></div>
-      <div class="vcard"><div class="vthumb" data-yt="_VpG3ozqLos"></div></div>
-    </div>
-
     <div class="mid-go">
       <a class="btn go" href="https://ai.opennegolab.com" target="_blank" rel="noopener">지금 바로 체험하기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 기능 1 — My case (02편) ===================== -->
+<section id="mycase">
+  <div class="wrap feature">
+    <div class="fvid"><div class="vcard"><div class="vthumb" data-yt="B6cFvif9VaA"></div></div></div>
+    <div>
+      <span class="ftag">My Case</span>
+      <h2>나의 실제 협상을,<br>미리 경험하다</h2>
+      <p class="lead">앞둔 협상을 말하듯 설명하면, 그대로 훈련 케이스가 됩니다.</p>
+      <ol class="flow">
+        <li><b>말하기</b><span>코치에게 상황을 이야기하면 케이스 재료가 채워집니다</span></li>
+        <li><b>정리</b><span>필요한 것만 묻고, 안건·희망·한계·결렬 시 대안을 한눈에</span></li>
+        <li><b>케이스 완성</b><span>상대 측 사정까지 설계된 실전 시나리오</span></li>
+        <li><b>훈련·평가</b><span>바로 AI 상대와 협상하고 평가 리포트로 확인</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 기능 2 — Strategy AI + 8-Block Coach (03편) ===================== -->
+<section class="feat2" id="coach">
+  <div class="wrap feature flip">
+    <div class="fvid"><div class="vcard"><div class="vthumb" data-yt="_VpG3ozqLos"></div></div></div>
+    <div>
+      <span class="ftag">Strategy AI · 8-Block Coach</span>
+      <h2>협상 전엔 전략을,<br>협상 중엔 해법을</h2>
+      <span class="phase">협상 전 · Strategy AI</span>
+      <ol class="flow">
+        <li><b>질문 다섯 개에 답하면 전략 완성</b><span>안건 정의, ZOPA, 최종안 A·B·C까지</span></li>
+        <li><b>보고서·제안서·브리프까지 바로</b><span>의사결정 보고서, 협상 제안서, 협상 브리프</span></li>
+      </ol>
+      <span class="phase">협상 중 · 8-Block Coach</span>
+      <ol class="flow" style="counter-reset:f 2">
+        <li><b>예상 못 한 압박이 들어와도</b><span>"차기 물량 일부를 다른 협력사로 돌리겠습니다."</span></li>
+        <li><b>막히는 순간, 바로 대응책</b><span>코치가 질문 → 대안 → 교환 순서로 대응책을 제시</span></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -419,12 +440,12 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
       </details>
       <details>
         <summary>협상을 잘 몰라도 할 수 있나요?</summary>
-        <p>네. 협상 유형·업종·난이도별 케이스가 준비되어 있어, 쉬운 케이스부터 시작할 수 있습니다.
-          끝나면 무엇을 잘했고 무엇을 놓쳤는지 데이터로 알려 드립니다.</p>
+        <p>네. 질문 다섯 개에 답하면 Strategy AI 가 협상 전략을 세워 주고, 협상 중에 막히면 8-Block Coach 가 대응책을 알려 줍니다.
+          끝나면 무엇을 잘했고 무엇을 놓쳤는지 리포트로 확인합니다.</p>
       </details>
       <details>
         <summary>지금 준비 중인 실제 협상으로 연습할 수 있나요?</summary>
-        <p>네. 지금 준비 중인 협상도 훈련 케이스로 만들어 연습할 수 있습니다.</p>
+        <p>네. 코치에게 상황을 말하듯 설명하면 안건·희망·한계·결렬 시 대안을 정리해, 상대 측 사정까지 담은 맞춤 케이스로 만들어 줍니다.</p>
       </details>
       <details>
         <summary>혼자서도 할 수 있나요?</summary>
@@ -480,7 +501,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
   [].slice.call(document.querySelectorAll('a[href*="ai.opennegolab.com"]')).forEach(function(a){
     a.addEventListener('click', function(){
       var where = a.closest('.hero') ? '첫 화면' : a.closest('#hd') ? '머리말' : a.closest('#bar') ? '아래 고정' :
-                  a.closest('.faq') ? '질문' : a.closest('.last') ? '마지막' : '훈련 방법';
+                  a.closest('.faq') ? '질문' : a.closest('.last') ? '마지막' : '핵심 4가지';
       try { if (typeof gtag === 'function') gtag('event', 'simulator_click', { link_text: '랜딩:' + where }); } catch (e) {}
       try { if (typeof window.onlHit === 'function') window.onlHit('simulator_click'); } catch (e) {}
       try { if (typeof fbq === 'function') fbq('trackCustom', 'SimulatorClick', { position: where }); } catch (e) {}
