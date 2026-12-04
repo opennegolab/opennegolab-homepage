@@ -184,15 +184,15 @@ header.solid{background:rgba(10,21,38,.9);backdrop-filter:blur(14px);border-bott
 .vids .vcard{box-shadow:none}
 .mid-go{text-align:center;margin-top:clamp(40px,5vw,56px)}
 
-/* 근거 — 숫자와 고객사 */
-.proof{background:#fff;text-align:center}
-.nums{display:flex;gap:clamp(28px,6vw,80px);flex-wrap:wrap;justify-content:center;margin-bottom:clamp(36px,5vw,54px)}
-.nums b{display:block;font-size:clamp(30px,3.8vw,46px);font-weight:800;letter-spacing:-2px;line-height:1.15;color:var(--navy)}
-.nums span{font-size:13.5px;color:var(--ink-2);font-weight:600}
-.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:center}
-.logos div{height:84px;display:flex;align-items:center;justify-content:center;padding:12px}
-.logos img{width:var(--w,80%);height:auto;filter:grayscale(1);opacity:.7}
-.proof .cap{margin-top:18px;font-size:13.5px;color:var(--ink-3)}
+/* 리포트 — 끝나면 무엇이 남는지 */
+.report{background:#fff}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rgrid div{background:var(--warm);border:1px solid var(--line);border-radius:18px;padding:26px 22px}
+.rgrid b{display:block;font-size:17.5px;font-weight:800;letter-spacing:-.5px;color:var(--navy);margin-bottom:8px}
+.rgrid p{font-size:14.5px;color:var(--ink-2);font-weight:500}
+.coach{margin-top:16px;border-radius:18px;padding:24px 26px;background:#EDF2F9;text-align:center}
+.coach b{display:block;font-size:17px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.coach p{font-size:14.5px;color:var(--ink-2)}
 
 /* 자주 묻는 질문 */
 .faq{max-width:780px;margin:0 auto}
@@ -220,14 +220,12 @@ footer i{display:inline-block;width:1px;height:11px;margin:0 12px;vertical-align
 /* 휴대폰 — 아래에 늘 보이는 체험 버튼 */
 .bar{display:none}
 @media(max-width:980px){
-  .who{grid-template-columns:repeat(2,1fr)}
-  .logos{grid-template-columns:repeat(4,1fr)}
+  .who,.rgrid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:760px){
   .why-grid,.steps,.vids{grid-template-columns:1fr}
   .who{grid-template-columns:1fr}
-  .logos{grid-template-columns:repeat(3,1fr)}
-  .logos div{height:64px}
+  .rgrid{grid-template-columns:1fr}
   .hd .btn{display:none}
   .hero .acts .btn{width:100%}
   footer i{display:block;height:0;margin:0;overflow:hidden}
@@ -339,7 +337,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
     <div class="shead">
       <div class="eyebrow">How It Works</div>
       <h2>준비하고, 부딪히고, 돌아봅니다</h2>
-      <p class="lead">열린협상연구소의 에잇블록 협상모델로 설계한 AI 협상 훈련입니다.</p>
+      <p class="lead">케이스를 고르고, AI 상대와 협상하고, 리포트로 돌아봅니다.</p>
     </div>
     <div class="steps">
       <div class="step">
@@ -386,34 +384,24 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
   </div>
 </section>
 
-<!-- ===================== 근거 ===================== -->
-<section class="proof">
+<!-- ===================== 리포트 ===================== -->
+<section class="report">
   <div class="wrap">
     <div class="shead">
-      <div class="eyebrow">Built On</div>
-      <h2>15년 협상 교육의 방법론을 담았습니다</h2>
-      <p class="lead">기업 협상 교육에서 검증한 에잇블록 협상모델을 누구나 혼자 연습할 수 있게 만들었습니다.</p>
+      <div class="eyebrow">After Every Round</div>
+      <h2>끝나면 리포트가 남습니다</h2>
+      <p class="lead">감으로 돌아보지 않습니다. 한 판이 끝날 때마다 무엇이 통했고 무엇을 놓쳤는지 숫자와 그래프로 보여 줍니다.</p>
     </div>
-    <div class="nums">
-      <div><b>100개+</b><span>기업 협상 교육</span></div>
-      <div><b>15년+</b><span>누적 교육 기간</span></div>
-      <div><b>20,000명+</b><span>누적 교육 인원</span></div>
+    <div class="rgrid">
+      <div><b>협상력 종합 등급</b><p>이번 협상을 한눈에 보는 종합 등급과 역량 5축 진단</p></div>
+      <div><b>설계 이행도</b><p>준비한 협상 설계를 실제 대화에서 얼마나 지켰는지</p></div>
+      <div><b>ZOPA 분석</b><p>서로 합의할 수 있었던 범위와, 내가 어디에서 합의했는지</p></div>
+      <div><b>감정 곡선</b><p>내 발언마다 상대의 감정이 어떻게 움직였는지</p></div>
     </div>
-    <div class="logos">
-      <div><img src="/img/ref/samsung-electronics.png" alt="삼성전자" loading="lazy" style="--w:92.2%"></div>
-      <div><img src="/img/ref/posco-enc.png" alt="POSCO E&amp;C" loading="lazy" style="--w:56.5%"></div>
-      <div><img src="/img/ref/gs-retail.png" alt="GS리테일" loading="lazy" style="--w:65.2%"></div>
-      <div><img src="/img/ref/cj-cheiljedang.png" alt="CJ제일제당" loading="lazy" style="--w:53.9%"></div>
-      <div><img src="/img/ref/samsung-sds.png" alt="삼성SDS" loading="lazy" style="--w:98%"></div>
-      <div><img src="/img/ref/hanwha-aerospace.png" alt="한화에어로스페이스" loading="lazy" style="--w:98%"></div>
-      <div><img src="/img/ref/hyundai-dept.png" alt="현대백화점" loading="lazy" style="--w:63.1%"></div>
-      <div><img src="/img/ref/olive-young.png" alt="올리브영" loading="lazy" style="--w:86.6%"></div>
-      <div><img src="/img/ref/sk-academy.png" alt="SK academy" loading="lazy" style="--w:54.7%"></div>
-      <div><img src="/img/ref/kcc.png" alt="KCC" loading="lazy" style="--w:39.6%"></div>
-      <div><img src="/img/ref/organon-korea.png" alt="한국오가논" loading="lazy" style="--w:89.7%"></div>
-      <div><img src="/img/ref/paris-croissant.png" alt="파리크라상" loading="lazy" style="--w:93.7%"></div>
+    <div class="coach">
+      <b>그리고 다음 협상을 위한 맞춤 코칭</b>
+      <p>개선할 점과 가이드를 받고, 같은 기준으로 쌓이는 성장 기록으로 나아지는 걸 확인합니다.</p>
     </div>
-    <p class="cap">열린협상연구소가 협상 교육을 진행한 기업들</p>
   </div>
 </section>
 
@@ -443,8 +431,8 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
         <p>네. AI 상대와 혼자 연습할 수 있고, 동료와 함께 사람 대 사람으로 1:1부터 2:2까지 협상할 수도 있습니다.</p>
       </details>
       <details>
-        <summary>회사에서 여러 명이 함께 쓰고 싶어요.</summary>
-        <p>기업 단체 이용과 협상 교육 연계는 <a href="/#contact">열린협상연구소 홈페이지</a>에서 문의해 주세요.</p>
+        <summary>팀이나 회사에서 여러 명이 함께 쓰고 싶어요.</summary>
+        <p>단체 이용은 <a href="/#contact">홈페이지 문의하기</a>로 알려 주세요.</p>
       </details>
     </div>
   </div>
@@ -457,7 +445,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
     <div class="acts">
       <a class="btn go" href="https://ai.opennegolab.com" target="_blank" rel="noopener">지금 바로 체험하기 →</a>
     </div>
-    <p class="b2b">기업 단체 이용·협상 교육은 <a href="/#contact">홈페이지에서 문의</a></p>
+    <p class="b2b">단체 이용은 <a href="/#contact">문의하기</a></p>
   </div>
 </section>
 
