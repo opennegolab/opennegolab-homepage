@@ -494,11 +494,12 @@ header.solid .hd .ask:hover{background:#173763}
 /* 시뮬레이터 섹션 마무리 — 박스 없이 버튼 하나만 가운데 */
 .simgo{justify-content:center;margin-top:clamp(34px,4.4vw,52px)}
 /* 시뮬레이터 영상 — 설명 카드 위에 둔다. 어두운 바탕이라 카드 테두리를 은은하게. 3개는 한 줄, 휴대폰은 세로로 */
-.simvids{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(32px,4vw,48px)}
-.simvids + .feat{margin-top:18px}
+/* 홈페이지는 서비스 소개(01편) 하나만 크게 — 기능별 영상(02·03편)은 시뮬레이터 랜딩(/simulator)에 있다 */
+.simvids{display:grid;grid-template-columns:1fr;max-width:860px;margin:clamp(32px,4vw,48px) auto 0}
+.simvids + .feat{margin-top:clamp(28px,3.4vw,40px)}
 .simvids .vcard{background:rgba(255,255,255,.045);border-color:var(--line-d)}
 .simvids .vcard:hover{border-color:rgba(154,211,52,.32);box-shadow:0 18px 40px rgba(0,0,0,.28)}
-@media(max-width:820px){.simvids{grid-template-columns:1fr;gap:14px}}
+
 .btn.goSim{background:#fff;border-color:#fff;color:#0E1C33;box-shadow:0 12px 32px rgba(0,0,0,.26)}
 .btn.goSim:hover{background:#F2F6FC;border-color:#F2F6FC;transform:translateY(-2px)}
 
@@ -870,8 +871,6 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
     <!-- 시뮬레이터 영상 : data-yt 에 유튜브 영상 ID 만 넣으면 됩니다 (썸네일·재생은 아래 공용 코드가 처리) -->
     <div class="simvids">
       <div class="vcard"><div class="vthumb" data-yt="SkHhjPeJmkE"></div></div>
-      <div class="vcard"><div class="vthumb" data-yt="B6cFvif9VaA"></div></div>
-      <div class="vcard"><div class="vthumb" data-yt="_VpG3ozqLos"></div></div>
     </div>
 
     <div class="feat">
