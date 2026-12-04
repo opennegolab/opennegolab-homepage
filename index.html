@@ -913,7 +913,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
     </div>
 
     <div class="acts simgo">
-      <a class="btn goSim" href="https://ai.opennegolab.com" target="_blank" rel="noopener">AI 시뮬레이터 바로가기 →</a>
+      <a class="btn goSim" href="/simulator">AI 시뮬레이터 알아보기 →</a>
     </div>
   </div>
 </section>
@@ -1262,8 +1262,9 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
       .finally(function(){ btn.disabled = false; btn.textContent = orig; });
   });
 
-  /* 시뮬레이터로 나가는 링크를 누른 횟수. 어느 자리의 버튼이 실제로 눌리는지 보려는 것 */
-  [].slice.call(document.querySelectorAll('a[href*="ai.opennegolab.com"]')).forEach(function(a){
+  /* 시뮬레이터로 가는 링크를 누른 횟수. 어느 자리의 버튼이 실제로 눌리는지 보려는 것.
+     홈페이지의 시뮬레이터 버튼은 랜딩 페이지(/simulator)로 간다 — 랜딩 링크도 같이 센다 */
+  [].slice.call(document.querySelectorAll('a[href*="ai.opennegolab.com"], a[href="/simulator"]')).forEach(function(a){
     a.addEventListener('click', function(){
       track('simulator_click', { link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60) });
     });
