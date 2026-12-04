@@ -77,6 +77,7 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sa
      -webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
+[hidden]{display:none!important}
 .wrap{width:min(1160px,90%);margin:0 auto}
 section{position:relative;padding:clamp(72px,9vw,120px) 0}
 section[id]{scroll-margin-top:72px}
@@ -291,12 +292,56 @@ header.solid{background:rgba(247,249,252,.86);backdrop-filter:blur(14px);border-
 .vmodal .vclose:hover,.vmodal .vclose:focus-visible{background:rgba(255,255,255,.3)}
 .vmodal .vclose svg{width:20px;height:20px}
 
-/* 이런 분께 — 짧은 태그 */
-.who{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.who div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
-.who b{display:block;font-size:16px;letter-spacing:-.3px;margin-bottom:10px}
-.who p{display:flex;flex-wrap:wrap;gap:6px}
-.who p span{font-size:12.5px;font-weight:700;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+/* 활용 방법 — 개인 · 교수자 · 팀/기업 */
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.use{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 24px;box-shadow:0 10px 30px rgba(20,40,80,.06);position:relative;overflow:hidden}
+.use:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--blue)}
+.use.u-edu:before{background:var(--violet)}
+.use.u-team:before{background:var(--teal)}
+.utag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:5px 12px;color:var(--blue);background:#E9F1FD}
+.u-edu .utag{color:var(--violet);background:#EFEBFF}
+.u-team .utag{color:#0E8A87;background:#E3F7F6}
+.use h3{font-size:20px;font-weight:800;letter-spacing:-.6px;margin:14px 0 10px}
+.who2{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.who2 span{font-size:12.5px;font-weight:700;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.use ol{list-style:none;counter-reset:u;display:flex;flex-direction:column;gap:12px;border-top:1px dashed var(--line);padding-top:16px}
+.use li{position:relative;padding-left:34px;counter-increment:u}
+.use li:before{content:counter(u);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:8px;background:var(--ink);color:#fff;
+               font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.use li b{display:block;font-size:15px;letter-spacing:-.3px}
+.use li span{font-size:13.5px;color:var(--ink-2)}
+
+/* 요금제 */
+.ptabs{display:flex;justify-content:center;gap:4px;margin:0 auto 26px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;width:max-content}
+.ptabs button{border:0;background:transparent;font-family:inherit;font-size:14.5px;font-weight:800;color:var(--ink-3);padding:10px 20px;border-radius:10px;cursor:pointer}
+.ptabs button.on{background:var(--ink);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plans.two{grid-template-columns:repeat(2,1fr);max-width:900px;margin:0 auto}
+.plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(20,40,80,.06)}
+.plan.hi{border:2px solid var(--blue);box-shadow:0 20px 50px rgba(47,111,214,.16)}
+.badge2{position:absolute;top:-12px;left:24px;font-size:12px;font-weight:800;color:#fff;background:var(--blue);border-radius:999px;padding:4px 12px}
+.badge2.edu{background:var(--violet)}
+.pn{font-size:20px;font-weight:800;letter-spacing:-.5px}
+.pn em{font-style:normal;font-size:13px;font-weight:700;color:var(--ink-3);margin-left:6px}
+.pp{margin-top:14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pp b{font-size:30px;font-weight:800;letter-spacing:-1.2px}
+.pp small{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.ps{font-size:13.5px;color:var(--ink-2);margin-top:4px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin:16px 0 22px}
+.plan li{position:relative;padding-left:24px;font-size:13px;color:var(--ink-3);line-height:1.5}
+.plan li:before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:800}
+.plan li b{display:block;font-size:14.5px;color:var(--ink);font-weight:700}
+.plan .btn{margin-top:auto;width:100%}
+.btn.ink{background:var(--violet);color:#fff}
+.btn.ink:hover{filter:brightness(1.07)}
+.plans.two .plan:last-child .btn.ink{background:var(--ink)}
+.credit{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;margin-top:24px;background:#fff;border:1px solid var(--line);
+        border-radius:14px;padding:14px 18px;font-size:13.5px;color:var(--ink-2);font-weight:600}
+.credit b{color:var(--ink);font-weight:800}
+.credit em{font-style:normal;font-weight:800;color:var(--blue);margin-left:4px}
+#pricing .note a{color:var(--blue);text-decoration:underline}
+.hero .free{margin-top:14px;font-size:13.5px;color:var(--ink-3);font-weight:600}
+.hero .free b{color:var(--green)}
 
 /* 질문 */
 .faq{max-width:780px;margin:0 auto}
@@ -343,7 +388,8 @@ footer i{display:inline-block;width:1px;height:11px;margin:0 12px;vertical-align
   .hd nav{display:none}
   .stage .app{grid-template-columns:1fr}
   .side{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .stats,.who{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .uses,.plans{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}
   .feature{grid-template-columns:1fr}
   .feature.flip > .txt{order:0}
   .report .app .body{grid-template-columns:1fr 1fr}
@@ -361,7 +407,8 @@ footer i{display:inline-block;width:1px;height:11px;margin:0 12px;vertical-align
   .report .app .body{grid-template-columns:1fr}
   .report .cell{border-right:0;border-bottom:1px solid var(--line)}
   .report .cell:last-child{border-bottom:0}
-  .vids,.who{grid-template-columns:1fr}
+  .vids,.plans.two{grid-template-columns:1fr}
+  .ptabs button{padding:9px 14px;font-size:13.5px}
   .stats b{font-size:21px}
   footer i{display:block;height:0;margin:0;overflow:hidden;background:none}
   :root{--fix:76px}
@@ -400,7 +447,8 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
     <nav>
       <a href="#mycase">My Case</a>
       <a href="#coach">Strategy AI · Coach</a>
-      <a href="#report">리포트</a>
+      <a href="#use">활용 방법</a>
+      <a href="#pricing">요금제</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
     <a class="btn go" href="https://ai.opennegolab.com" target="_blank" rel="noopener">체험하기</a>
@@ -420,6 +468,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
       <a class="btn go" href="https://ai.opennegolab.com" target="_blank" rel="noopener">지금 바로 체험하기 <span class="ar">→</span></a>
       <button class="btn soft" type="button" data-yt="SkHhjPeJmkE">▶ 42초 소개 영상</button>
     </div>
+    <p class="free"><b>●</b> 무료 체험 1회 · 결제 정보 없이 시작</p>
     <div class="chips"><span>100+ 업종별 케이스</span><span>3가지 성향의 AI 상대</span><span>실시간 감정 반응</span><span>데이터 리포트</span></div>
 
     <!-- 화면 예시: 협상 중 화면 (01편 영상의 건설 사례를 줄여 그림, 가상 사례) -->
@@ -580,6 +629,148 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
   </div>
 </section>
 
+<!-- ===================== 활용 방법 ===================== -->
+<section id="use">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kicker"><i>HOW</i>Use Cases</span>
+      <h2>이렇게 <span class="grad">활용하세요</span></h2>
+      <p class="lead">혼자 연습하는 개인부터, 수업을 운영하는 교수자, 함께 훈련하는 팀과 회사까지.</p>
+    </div>
+    <div class="uses">
+      <article class="use u-me">
+        <span class="utag">개인</span>
+        <h3>앞둔 협상을 혼자 미리</h3>
+        <p class="who2"><span>실무자</span><span>전문직·프리랜서</span><span>스타트업</span><span>중소기업 대표</span></p>
+        <ol>
+          <li><b>케이스로 감 잡기</b><span>내 업종 케이스로 설계 → 실전 협상 → 평가</span></li>
+          <li><b>My Case 로 실제 협상 준비</b><span>앞둔 협상을 말하듯 설명하면 맞춤 케이스</span></li>
+          <li><b>Strategy AI 로 전략·보고서</b><span>8-Block 전략과 협상 브리프를 PDF로</span></li>
+          <li><b>리포트로 다시, 더 잘</b><span>성장 기록으로 점수 추이 확인</span></li>
+        </ol>
+      </article>
+      <article class="use u-edu">
+        <span class="utag">교수자 · 강사</span>
+        <h3>수업에서 실전 협상 실습</h3>
+        <p class="who2"><span>대학 강의</span><span>기업 연수</span><span>협상 워크숍</span></p>
+        <ol>
+          <li><b>크레딧 구매하면 접속 코드 발급</b><span>교육생은 가입 없이 코드·이름으로 입장</span></li>
+          <li><b>1인 이용 한도 정하기</b><span>한 사람이 다 쓰지 않게 훈련 횟수 상한</span></li>
+          <li><b>교육생끼리 실전 협상</b><span>1:1 · 2:1 · 2:2 · 관전 · 진영별 AI 평가</span></li>
+          <li><b>결과 대시보드로 확인</b><span>교육생별 점수·리포트 · 엑셀·PDF</span></li>
+        </ol>
+      </article>
+      <article class="use u-team">
+        <span class="utag">팀 · 기업</span>
+        <h3>팀이 함께, 회사 전체로</h3>
+        <p class="who2"><span>영업·구매팀</span><span>4~19명 팀</span><span>20명 이상 전사</span></p>
+        <ol>
+          <li><b>팀 만들고 초대 코드로 합류</b><span>팀 크레딧 하나를 함께 사용</span></li>
+          <li><b>함께 설계하고 함께 협상</b><span>공동 8-BNM 설계 · 팀 귓속말 · 대화 정리</span></li>
+          <li><b>팀 케이스·대시보드</b><span>My Case 를 팀 라이브러리로 · 구성원별 성장</span></li>
+          <li><b>전사 도입은 맞춤으로</b><span>부서 간 협상 · 회사 실제 협상을 커스텀 케이스로</span></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 요금제 =====================
+     값은 시뮬레이터의 요금제 화면과 같다 (8-block-simulator 저장소 plans.js, 2026-12 기준).
+     시뮬레이터 가격이 바뀌면 여기도 함께 고친다. 모든 가격은 부가세 포함 -->
+<section class="alt" id="pricing">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kicker"><i>PLAN</i>Pricing</span>
+      <h2>쓰는 만큼, <span class="grad">크레딧으로</span></h2>
+      <p class="lead">무료 체험으로 먼저 해 보고, 필요한 만큼 크레딧을 구매하세요. 모든 기능과 케이스를 쓸 수 있습니다.</p>
+    </div>
+    <div class="ptabs" role="tablist">
+      <button class="on" type="button" role="tab" data-tab="me" aria-selected="true">개인 · 교수자</button>
+      <button type="button" role="tab" data-tab="biz" aria-selected="false">팀 · 기업</button>
+    </div>
+
+    <div class="plans" data-pane="me">
+      <div class="plan">
+        <div class="pn">Free <em>체험</em></div>
+        <div class="pp"><b>₩0</b></div>
+        <div class="ps">계정당 1회 · 결제 정보 없이</div>
+        <ul>
+          <li><b>B2B 공급 협상 케이스 1회</b>실제 기업 협상을 바탕으로 한 케이스</li>
+          <li><b>8-BNM 전략 설계</b>AI 코치와 목표·ZOPA·BATNA 설계</li>
+          <li><b>AI 상대와 실전 협상</b>최대 15분</li>
+          <li><b>AI 평가 리포트</b>크레딧 구매 후 — 체험 협상도 평가</li>
+        </ul>
+        <a class="btn soft" href="https://ai.opennegolab.com" target="_blank" rel="noopener">무료로 체험하기</a>
+      </div>
+      <div class="plan hi">
+        <span class="badge2">추천</span>
+        <div class="pn">Personal <em>개인</em></div>
+        <div class="pp"><b>₩33,000</b><small>부가세 포함</small></div>
+        <div class="ps">100 크레딧 · 훈련 약 5회 · 30일</div>
+        <ul>
+          <li><b>케이스 훈련</b>8-BNM 설계 → AI와 실전 협상 → AI 평가</li>
+          <li><b>My Case</b>내 실제 협상으로 훈련 케이스 만들기</li>
+          <li><b>Strategy AI</b>내 실제 협상의 8-Block 전략 설계</li>
+          <li><b>8-Block Coach</b>협상 질문에 바로 답변</li>
+          <li><b>성장 기록</b>훈련 결과 · 점수 추이 저장</li>
+        </ul>
+        <a class="btn go" href="https://ai.opennegolab.com/pricing" target="_blank" rel="noopener">크레딧 구매</a>
+      </div>
+      <div class="plan">
+        <span class="badge2 edu">강의·연수용</span>
+        <div class="pn">Educator <em>교수자·강사</em></div>
+        <div class="pp"><b>₩330,000</b><small>부가세 포함</small></div>
+        <div class="ps">1,000 크레딧 · 훈련 약 50회 · 30일</div>
+        <ul>
+          <li><b>접속 코드 자동 발급</b>교육생은 가입 없이 코드·이름으로 입장</li>
+          <li><b>교육생 1인 훈련 2회 기본</b>한 사람이 다 쓰지 못하게 상한 (바꿀 수 있음)</li>
+          <li><b>교수자 결과 대시보드</b>교육생별 점수·리포트 · 엑셀·PDF</li>
+          <li><b>교육생끼리 실전 협상</b>1:1 · 2:1 · 2:2 · 관전 · 진영별 AI 평가</li>
+        </ul>
+        <a class="btn ink" href="https://ai.opennegolab.com/pricing" target="_blank" rel="noopener">구매하고 코드 받기</a>
+      </div>
+    </div>
+
+    <div class="plans two" data-pane="biz" hidden>
+      <div class="plan hi">
+        <div class="pn">Team <em>4~19명</em></div>
+        <div class="pp"><b>1인 ₩29,000~44,000</b><small>부가세 포함 · 30일</small></div>
+        <div class="ps">인원이 많을수록 1인 단가가 내려갑니다 · 예) 10명 ₩380,000 · 크레딧 1,000</div>
+        <ul>
+          <li><b>팀원과 실전 협상</b>1:1 · 2:1 · 2:2 · 관전 · 진영별 AI 평가</li>
+          <li><b>팀 협상 도구</b>공동 8-BNM 설계 · 팀 귓속말 · 대화 정리</li>
+          <li><b>My Case 팀 공유</b>관리자 승인 후 팀 라이브러리로</li>
+          <li><b>팀 대시보드</b>구성원별 성장 · 미참여 인원</li>
+          <li><b>팀원 관리</b>메일 초대 · 내보내기 · 인원 × 100 크레딧을 함께 사용</li>
+        </ul>
+        <a class="btn go" href="https://ai.opennegolab.com/pricing" target="_blank" rel="noopener">Team 시작하기</a>
+      </div>
+      <div class="plan">
+        <div class="pn">Enterprise <em>20명 이상 · 전사 도입</em></div>
+        <div class="pp"><b>별도 문의</b></div>
+        <div class="ps">Team 의 모든 기능 포함 · 규모·구축 범위에 따라 산정</div>
+        <ul>
+          <li><b>회사 맞춤 팀 편성</b>부서·기수별 팀 · 팀장이 케이스 승인·대시보드 관리</li>
+          <li><b>회사 이메일로 자동 합류</b>회사 도메인 인증 · 접속 코드로 기수 자동 배정</li>
+          <li><b>팀별 케이스 지정</b>팀마다 볼 수 있는 업종·시나리오 제한</li>
+          <li><b>팀 간 협상</b>영업팀 vs 구매팀처럼 부서 간 실전 협상</li>
+          <li><b>커스텀 케이스</b>자사 실제 협상을 커스텀 훈련 케이스로 제작</li>
+          <li><b>이용 한도 · 계약 관리</b>인당 이용 횟수 · 계약 기간 · 좌석 수</li>
+        </ul>
+        <a class="btn ink" href="/#contact">도입 문의</a>
+      </div>
+    </div>
+
+    <div class="credit">
+      <b>기능별 소요 크레딧</b>
+      <span>케이스 훈련 1회 <em>20</em></span><span>My Case 만들기 1건 <em>10</em></span><span>Strategy AI 1회 <em>15</em></span><span>8-Block Coach 질문 1개 <em>0.5</em></span>
+    </div>
+    <p class="note">모든 가격은 부가세 포함입니다. 크레딧은 구매일부터 30일 동안 쓸 수 있고, 기간 안에 추가 구매하면 남은 크레딧에 더해집니다.
+      자세한 조건은 <a href="https://ai.opennegolab.com/pricing" target="_blank" rel="noopener">시뮬레이터 요금제</a>와 이용약관을 확인해 주세요.</p>
+  </div>
+</section>
+
 <!-- ===================== 영상 ===================== -->
 <section id="videos">
   <div class="wrap">
@@ -595,30 +786,25 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
   </div>
 </section>
 
-<!-- ===================== 이런 분께 ===================== -->
-<section class="alt" id="who">
-  <div class="wrap">
-    <div class="shead">
-      <span class="kicker"><i>FOR</i>Who</span>
-      <h2>협상 결과가 곧 내 결과인 분들께</h2>
-    </div>
-    <div class="who">
-      <div><b>실무자</b><p><span>단가·납기</span><span>계약 조건</span><span>연봉·처우</span></p></div>
-      <div><b>전문직·프리랜서</b><p><span>수임료·보수</span><span>업무 범위</span><span>까다로운 고객</span></p></div>
-      <div><b>스타트업</b><p><span>투자 유치</span><span>첫 고객 계약</span><span>파트너십</span></p></div>
-      <div><b>중소기업 대표</b><p><span>납품 단가</span><span>공급·유통</span><span>큰 결정</span></p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ===================== 자주 묻는 질문 ===================== -->
-<section id="faq">
+<section class="alt" id="faq">
   <div class="wrap">
     <div class="shead"><h2>자주 묻는 질문</h2></div>
     <div class="faq">
       <details>
-        <summary>가격은 어떻게 되나요?</summary>
-        <p>이용 요금은 <a href="https://ai.opennegolab.com" target="_blank" rel="noopener">시뮬레이터</a>에서 확인하실 수 있습니다.</p>
+        <summary>무료로 써 볼 수 있나요?</summary>
+        <p>네. 가입하면 계정당 한 번, 결제 정보 없이 케이스 하나로 설계와 실전 협상까지 체험할 수 있습니다.
+          평가 리포트와 다른 케이스·기능은 크레딧을 구매하면 쓸 수 있습니다. <a href="#pricing">요금제 보기</a></p>
+      </details>
+      <details>
+        <summary>크레딧은 어떻게 쓰이나요?</summary>
+        <p>쓴 만큼 차감됩니다. 케이스 훈련 1회 20, My Case 만들기 1건 10, Strategy AI 1회 15, 8-Block Coach 질문 1개 0.5 크레딧입니다.
+          구매일부터 30일 동안 쓸 수 있고, 기간 안에 더 사면 남은 크레딧에 더해집니다.</p>
+      </details>
+      <details>
+        <summary>교수자 요금제(Educator)는 무엇이 다른가요?</summary>
+        <p>강의·연수에서 쓰도록 만든 요금제입니다. 구매하면 접속 코드가 발급되고, 교육생은 가입 없이 코드와 이름으로 입장합니다.
+          교육생 1인당 이용 한도를 정할 수 있고, 교육생끼리 실전 협상을 하며, 교수자 결과 대시보드에서 교육생별 점수와 리포트를 엑셀·PDF로 받을 수 있습니다.</p>
       </details>
       <details>
         <summary>협상을 잘 몰라도 할 수 있나요?</summary>
@@ -635,7 +821,12 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
       </details>
       <details>
         <summary>팀이나 회사에서 여러 명이 함께 쓰고 싶어요.</summary>
-        <p>단체 이용은 <a href="/#contact">홈페이지 문의하기</a>로 알려 주세요.</p>
+        <p>4~19명은 Team 으로 바로 시작할 수 있고, 20명 이상 전사 도입은 Enterprise 로 <a href="/#contact">문의</a>해 주세요.</p>
+      </details>
+      <details>
+        <summary>내가 입력한 협상 내용은 어떻게 되나요?</summary>
+        <p>My Case 등으로 입력·생성한 내용의 권리는 이용자에게 있으며, 회사는 서비스 제공·운영에 필요한 범위에서만 이용합니다.
+          자세한 내용은 시뮬레이터의 이용약관과 개인정보처리방침을 확인해 주세요.</p>
       </details>
     </div>
   </div>
@@ -684,7 +875,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
   [].slice.call(document.querySelectorAll('a[href*="ai.opennegolab.com"]')).forEach(function(a){
     a.addEventListener('click', function(){
       var where = a.closest('#hd') ? '머리말' : a.closest('#fix') ? '아래 고정' : a.closest('.hero') ? '첫 화면' :
-                  a.closest('.faq') ? '질문' : a.closest('.last') ? '마지막' : '본문';
+                  a.closest('#pricing') ? '요금제' : a.closest('.faq') ? '질문' : a.closest('.last') ? '마지막' : '본문';
       try { if (typeof gtag === 'function') gtag('event', 'simulator_click', { link_text: '랜딩:' + where }); } catch (e) {}
       try { if (typeof window.onlHit === 'function') window.onlHit('simulator_click'); } catch (e) {}
       try { if (typeof fbq === 'function') fbq('trackCustom', 'SimulatorClick', { position: where }); } catch (e) {}
@@ -730,6 +921,15 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
   /* 리포트: 막대가 차오른다 */
   whenSeen(document.getElementById('rep'), function(){
     [].slice.call(document.querySelectorAll('#rep .bars s')).forEach(function(s){ s.style.width = s.getAttribute('data-w'); });
+  });
+
+  /* 요금제 탭 — 개인·교수자 / 팀·기업 */
+  var tabs = [].slice.call(document.querySelectorAll('.ptabs button'));
+  tabs.forEach(function(b){
+    b.addEventListener('click', function(){
+      tabs.forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      [].slice.call(document.querySelectorAll('[data-pane]')).forEach(function(p){ p.hidden = p.getAttribute('data-pane') !== b.getAttribute('data-tab'); });
+    });
   });
 
   /* 유튜브 — 썸네일이나 '영상으로 보기'를 누르면 화면 가운데 창으로 재생. 닫으면 iframe 을 지워 소리도 멈춘다 */
