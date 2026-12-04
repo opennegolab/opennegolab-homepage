@@ -288,15 +288,13 @@ header.solid{background:rgba(247,249,252,.86);backdrop-filter:blur(14px);border-
 .rimg{display:block}
 .rimg img{display:block;width:100%;height:auto}
 /* 아래쪽은 흐리게 가린다 — 다 보여 주지 않는다 */
-.rlock{position:absolute;left:0;right:0;bottom:0;height:240px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:0 20px 30px;text-align:center;
-  background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.75) 45%,rgba(255,255,255,.95));
-  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
-  -webkit-mask-image:linear-gradient(transparent,#000 38%);mask-image:linear-gradient(transparent,#000 38%)}
-.rlock p{font-size:16px;font-weight:800;color:var(--ink)}
+.rlock{position:absolute;left:0;right:0;bottom:0;height:240px;pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.25) 50%,rgba(255,255,255,.5));
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  -webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
 @media(max-width:560px){
   .rview{height:460px}
-  .rlock{height:190px;padding-bottom:22px}
-  .rlock p{font-size:15px}
+  .rlock{height:180px}
 }
 
 /* 리포트 화면 */
@@ -669,9 +667,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
         <div class="rimg" data-r="design" hidden><img src="/simulator/img/report-design.webp" loading="lazy" width="704" height="871" alt="설계 평가: 욕구 탐색과 창조적 대안 도출 블록의 설계 내용, 잘한 점, 사후 해설"></div>
         <div class="rimg" data-r="replay" hidden><img src="/simulator/img/report-replay.webp" loading="lazy" width="1171" height="1250" alt="다시보기: 협상 대화 전체를 발언 순서대로 다시 보는 화면, 상대의 감정 상태 표시"></div>
         <div class="rimg" data-r="scenario" hidden><img src="/simulator/img/report-scenario.webp" loading="lazy" width="1103" height="1648" alt="시나리오: 협상 당사자, 상황, 협상 의제, 나의 미션, 공개 정보와 그래프, 우리 측 내부 정보가 담긴 협상 브리핑"></div>
-        <div class="rlock">
-          <p>전체 리포트는 직접 협상해 보고 받아 보세요</p>
-        </div>
+        <div class="rlock" aria-hidden="true"></div>
       </div>
       <p class="note">실제 평가 리포트 화면의 일부입니다 <span class="nw">(가상 기업 케이스)</span></p>
     </div>
