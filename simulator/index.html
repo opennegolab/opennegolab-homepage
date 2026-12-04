@@ -397,7 +397,8 @@ footer i{display:inline-block;width:1px;height:11px;margin:0 12px;vertical-align
   .feature{grid-template-columns:1fr}
   .feature.flip > .txt{order:0}
   .report .app .body{grid-template-columns:1fr 1fr}
-  .report .cell:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:24px}
+  .report .cell:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+  .report .cell:first-child h4{flex-basis:100%;margin-bottom:0}
   .report .cell:first-child .radar{margin:0;max-width:130px}
   .vids{grid-template-columns:1fr 1fr}
 }
@@ -422,6 +423,12 @@ footer i{display:inline-block;width:1px;height:11px;margin:0 12px;vertical-align
   .fix.show{transform:none}
   .fix .btn{width:100%}
 }
+
+/* 줄바꿈 — 제목·소개 문장은 줄 길이를 고르게(balance), 본문은 마지막 줄에 짧은 낱말 하나만
+   덩그러니 남지 않게(pretty). 이 기능을 모르는 브라우저에서는 예전처럼 보인다 */
+h1,h2,h3,h4,.lead,summary{text-wrap:balance}
+p,li,dd,td,span,small{text-wrap:pretty}
+.nw{white-space:nowrap}   /* 이 묶음은 중간에서 끊지 않는다 */
 </style>
 
 <!-- Meta Pixel Code -->
@@ -552,7 +559,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
       <h2>협상 전엔 전략을,<br><span class="grad">협상 중엔 해법을</span></h2>
       <p class="lead">질문 다섯 개에 답하면 전략이 완성되고, 예상 못 한 요구가 나와도 코치가 바로 대응책을 알려 줍니다.</p>
       <div class="steps">
-        <div><em>전</em><p><b>Strategy AI — 전략 완성</b><span>안건 정의, ZOPA, 최종안 A·B·C에 보고서·제안서·브리프까지</span></p></div>
+        <div><em>전</em><p><b>Strategy AI — 전략 완성</b><span>안건 정의, ZOPA, 최종안 A·B·C에 <span class="nw">보고서·제안서·브리프까지</span></span></p></div>
         <div><em>중</em><p><b>8-Block Coach — 막히는 순간 대응책</b><span>질문 → 대안 → 교환 순서로 바로 제시</span></p></div>
       </div>
       <div class="fv"><div class="vcard"><div class="vthumb" data-yt="_VpG3ozqLos"></div><div class="vm"><b>영상으로 보는 Strategy AI · 8-Block Coach</b><span>협상 전엔 전략을, 협상 중엔 해법을</span></div></div></div>
@@ -647,7 +654,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
         <h3>준비 중인 협상을 혼자 미리</h3>
         <p class="who2"><span>실무자</span><span>전문직·프리랜서</span><span>스타트업</span><span>중소기업 대표</span></p>
         <ol>
-          <li><b>기본 케이스로 연습</b><span>내 업종 케이스로 설계 → 실전 협상 → 평가</span></li>
+          <li><b>기본 케이스로 연습</b><span>내 업종 케이스로 설계&nbsp;→ <span class="nw">실전 협상&nbsp;→ 평가</span></span></li>
           <li><b>My Case로 실제 협상 준비</b><span>준비 중인 협상을 말하듯 설명하면 맞춤 케이스</span></li>
           <li><b>Strategy AI로 전략·보고서</b><span>8-Block 전략과 협상 브리프를 PDF로</span></li>
           <li><b>리포트로 돌아보기</b><span>성장 기록으로 점수 추이 확인</span></li>
@@ -728,7 +735,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
         <div class="ps">1,000 크레딧 · 훈련 약 50회 · 30일</div>
         <ul>
           <li><b>접속 코드 자동 발급</b>교육생은 가입 없이 코드·이름으로 입장</li>
-          <li><b>교육생 1인 훈련 2회 기본</b>한 사람이 다 쓰지 못하게 상한 (바꿀 수 있음)</li>
+          <li><b>교육생 1인 훈련 2회 기본</b>한 사람이 다 쓰지 못하게 상한 <span class="nw">(바꿀 수 있음)</span></li>
           <li><b>교수자 결과 대시보드</b>교육생별 점수·리포트 · 엑셀·PDF</li>
           <li><b>교육생끼리 실전 협상</b>1:1 · 2:1 · 2:2 · 관전 · 진영별 AI 평가</li>
         </ul>

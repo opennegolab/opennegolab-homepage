@@ -579,6 +579,12 @@ footer a:hover{color:#C9D4E1}
   *,*:before,*:after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
 }
+
+/* 줄바꿈 — 제목·소개 문장은 줄 길이를 고르게(balance), 본문은 마지막 줄에 짧은 낱말 하나만
+   덩그러니 남지 않게(pretty). 이 기능을 모르는 브라우저에서는 예전처럼 보인다 */
+h1,h2,h3,h4,.lead,summary{text-wrap:balance}
+p,li,dd,td,span,small{text-wrap:pretty}
+.nw{white-space:nowrap}   /* 이 묶음은 중간에서 끊지 않는다 */
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -624,7 +630,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
   </div>
   <div class="wrap hero-in">
     <div class="badge"><i></i>8-Block Negotiation Model&trade;</div>
-    <h1>오직 협상만 연구합니다<br><span class="grad">비즈니스 협상 교육의 신세계를 경험하세요</span></h1>
+    <h1>오직 협상만 연구합니다<br><span class="grad">비즈니스 협상 교육의 <span class="nw">신세계를 경험하세요</span></span></h1>
     <div class="acts">
       <a class="btn fill" href="#education">협상 교육 보기</a>
       <a class="btn ghost" href="#simulator">AI 시뮬레이터 보기</a>
@@ -822,11 +828,11 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
     <div class="blocks">
       <div class="blk"><span class="bico">🔍</span><b>Block 1</b><h4>현황 분석</h4><span class="ben">Status Analysis</span></div>
       <div class="blk"><span class="bico">🎯</span><b>Block 2</b><h4>목표 설정</h4><span class="ben">Establishing Objectives</span></div>
-      <div class="blk"><span class="bico">📐</span><b>Block 3</b><h4>ZOPA 설정</h4><span class="ben">Determining the ZOPA</span></div>
+      <div class="blk"><span class="bico">📐</span><b>Block 3</b><h4>ZOPA 설정</h4><span class="ben">Determining the&nbsp;ZOPA</span></div>
       <div class="blk"><span class="bico">🛡️</span><b>Block 4</b><h4>BATNA 검토</h4><span class="ben">Reviewing the BATNA</span></div>
       <div class="blk"><span class="bico">💭</span><b>Block 5</b><h4>욕구 탐색</h4><span class="ben">Identifying Interests</span></div>
       <div class="blk"><span class="bico">💡</span><b>Block 6</b><h4>창조적 대안 도출</h4><span class="ben">Developing Creative Options</span></div>
-      <div class="blk"><span class="bico">⚖️</span><b>Block 7</b><h4>ZOPA 최적화</h4><span class="ben">Optimizing the ZOPA</span></div>
+      <div class="blk"><span class="bico">⚖️</span><b>Block 7</b><h4>ZOPA 최적화</h4><span class="ben">Optimizing the&nbsp;ZOPA</span></div>
       <div class="blk"><span class="bico">🤝</span><b>Block 8</b><h4>최종안 도출</h4><span class="ben">Arriving at a Final Decision</span></div>
     </div>
   </div>
@@ -892,7 +898,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
         <h3>실전의 긴장감 그대로</h3>
         <p>제한 시간 안에서 실제로 말을 주고받습니다</p>
         <ul>
-          <li>분석·데이터형 / 관계·명분형 / 강압·포지션형</li>
+          <li><span class="nw">분석·데이터형</span> / <span class="nw">관계·명분형</span> / <span class="nw">강압·포지션형</span></li>
           <li>상대가 바뀌면 통하던 전략도 달라짐</li>
           <li>발언마다 실시간으로 움직이는 상대의 감정</li>
           <li>팀원과 사람 대 사람으로 1:1부터 2:2까지</li>
