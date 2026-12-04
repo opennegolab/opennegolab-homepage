@@ -218,6 +218,10 @@ function render(d){
   html += '<h2>어디서 들어왔나</h2><div class="grid2">' +
           ranking('유입 경로', d.유입경로, '회') +
           ranking('기기', d.기기, '회') + '</div>';
+  /* 홈페이지와 시뮬레이터 랜딩(/simulator)을 나눠 본다 — 최근 30일 */
+  html += '<h2>페이지별 (최근 30일)</h2><div class="grid2">' +
+          ranking('조회수', d.페이지별 || [], '회') +
+          ranking('시뮬레이터 클릭', d.시뮬레이터클릭위치 || [], '회') + '</div>';
   document.getElementById('app').innerHTML = html;
 
   var t = new Date(d.기준시각);

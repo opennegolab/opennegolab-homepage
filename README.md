@@ -8,6 +8,7 @@ www.opennegolab.com 에 올라가는 정적 사이트입니다.
 |---|---|
 | `index.html` | 홈페이지 전체 (HTML·CSS·JS·이미지가 한 파일에) |
 | `privacy.html` | 개인정보처리방침 (`/privacy` 로 열립니다) |
+| `simulator/` | 시뮬레이터 랜딩 페이지 (`/simulator`) — 개인(실무자·전문직·스타트업·중소기업 대표)용, '바로 체험하기' 하나로 이끈다. 홈페이지와 따로, `og.png` 는 광고·공유 미리보기 |
 | `stats.html` `stats.js` | 방문 통계 화면과 집계 (`/stats`) |
 | `typing/index.html` `typing/admin.html` | 미취학 아동용 한글 공부 (`/typing`) 과 문제 설정 화면 (`/typing/admin`) |
 | `typing/store.js` | 한글 공부의 채점·출제(브라우저 쪽)와 문제 불러오기 |

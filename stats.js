@@ -244,7 +244,7 @@ async function rowsSince(since) {
   if (p) {
     try {
       const r = await p.query(
-        `SELECT at, kind, ref, device, visitor FROM hp_hits
+        `SELECT at, kind, path, ref, device, visitor FROM hp_hits
           WHERE at >= $1 AND (path IS NULL OR path !~* $2) ORDER BY at`, [since, NOT_HOMEPAGE_SQL]);
       return { rows: r.rows, mode: "db" };
     } catch (e) {
@@ -253,6 +253,15 @@ async function rowsSince(since) {
     }
   }
   return { rows: memory.filter(r => r.at >= since && !NOT_HOMEPAGE.test(r.path || "")), mode: "memory" };
+}
+
+/* 페이지 이름 — 주소를 사람이 알아보는 이름으로. 홈과 시뮬레이터 랜딩이 섞이지 않게 나눠 본다 */
+function pageName(path) {
+  const p = String(path || "/").replace(/\/index\.html$/i, "/").replace(/\.html$/i, "").replace(/(.)\/$/, "$1").toLowerCase();
+  if (p === "/" || p === "") return "홈페이지";
+  if (p === "/simulator") return "시뮬레이터 랜딩";
+  if (p === "/privacy") return "개인정보처리방침";
+  return "기타 (" + p.slice(0, 40) + ")";
 }
 
 function countTop(rows, key, limit) {
@@ -312,6 +321,8 @@ async function summary() {
     최근30일: summarize(rows, 30),
     일별: daily,
     유입경로: countTop(views, "ref", 10),
+    페이지별: countTop(views.map(r => ({ page: pageName(r.path) })), "page", 6),
+    시뮬레이터클릭위치: countTop(rows.filter(r => r.kind === "simulator_click").map(r => ({ page: pageName(r.path) })), "page", 6),
     기기: countTop(views, "device", 4),
   };
 }
