@@ -582,8 +582,8 @@ footer a:hover{color:#C9D4E1}
 
 /* 줄바꿈 — 제목·소개 문장은 줄 길이를 고르게(balance), 본문은 마지막 줄에 짧은 낱말 하나만
    덩그러니 남지 않게(pretty). 이 기능을 모르는 브라우저에서는 예전처럼 보인다 */
-h1,h2,h3,h4,.lead,summary{text-wrap:balance}
-p,li,dd,td,span,small{text-wrap:pretty}
+/* 줄을 끝까지 채우고, 마지막 줄에 낱말 하나만 남지 않게 — 줄 길이를 억지로 맞추지 않는다(balance 는 문구 중간에서 일찍 끊어서 뺌) */
+h1,h2,h3,h4,.lead,summary,p,li,dd,td,span,small{text-wrap:pretty}
 .nw{white-space:nowrap}   /* 이 묶음은 중간에서 끊지 않는다 */
 </style>
 <!-- Meta Pixel Code -->
@@ -691,7 +691,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
     <div class="shead">
       <div class="eyebrow">Reference</div>
       <h2>산업 전반에서 축적한 협상 전문성</h2>
-      <p class="lead">반도체, 전기전자, 건설, SOC, 유통, 제조, 소재, 식품, IT·통신 등 <br class="brk">다양한 산업의 기업들과 비즈니스 협상 교육을 함께해 왔습니다.</p>
+      <p class="lead">반도체, 전기전자, 건설, SOC, 유통, 제조, 소재, 식품, IT·통신 등 <br class="brk">다양한 산업의 기업들과 비즈니스 <span class="nw">협상 교육을</span> 함께해 왔습니다.</p>
     </div>
 
     <div class="refnum">
@@ -820,8 +820,8 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
   <div class="wrap rv">
     <div class="shead">
       <div class="eyebrow">Our Framework</div>
-      <h2 class="en">8-Block Negotiation Model</h2>
-      <p class="lead">복잡한 협상을 8단계의 체계적인 프로세스로 구조화한 협상 프레임워크입니다. <br class="brk">분석부터 전략 설계, 실행까지 협상 전반을 체계적이고 일관된 프로세스로 진행합니다.</p>
+      <h2 class="en">8-Block <span class="nw">Negotiation Model</span></h2>
+      <p class="lead">복잡한 협상을 8단계의 체계적인 프로세스로 구조화한 협상 프레임워크입니다. <br class="brk">분석부터 <span class="nw">전략 설계,</span> 실행까지 협상 전반을 체계적이고 일관된 프로세스로 진행합니다.</p>
       <div class="tm">에잇블록협상모델&trade; · 상표 등록 제 40-2458489 호</div>
     </div>
 
