@@ -8,7 +8,7 @@
      할 일은 하나 — "바로 체험하기"(ai.opennegolab.com). 가격은 시뮬레이터 안에서 안내하므로 여기 적지 않는다.
      홈페이지(index.html)와는 따로 둔다. 홈페이지 내용은 바꾸지 않는다 -->
 <title>에잇블록 협상 시뮬레이터 | 중요한 협상, AI와 먼저 해 보세요</title>
-<meta name="description" content="실제처럼 맞서는 AI 상대와 협상하고, Strategy AI 와 8-Block Coach 의 도움을 받아 데이터로 돌아보는 AI 협상 시뮬레이터." />
+<meta name="description" content="실제처럼 반응하는 AI 상대와 협상하고, Strategy AI와 8-Block Coach의 도움을 받아 데이터로 돌아보는 AI 협상 시뮬레이터." />
 <link rel="canonical" href="https://www.opennegolab.com/simulator" />
 
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -124,7 +124,8 @@ header.solid{background:rgba(247,249,252,.86);backdrop-filter:blur(14px);border-
 .hd{height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .hd .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.3px}
 .hd .brand img{height:24px;width:auto}
-.hd .brand em{font-style:normal;color:var(--ink-3);font-weight:600;font-size:13px;padding-left:10px;border-left:1px solid var(--line-2)}
+.hd .brand .prod{color:var(--ink-3);font-weight:600;font-size:13px;padding-left:10px;border-left:1px solid var(--line-2);transition:color .18s}
+.hd .brand .prod:hover{color:var(--ink)}
 .hd nav{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--ink-2)}
 .hd nav a:hover{color:var(--ink)}
 .hd .btn{font-size:13.5px;padding:10px 16px;border-radius:11px}
@@ -401,7 +402,7 @@ footer i{display:inline-block;width:1px;height:11px;margin:0 12px;vertical-align
   .vids{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
-  .hd .brand em{display:none}
+  .hd .brand .prod{display:none}
   .hd .btn{display:none}
   .hero .acts .btn{width:100%}
   .side{grid-template-columns:1fr}
@@ -446,7 +447,8 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
 
 <header id="hd">
   <div class="wrap hd">
-    <a class="brand" href="/" aria-label="열린협상연구소 홈페이지"><img src="/img/logo-onl.png" alt="열린협상연구소" /><em>협상 시뮬레이터</em></a>
+    <!-- 로고는 회사 홈페이지로, '협상 시뮬레이터'는 이 페이지 맨 위로 — 둘을 나눈다 -->
+    <div class="brand"><a href="/" aria-label="열린협상연구소 홈페이지"><img src="/img/logo-onl.png" alt="열린협상연구소" /></a><a class="prod" href="#top">협상 시뮬레이터</a></div>
     <nav>
       <a href="#mycase">My Case</a>
       <a href="#coach">Strategy AI · Coach</a>
@@ -465,7 +467,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
   <div class="wrap in">
     <span class="kicker"><i>AI</i>8-Block Negotiation Simulator</span>
     <h1>중요한 협상,<br><span class="grad">AI와 먼저 해 보세요</span></h1>
-    <p class="lead">실제처럼 맞서는 AI 상대와 협상하고, 전략은 Strategy AI가,
+    <p class="lead">실제처럼 반응하는 AI 상대와 협상하고, 전략은 Strategy AI가,
       막히는 순간은 8-Block Coach가 돕습니다. 끝나면 데이터로 돌아봅니다.</p>
     <div class="acts">
       <a class="btn go" href="https://ai.opennegolab.com" target="_blank" rel="noopener">지금 바로 체험하기 <span class="ar">→</span></a>
@@ -500,7 +502,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
     <div class="stats">
       <div><b>100+</b><span>업종별 실전 케이스</span></div>
       <div><b>3가지</b><span>성향의 AI 협상 상대</span></div>
-      <div><b>1:1 ~ 2:2</b><span>동료와 사람 대 사람도</span></div>
+      <div><b>1:1 ~ 2:2</b><span>동료와 실전 협상도</span></div>
       <div><b>등급·점수</b><span>역량별 진단과 코칭</span></div>
     </div>
   </div>
@@ -512,9 +514,9 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
     <div class="txt">
       <span class="kicker"><i>NEW</i>My Case</span>
       <h2>나의 실제 협상을,<br><span class="grad">미리 경험하다</span></h2>
-      <p class="lead">앞둔 협상을 말하듯 설명하면, AI가 필요한 것만 묻고 정리해 나만의 훈련 케이스로 만들어 줍니다.</p>
+      <p class="lead">준비 중인 협상을 말하듯 설명하면, AI가 필요한 것만 묻고 정리해 나만의 훈련 케이스로 만들어 줍니다.</p>
       <div class="steps">
-        <div><em>1</em><p><b>상황 설명</b><span>코치에게 앞둔 협상을 들려주면 케이스 재료가 채워져요</span></p></div>
+        <div><em>1</em><p><b>상황 설명</b><span>코치에게 준비 중인 협상을 설명하면 케이스 재료가 채워져요</span></p></div>
         <div><em>2</em><p><b>정리</b><span>안건·희망·한계·결렬 시 대안을 한눈에</span></p></div>
         <div><em>3</em><p><b>케이스 완성</b><span>상대 측 사정까지 설계된 실전 시나리오</span></p></div>
         <div><em>4</em><p><b>훈련·평가</b><span>바로 AI 상대와 협상하고 리포트로 확인</span></p></div>
@@ -548,7 +550,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
     <div class="txt">
       <span class="kicker"><i>AI</i>Strategy AI · 8-Block Coach</span>
       <h2>협상 전엔 전략을,<br><span class="grad">협상 중엔 해법을</span></h2>
-      <p class="lead">질문 다섯 개에 답하면 전략이 완성되고, 예상 못 한 압박이 들어오면 코치가 바로 대응책을 내놓습니다.</p>
+      <p class="lead">질문 다섯 개에 답하면 전략이 완성되고, 예상 못 한 요구가 나와도 코치가 바로 대응책을 알려 줍니다.</p>
       <div class="steps">
         <div><em>전</em><p><b>Strategy AI — 전략 완성</b><span>안건 정의, ZOPA, 최종안 A·B·C에 보고서·제안서·브리프까지</span></p></div>
         <div><em>중</em><p><b>8-Block Coach — 막히는 순간 대응책</b><span>질문 → 대안 → 교환 순서로 바로 제시</span></p></div>
@@ -572,10 +574,10 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
         <div class="app coach" id="coachbox">
           <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">8-Block Coach</span><span class="pill live">● 협상 중</span></div>
           <div class="body">
-            <div class="press"><small>상대의 압박</small>"차기 물량 일부를 다른 협력사로 돌리겠습니다."</div>
+            <div class="press"><small>상대의 요구</small>"차기 물량 일부를 다른 협력사로 돌리겠습니다."</div>
             <div class="tips">
               <div><em>질문</em><span>물량을 옮기려는 진짜 이유부터 확인하세요</span></div>
-              <div><em>대안</em><span>단가 대신 납기·품질 보증을 카드로</span></div>
+              <div><em>대안</em><span>단가 대신 납기·품질 보증을 협상 조건으로</span></div>
               <div><em>교환</em><span>장기 물량 약속과 단가 조정을 맞바꾸기</span></div>
             </div>
           </div>
@@ -612,7 +614,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
           <h4>분석</h4>
           <div class="bars">
             <div>설계 이행도<i><s data-w="82%"></s></i></div>
-            <div>ZOPA 안 합의 위치<i><s data-w="68%"></s></i></div>
+            <div>ZOPA 내 합의 위치<i><s data-w="68%"></s></i></div>
             <div>협상 성과<i><s data-w="88%"></s></i></div>
           </div>
         </div>
@@ -642,13 +644,13 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
     <div class="uses">
       <article class="use u-me">
         <span class="utag">개인</span>
-        <h3>앞둔 협상을 혼자 미리</h3>
+        <h3>준비 중인 협상을 혼자 미리</h3>
         <p class="who2"><span>실무자</span><span>전문직·프리랜서</span><span>스타트업</span><span>중소기업 대표</span></p>
         <ol>
-          <li><b>케이스로 감 잡기</b><span>내 업종 케이스로 설계 → 실전 협상 → 평가</span></li>
-          <li><b>My Case 로 실제 협상 준비</b><span>앞둔 협상을 말하듯 설명하면 맞춤 케이스</span></li>
-          <li><b>Strategy AI 로 전략·보고서</b><span>8-Block 전략과 협상 브리프를 PDF로</span></li>
-          <li><b>리포트로 다시, 더 잘</b><span>성장 기록으로 점수 추이 확인</span></li>
+          <li><b>기본 케이스로 연습</b><span>내 업종 케이스로 설계 → 실전 협상 → 평가</span></li>
+          <li><b>My Case로 실제 협상 준비</b><span>준비 중인 협상을 말하듯 설명하면 맞춤 케이스</span></li>
+          <li><b>Strategy AI로 전략·보고서</b><span>8-Block 전략과 협상 브리프를 PDF로</span></li>
+          <li><b>리포트로 돌아보기</b><span>성장 기록으로 점수 추이 확인</span></li>
         </ol>
       </article>
       <article class="use u-edu">
@@ -669,7 +671,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
         <ol>
           <li><b>팀 만들고 초대 코드로 합류</b><span>팀 크레딧 하나를 함께 사용</span></li>
           <li><b>함께 설계하고 함께 협상</b><span>공동 8-BNM 설계 · 팀 귓속말 · 대화 정리</span></li>
-          <li><b>팀 케이스·대시보드</b><span>My Case 를 팀 라이브러리로 · 구성원별 성장</span></li>
+          <li><b>팀 케이스·대시보드</b><span>My Case를 팀 라이브러리로 · 구성원별 성장</span></li>
           <li><b>전사 도입은 맞춤으로</b><span>부서 간 협상 · 회사 실제 협상을 커스텀 케이스로</span></li>
         </ol>
       </article>
@@ -751,7 +753,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
       <div class="plan">
         <div class="pn">Enterprise <em>20명 이상 · 전사 도입</em></div>
         <div class="pp"><b>별도 문의</b></div>
-        <div class="ps">Team 의 모든 기능 포함 · 규모·구축 범위에 따라 산정</div>
+        <div class="ps">Team의 모든 기능 포함 · 규모·구축 범위에 따라 산정</div>
         <ul>
           <li><b>회사 맞춤 팀 편성</b>부서·기수별 팀 · 팀장이 케이스 승인·대시보드 관리</li>
           <li><b>회사 이메일로 자동 합류</b>회사 도메인 인증 · 접속 코드로 기수 자동 배정</li>
@@ -816,7 +818,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
       </details>
       <details>
         <summary>팀이나 회사에서 여러 명이 함께 쓰고 싶어요.</summary>
-        <p>4~19명은 Team 으로 바로 시작할 수 있고, 20명 이상 전사 도입은 Enterprise 로 <a href="/#contact">문의</a>해 주세요.</p>
+        <p>4~19명은 Team으로 바로 시작할 수 있고, 20명 이상 전사 도입은 Enterprise로 <a href="/#contact">문의</a>해 주세요.</p>
       </details>
       <details>
         <summary>내가 입력한 협상 내용은 어떻게 되나요?</summary>
@@ -865,6 +867,13 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* 머리말의 '협상 시뮬레이터' — 이 페이지 맨 위로 */
+  var prod = document.querySelector('.hd .brand .prod');
+  if (prod) prod.addEventListener('click', function(e){
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
 
   /* 체험하기 클릭 — GA, 우리 통계(/stats 시뮬레이터 클릭), Meta 픽셀에 남긴다. 버튼 자리(where)도 함께 */
   [].slice.call(document.querySelectorAll('a[href*="ai.opennegolab.com"]')).forEach(function(a){
