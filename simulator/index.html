@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- 시뮬레이터 랜딩 페이지 (/simulator).
+     광고·공유 링크로 들어오는 개인(실무자·전문직·스타트업과 중소기업 대표)을 위한 한 장짜리 페이지.
+     할 일은 하나 — "바로 체험하기"(ai.opennegolab.com). 가격은 시뮬레이터 안에서 안내하므로 여기 적지 않는다.
+     홈페이지(index.html)와는 따로 둔다. 홈페이지 내용은 바꾸지 않는다 -->
+<title>에잇블록 협상 시뮬레이터 | 중요한 협상, AI와 먼저 해 보세요</title>
+<meta name="description" content="실제처럼 맞서는 AI 상대와 협상하고, Strategy AI 와 8-Block Coach 의 도움을 받아 데이터로 돌아보는 AI 협상 시뮬레이터." />
+<link rel="canonical" href="https://www.opennegolab.com/simulator" />
+
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="열린협상연구소" />
+<meta property="og:url" content="https://www.opennegolab.com/simulator" />
+<meta property="og:title" content="에잇블록 협상 시뮬레이터 | 중요한 협상, AI와 먼저 해 보세요" />
+<meta property="og:description" content="AI 상대와 실제처럼 협상하고, 데이터로 돌아보세요. 지금 바로 체험할 수 있습니다." />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://www.opennegolab.com/simulator/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="에잇블록 협상 시뮬레이터 — 중요한 협상, AI와 먼저 해 보세요" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://www.opennegolab.com/simulator/og.png?v=2" />
+
+<!-- 방문 통계 : 홈페이지와 같은 Google Analytics·네이버 애널리틱스. opennegolab.com 에서만 켠다 -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+(function(){
+  if (!/(^|\.)opennegolab\.com$/i.test(location.hostname)) return;
+  gtag('js', new Date());
+  gtag('config', 'G-Z0XNVJ5PRD');
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-Z0XNVJ5PRD';
+  document.head.appendChild(ga);
+  var nv = document.createElement('script');
+  nv.async = true;
+  nv.src = 'https://wcs.pstatic.net/wcslog.js';
+  nv.onload = function(){
+    if (!window.wcs_add) window.wcs_add = {};
+    window.wcs_add.wa = '4429ba2e580cf';
+    if (window.wcs) wcs_do();
+  };
+  document.head.appendChild(nv);
+})();
+</script>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" as="style" crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+
+<style>
+/* ============================================================
+   시뮬레이터 랜딩 — 밝은 AI 제품 페이지.
+   흰·연하늘 바탕에 브랜드 남색·라임, 03편 영상의 보라·청록을 은은한 빛으로만 쓴다.
+   글 목록 대신 "화면 예시"(실제 기능을 줄여 그린 HTML)로 보여 준다.
+   ============================================================ */
+:root{
+  --ink:#0F1B2D; --ink-2:#4A5768; --ink-3:#8592A3;
+  --navy:#1E4476; --blue:#2F6FD6; --lime:#7CB518; --lime-b:#9AD334; --violet:#7B61FF; --teal:#13B5B1;
+  --bg:#F7F9FC; --bg-2:#EEF3FA; --card:#FFFFFF; --line:#E3E9F2; --line-2:#D5DEEA;
+  --shadow:0 24px 60px rgba(20,40,80,.10),0 2px 6px rgba(20,40,80,.05);
+  --red:#E5484D; --amber:#F5A524; --green:#22A06B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;
+     background:var(--bg);color:var(--ink);line-height:1.6;word-break:keep-all;overflow-wrap:break-word;
+     -webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1160px,90%);margin:0 auto}
+section{position:relative;padding:clamp(72px,9vw,120px) 0}
+section[id]{scroll-margin-top:72px}
+
+h1{font-size:clamp(34px,5.4vw,68px);font-weight:800;letter-spacing:-2.6px;line-height:1.12}
+h2{font-size:clamp(28px,3.6vw,46px);font-weight:800;letter-spacing:-1.7px;line-height:1.2}
+.lead{font-size:clamp(16px,1.5vw,18.5px);color:var(--ink-2);font-weight:500;line-height:1.7}
+.grad{background:linear-gradient(95deg,var(--blue) 0%,var(--violet) 48%,var(--teal) 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--blue);
+        background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;box-shadow:0 2px 8px rgba(20,40,80,.05)}
+.kicker i{display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;color:#fff;
+          background:linear-gradient(135deg,var(--blue),var(--violet));border-radius:999px;padding:2px 8px}
+.center{text-align:center}
+.shead{max-width:760px;margin:0 auto clamp(40px,5vw,60px);text-align:center}
+.shead .lead{margin-top:16px}
+.shead .kicker{margin-bottom:18px}
+
+/* 빛 번짐 배경 — 밝은 바탕 위에 아주 옅게 */
+.glow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.glow span{position:absolute;border-radius:50%;filter:blur(10px)}
+.glow .g1{width:58vw;height:58vw;left:-18vw;top:-22vw;background:radial-gradient(circle,rgba(47,111,214,.16),rgba(47,111,214,0) 65%)}
+.glow .g2{width:52vw;height:52vw;right:-16vw;top:-6vw;background:radial-gradient(circle,rgba(123,97,255,.14),rgba(123,97,255,0) 65%)}
+.glow .g3{width:50vw;height:50vw;left:30vw;bottom:-30vw;background:radial-gradient(circle,rgba(154,211,52,.18),rgba(154,211,52,0) 65%)}
+.gridbg{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.55;
+        background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+        background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);
+        mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%)}
+section > .wrap{position:relative;z-index:1}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15.5px;font-weight:800;
+     padding:16px 28px;border-radius:14px;border:1px solid transparent;transition:.18s ease;white-space:nowrap;cursor:pointer;font-family:inherit}
+.btn.go{background:var(--ink);color:#fff;box-shadow:0 10px 26px rgba(15,27,45,.22)}
+.btn.go:hover{background:#000;transform:translateY(-2px)}
+.btn.go .ar{display:inline-flex;width:22px;height:22px;border-radius:7px;background:var(--lime-b);color:var(--ink);align-items:center;justify-content:center;font-size:13px}
+.btn.soft{background:#fff;border-color:var(--line-2);color:var(--ink)}
+.btn.soft:hover{border-color:var(--blue);color:var(--blue)}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+
+/* 머리말 */
+header{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s ease,border-color .3s ease;border-bottom:1px solid transparent}
+header.solid{background:rgba(247,249,252,.86);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.hd{height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hd .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.3px}
+.hd .brand img{height:24px;width:auto}
+.hd .brand em{font-style:normal;color:var(--ink-3);font-weight:600;font-size:13px;padding-left:10px;border-left:1px solid var(--line-2)}
+.hd nav{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.hd nav a:hover{color:var(--ink)}
+.hd .btn{font-size:13.5px;padding:10px 16px;border-radius:11px}
+
+/* 히어로 */
+.hero{padding:clamp(118px,13vw,160px) 0 clamp(56px,7vw,90px);overflow:hidden}
+.hero .in{text-align:center}
+.hero h1{margin-top:22px}
+.hero .lead{max-width:620px;margin:20px auto 0}
+.hero .acts{justify-content:center;margin-top:32px}
+.hero .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.hero .chips span{font-size:13px;font-weight:700;color:var(--ink-2);background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+
+/* 화면 예시 — 앱 창 */
+.app{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;text-align:left}
+.app .bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:#FBFCFE}
+.app .dots{display:flex;gap:6px}
+.app .dots i{width:10px;height:10px;border-radius:50%;background:#E3E8EF}
+.app .ttl{font-size:13px;font-weight:700;color:var(--ink-2);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app .pill{font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pill.live{color:var(--red);background:#FDECEC}
+.pill.ok{color:var(--green);background:#E6F6EE}
+.pill.ai{color:var(--violet);background:#EFEBFF}
+.pill.blue{color:var(--blue);background:#E9F1FD}
+.note{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center}
+
+/* 히어로 화면: 왼쪽 대화, 오른쪽 상대 정보 */
+.stage{max-width:1000px;margin:clamp(44px,6vw,64px) auto 0;position:relative}
+.stage .app{display:grid;grid-template-columns:1fr 270px}
+.stage .bar{grid-column:1/-1}
+.chat{padding:22px;display:flex;flex-direction:column;gap:12px;min-height:330px;background:linear-gradient(180deg,#fff,#FAFCFF)}
+.msg{max-width:82%;display:flex;flex-direction:column;gap:4px;opacity:0;transform:translateY(8px);transition:.45s ease}
+.msg.on{opacity:1;transform:none}
+.msg small{font-size:11.5px;font-weight:700;color:var(--ink-3)}
+.msg p{font-size:14.5px;line-height:1.6;padding:11px 14px;border-radius:14px}
+.msg.them p{background:#F1F4F9;border-top-left-radius:4px}
+.msg.me{align-self:flex-end;text-align:right}
+.msg.me p{background:var(--ink);color:#fff;border-top-right-radius:4px;text-align:left}
+.typing{align-self:flex-end;display:none;gap:4px;padding:12px 14px;background:#E8EDF5;border-radius:14px}
+.typing.on{display:flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.side{border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:18px;background:#FBFCFE}
+.side h4{font-size:12px;font-weight:800;color:var(--ink-3);letter-spacing:.04em;margin-bottom:8px}
+.opp{display:flex;align-items:center;gap:10px}
+.opp .av{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff;
+         display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.opp b{display:block;font-size:14px}
+.opp span{font-size:12px;color:var(--ink-3)}
+.meter{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--amber) 50%,var(--green));position:relative}
+.meter i{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--ink);
+         transform:translate(-50%,-50%);left:18%;transition:left 1s cubic-bezier(.3,1.4,.5,1)}
+.meter-l{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);margin-top:6px}
+.emo{font-size:13.5px;font-weight:800;margin-top:8px}
+.timer{font-size:26px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.mission{font-size:13px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+/* 화면 옆에 떠 있는 작은 카드 */
+.float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;
+       font-size:13px;font-weight:700;display:flex;align-items:center;gap:10px}
+.float b{font-size:18px}
+.float.f1{left:-46px;bottom:56px}
+.float.f2{right:-40px;top:70px}
+.float .ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px}
+
+/* 숫자 띠 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(40px,5vw,56px)}
+.stats div{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-align:left}
+.stats b{display:block;font-size:24px;font-weight:800;letter-spacing:-1px}
+.stats span{font-size:13.5px;color:var(--ink-2);font-weight:600}
+
+/* 기능 구역 */
+.feature{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,5vw,72px);align-items:center}
+.feature.flip > .txt{order:2}
+.feature .kicker{margin-bottom:18px}
+.feature h2{font-size:clamp(28px,3.4vw,42px)}
+.feature .lead{margin-top:14px}
+.steps{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.steps div{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.steps em{font-style:normal;flex:none;width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+          font-size:13px;font-weight:800;color:#fff;background:var(--ink)}
+.steps b{display:block;font-size:15.5px;letter-spacing:-.3px}
+.steps span{font-size:14px;color:var(--ink-2)}
+.watch{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14.5px;font-weight:800;color:var(--blue);cursor:pointer;background:none;border:0;font-family:inherit}
+.watch i{width:30px;height:30px;border-radius:50%;background:#E9F1FD;display:flex;align-items:center;justify-content:center;font-style:normal}
+.watch svg{width:12px;height:12px;margin-left:2px}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* My Case 화면 */
+.case .body{padding:20px;display:flex;flex-direction:column;gap:14px}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say .av{flex:none;width:30px;height:30px;border-radius:10px;background:var(--bg-2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--ink-2)}
+.say p{font-size:14px;background:#F1F4F9;border-radius:12px;border-top-left-radius:4px;padding:10px 13px}
+.tbl{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl div{display:grid;grid-template-columns:110px 1fr;border-bottom:1px solid var(--line);font-size:13.5px;opacity:0;transform:translateX(-6px);transition:.4s ease}
+.tbl div.on{opacity:1;transform:none}
+.tbl div:last-child{border-bottom:0}
+.tbl b{background:#FBFCFE;padding:10px 12px;color:var(--ink-2);font-weight:700;border-right:1px solid var(--line)}
+.tbl span{padding:10px 12px;font-weight:600}
+.done{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#E6F6EE;border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:700;color:var(--green)}
+.done .btn{font-size:12.5px;padding:8px 12px;border-radius:9px}
+
+/* 전략·코치 화면 */
+.two{display:grid;grid-template-columns:1fr;gap:16px}
+.strat .body,.coach .body{padding:18px 20px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row b{color:var(--ink-2);font-weight:700}
+.zopa{position:relative;height:30px;margin:6px 0 2px}
+.zopa .track{position:absolute;left:0;right:0;top:12px;height:6px;border-radius:9px;background:var(--bg-2)}
+.zopa .zone{position:absolute;top:8px;height:14px;left:34%;width:30%;border-radius:6px;background:linear-gradient(90deg,rgba(47,111,214,.25),rgba(19,181,177,.35));border:1px solid rgba(19,181,177,.5)}
+.zopa .pin{position:absolute;top:2px;width:2px;height:26px;background:var(--ink);left:56%}
+.zopa-l{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3)}
+.abc{display:flex;gap:6px}
+.abc span{font-size:12px;font-weight:800;border-radius:8px;padding:4px 9px;background:var(--bg-2);color:var(--ink-2)}
+.abc span:first-child{background:var(--ink);color:#fff}
+.docs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.docs span{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:5px 9px;color:var(--ink-2)}
+.press{background:#FDECEC;color:#B4232A;border-radius:12px;padding:11px 13px;font-size:13.5px;font-weight:600}
+.press small{display:block;font-size:11.5px;font-weight:800;margin-bottom:3px}
+.tips{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.tips div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;opacity:0;transform:translateY(6px);transition:.4s ease}
+.tips div.on{opacity:1;transform:none}
+.tips em{flex:none;font-style:normal;font-size:11.5px;font-weight:800;color:#fff;border-radius:7px;padding:3px 8px;background:var(--violet)}
+.tips div:nth-child(2) em{background:var(--blue)}
+.tips div:nth-child(3) em{background:var(--teal)}
+
+/* 리포트 화면 */
+.report .app .body{display:grid;grid-template-columns:220px 1fr 1fr;gap:0}
+.report .cell{padding:22px;border-right:1px solid var(--line)}
+.report .cell:last-child{border-right:0}
+.report h4{font-size:12px;font-weight:800;color:var(--ink-3);letter-spacing:.04em;margin-bottom:12px}
+.grade{display:flex;align-items:baseline;gap:8px}
+.grade b{font-size:60px;font-weight:800;letter-spacing:-3px;line-height:1}
+.grade span{font-size:20px;font-weight:800;color:var(--ink-2)}
+.radar{width:100%;max-width:170px;margin:14px auto 0;display:block}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bars div{font-size:13px;font-weight:700;color:var(--ink-2)}
+.bars div i{display:block;height:8px;border-radius:9px;background:var(--bg-2);margin-top:6px;overflow:hidden}
+.bars div i s{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--violet));width:0;transition:width 1.2s ease}
+.curve{width:100%;height:auto;display:block}
+.coachnote{margin-top:14px;font-size:13px;background:#EFEBFF;color:#4B3BB8;border-radius:10px;padding:10px 12px;font-weight:600}
+
+/* 영상 */
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.vcard{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 10px 30px rgba(20,40,80,.08);text-align:left}
+.vthumb{position:relative;aspect-ratio:16/9;background:#E9EEF5 center/cover no-repeat;cursor:pointer}
+.vthumb:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.vplay span{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;
+            box-shadow:0 8px 24px rgba(0,0,0,.2);transition:.2s}
+.vthumb:hover .vplay span{transform:scale(1.08)}
+.vplay svg{width:20px;height:20px;margin-left:3px}
+.vcard .vm{padding:14px 16px}
+.vcard .vm b{display:block;font-size:15px;letter-spacing:-.3px}
+.vcard .vm span{font-size:13px;color:var(--ink-3)}
+.vmodal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
+        padding:clamp(16px,4vw,48px);background:rgba(10,18,32,.78);backdrop-filter:blur(4px)}
+.vmodal.open{display:flex}
+.vmodal .vbox{position:relative;width:min(1120px,100%,calc((100vh - 120px) * 16 / 9));aspect-ratio:16/9;
+              background:#000;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.vmodal iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vmodal .vclose{position:absolute;top:clamp(10px,2vw,22px);right:clamp(10px,2vw,22px);width:46px;height:46px;
+                border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vmodal .vclose:hover,.vmodal .vclose:focus-visible{background:rgba(255,255,255,.3)}
+.vmodal .vclose svg{width:20px;height:20px}
+
+/* 이런 분께 — 짧은 태그 */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.who div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.who b{display:block;font-size:16px;letter-spacing:-.3px;margin-bottom:10px}
+.who p{display:flex;flex-wrap:wrap;gap:6px}
+.who p span{font-size:12.5px;font-weight:700;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+/* 질문 */
+.faq{max-width:780px;margin:0 auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;padding:18px 52px 18px 20px;font-weight:700;font-size:16px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:500;color:var(--ink-3)}
+.faq details[open] summary:after{content:"−"}
+.faq details p{padding:0 20px 18px;color:var(--ink-2);font-size:15px}
+.faq details a{color:var(--blue);text-decoration:underline}
+
+/* 마지막 행동 — 여기만 진하게 */
+.last{padding:clamp(48px,6vw,80px) 0 clamp(72px,9vw,110px)}
+.cta{position:relative;overflow:hidden;border-radius:28px;padding:clamp(44px,6vw,72px) 24px;text-align:center;color:#fff;
+     background:linear-gradient(120deg,#1E4476 0%,#2F6FD6 55%,#6A5CF0 100%);box-shadow:0 30px 70px rgba(47,111,214,.28)}
+.cta:before{content:"";position:absolute;right:-10%;top:-40%;width:50%;height:160%;border-radius:50%;
+            background:radial-gradient(circle,rgba(154,211,52,.35),rgba(154,211,52,0) 60%)}
+.cta > *{position:relative}
+.cta h2{color:#fff}
+.cta p{margin-top:12px;color:rgba(255,255,255,.82);font-size:17px}
+.cta .btn{margin-top:28px;background:#fff;color:var(--ink)}
+.cta .btn:hover{background:#F2F6FC}
+.cta small{display:block;margin-top:18px;font-size:13.5px;color:rgba(255,255,255,.7)}
+.cta small a{text-decoration:underline}
+
+footer{border-top:1px solid var(--line);background:#fff;color:var(--ink-3);text-align:center;padding:34px 0 calc(34px + var(--fix,0px));font-size:13px;line-height:1.9}
+footer strong{display:block;color:var(--ink);font-size:14.5px;font-weight:800;margin-bottom:8px}
+footer a:hover{color:var(--ink)}
+footer .fprivacy{font-weight:700;color:var(--ink-2)}
+footer i{display:inline-block;width:1px;height:11px;margin:0 12px;vertical-align:-1px;background:var(--line-2)}
+
+.fix{display:none}
+
+/* 움직임을 줄여 달라는 설정이면 바로 다 보여 준다 */
+@media (prefers-reduced-motion: reduce){
+  .msg,.tbl div,.tips div{opacity:1;transform:none;transition:none}
+  .typing{display:none!important}
+}
+
+@media(max-width:1080px){
+  .float{display:none}
+}
+@media(max-width:980px){
+  .hd nav{display:none}
+  .stage .app{grid-template-columns:1fr}
+  .side{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .stats,.who{grid-template-columns:repeat(2,1fr)}
+  .feature{grid-template-columns:1fr}
+  .feature.flip > .txt{order:0}
+  .report .app .body{grid-template-columns:1fr 1fr}
+  .report .cell:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:24px}
+  .report .cell:first-child .radar{margin:0;max-width:130px}
+  .vids{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .hd .brand em{display:none}
+  .hd .btn{display:none}
+  .hero .acts .btn{width:100%}
+  .side{grid-template-columns:1fr}
+  .chat{min-height:0;padding:16px}
+  .msg{max-width:92%}
+  .report .app .body{grid-template-columns:1fr}
+  .report .cell{border-right:0;border-bottom:1px solid var(--line)}
+  .report .cell:last-child{border-bottom:0}
+  .vids,.who{grid-template-columns:1fr}
+  .stats b{font-size:21px}
+  footer i{display:block;height:0;margin:0;overflow:hidden;background:none}
+  :root{--fix:76px}
+  .fix{display:block;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+       background:rgba(247,249,252,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+       transform:translateY(110%);transition:transform .25s ease}
+  .fix.show{transform:none}
+  .fix .btn{width:100%}
+}
+</style>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2732002973919091');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', { content_name: '에잇블록 협상 시뮬레이터 랜딩' });
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap hd">
+    <a class="brand" href="/" aria-label="열린협상연구소 홈페이지"><img src="/img/logo-onl.png" alt="열린협상연구소" /><em>협상 시뮬레이터</em></a>
+    <nav>
+      <a href="#mycase">My Case</a>
+      <a href="#coach">Strategy AI · Coach</a>
+      <a href="#report">리포트</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="btn go" href="https://ai.opennegolab.com" target="_blank" rel="noopener">체험하기</a>
+  </div>
+</header>
+
+<!-- ===================== 첫 화면 ===================== -->
+<section class="hero" id="top">
+  <div class="glow"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+  <div class="gridbg"></div>
+  <div class="wrap in">
+    <span class="kicker"><i>AI</i>8-Block Negotiation Simulator</span>
+    <h1>중요한 협상,<br><span class="grad">AI와 먼저 해 보세요</span></h1>
+    <p class="lead">실제처럼 맞서는 AI 상대와 협상하고, 전략은 Strategy AI가,
+      막히는 순간은 8-Block Coach가 돕습니다. 끝나면 데이터로 돌아봅니다.</p>
+    <div class="acts">
+      <a class="btn go" href="https://ai.opennegolab.com" target="_blank" rel="noopener">지금 바로 체험하기 <span class="ar">→</span></a>
+      <button class="btn soft" type="button" data-yt="SkHhjPeJmkE">▶ 42초 소개 영상</button>
+    </div>
+    <div class="chips"><span>100+ 업종별 케이스</span><span>3가지 성향의 AI 상대</span><span>실시간 감정 반응</span><span>데이터 리포트</span></div>
+
+    <!-- 화면 예시: 협상 중 화면 (01편 영상의 건설 사례를 줄여 그림, 가상 사례) -->
+    <div class="stage">
+      <div class="app" id="live">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span>
+          <span class="ttl">주상복합 공사비 증액 협상 · 건설</span><span class="pill live">● 협상 중</span></div>
+        <div class="chat">
+          <div class="msg them"><small>AI 상대 · 시행사 담당</small><p>공사비 증액은 받아들이기 어렵습니다. 계약서에 적힌 금액대로 진행해 주시죠.</p></div>
+          <div class="msg me"><small>나 · 시공사</small><p>자재비가 크게 올랐습니다. 증액분을 공기 단축과 함께 묶어 보면 어떨까요?</p></div>
+          <div class="msg them"><small>AI 상대 · 시행사 담당</small><p>공기 단축이라면… 이야기해 볼 수 있겠네요. 구체적인 일정을 말씀해 주세요.</p></div>
+          <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div class="side">
+          <div><h4>상대</h4><div class="opp"><span class="av">AI</span><div><b>시행사 담당</b><span>강압·포지션형</span></div></div></div>
+          <div><h4>상대의 감정</h4><div class="meter"><i id="needle"></i></div>
+            <div class="meter-l"><span>불만</span><span>호의</span></div><div class="emo" id="emo">경계하는 중</div></div>
+          <div><h4>남은 시간</h4><div class="timer" id="timer">09:12</div></div>
+          <div><h4>나의 미션</h4><div class="mission">공사비 증액을 받아내되, 관계는 지킨다</div></div>
+        </div>
+      </div>
+      <div class="float f1"><span class="ic" style="background:var(--green)">↗</span><div>발언마다<br>움직이는 감정</div></div>
+      <div class="float f2"><span class="ic" style="background:var(--violet)">★</span><div>협상력 <b>A+</b><br>85점</div></div>
+      <p class="note">화면은 이해를 돕기 위한 예시입니다 (가상 사례)</p>
+    </div>
+
+    <div class="stats">
+      <div><b>100+</b><span>업종별 실전 케이스</span></div>
+      <div><b>3가지</b><span>성향의 AI 협상 상대</span></div>
+      <div><b>1:1 ~ 2:2</b><span>동료와 사람 대 사람도</span></div>
+      <div><b>5축</b><span>역량 진단과 코칭</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== My Case (02편) ===================== -->
+<section class="alt" id="mycase">
+  <div class="wrap feature">
+    <div class="txt">
+      <span class="kicker"><i>NEW</i>My Case</span>
+      <h2>나의 실제 협상을,<br><span class="grad">미리 경험하다</span></h2>
+      <p class="lead">앞둔 협상을 말하듯 설명하면, AI가 필요한 것만 묻고 정리해 나만의 훈련 케이스로 만들어 줍니다.</p>
+      <div class="steps">
+        <div><em>1</em><p><b>말하기</b><span>코치에게 상황을 이야기하면 케이스 재료가 채워져요</span></p></div>
+        <div><em>2</em><p><b>정리</b><span>안건·희망·한계·결렬 시 대안을 한눈에</span></p></div>
+        <div><em>3</em><p><b>케이스 완성</b><span>상대 측 사정까지 설계된 실전 시나리오</span></p></div>
+        <div><em>4</em><p><b>훈련·평가</b><span>바로 AI 상대와 협상하고 리포트로 확인</span></p></div>
+      </div>
+      <button class="watch" type="button" data-yt="B6cFvif9VaA"><i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i>36초 영상으로 보기</button>
+    </div>
+    <!-- 화면 예시: My Case 정리 화면 (02편 영상의 SI 사례를 줄여 그림, 가상 사례) -->
+    <div>
+      <div class="app case" id="case">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">My Case · 케이스 만들기</span><span class="pill ai">AI 정리 중</span></div>
+        <div class="body">
+          <div class="say"><span class="av">나</span><p>다음 주에 고객사와 ERP 구축 추가 개발비 정산 협상이 있어요. 요구사항이 계속 늘어나서…</p></div>
+          <div class="tbl">
+            <div><b>안건</b><span>ERP 구축 추가 개발비 정산</span></div>
+            <div><b>희망</b><span>추가 개발 범위 전액 정산</span></div>
+            <div><b>한계</b><span>핵심 기능 개발비는 반드시 확보</span></div>
+            <div><b>결렬 시 대안</b><span>유지보수 계약으로 나눠 청구</span></div>
+          </div>
+          <div class="done"><span>✓ 상대 측 사정까지 담은 케이스 완성</span><span class="btn go">훈련 시작</span></div>
+        </div>
+      </div>
+      <p class="note">화면은 이해를 돕기 위한 예시입니다 (가상 사례)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Strategy AI + 8-Block Coach (03편) ===================== -->
+<section id="coach">
+  <div class="glow"><span class="g2"></span></div>
+  <div class="wrap feature flip">
+    <div class="txt">
+      <span class="kicker"><i>AI</i>Strategy AI · 8-Block Coach</span>
+      <h2>협상 전엔 전략을,<br><span class="grad">협상 중엔 해법을</span></h2>
+      <p class="lead">질문 다섯 개에 답하면 전략이 완성되고, 예상 못 한 압박이 들어오면 코치가 바로 대응책을 내놓습니다.</p>
+      <div class="steps">
+        <div><em>전</em><p><b>Strategy AI — 전략 완성</b><span>안건 정의, ZOPA, 최종안 A·B·C에 보고서·제안서·브리프까지</span></p></div>
+        <div><em>중</em><p><b>8-Block Coach — 막히는 순간 대응책</b><span>질문 → 대안 → 교환 순서로 바로 제시</span></p></div>
+      </div>
+      <button class="watch" type="button" data-yt="_VpG3ozqLos"><i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i>37초 영상으로 보기</button>
+    </div>
+    <!-- 화면 예시: 전략 카드와 코치 (03편 영상의 자동차 부품 사례를 줄여 그림, 가상 사례) -->
+    <div>
+      <div class="two">
+        <div class="app strat">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">Strategy AI · 8-Block 전략</span><span class="pill blue">협상 전</span></div>
+          <div class="body">
+            <div class="row"><b>안건</b><span>전기차 섀시 모듈 연간 단가</span></div>
+            <div class="row" style="display:block"><b>ZOPA</b>
+              <div class="zopa"><span class="track"></span><span class="zone"></span><span class="pin"></span></div>
+              <div class="zopa-l"><span>상대 최저</span><span>합의 가능 범위</span><span>우리 최고</span></div></div>
+            <div class="row"><b>최종안</b><span class="abc"><span>A</span><span>B</span><span>C</span></span></div>
+            <div class="docs"><span>의사결정 보고서</span><span>협상 제안서</span><span>협상 브리프</span></div>
+          </div>
+        </div>
+        <div class="app coach" id="coachbox">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">8-Block Coach</span><span class="pill live">● 협상 중</span></div>
+          <div class="body">
+            <div class="press"><small>상대의 압박</small>"차기 물량 일부를 다른 협력사로 돌리겠습니다."</div>
+            <div class="tips">
+              <div><em>질문</em><span>물량을 옮기려는 진짜 이유부터 확인하세요</span></div>
+              <div><em>대안</em><span>단가 대신 납기·품질 보증을 카드로</span></div>
+              <div><em>교환</em><span>장기 물량 약속과 단가 조정을 맞바꾸기</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">화면은 이해를 돕기 위한 예시입니다 (가상 사례)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 리포트 ===================== -->
+<section class="alt report" id="report">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kicker"><i>DATA</i>Report</span>
+      <h2>끝나면, <span class="grad">데이터가 남습니다</span></h2>
+      <p class="lead">감으로 돌아보지 않습니다. 무엇이 통했고 무엇을 놓쳤는지 숫자와 그래프로 보여 주고, 다음 협상을 코칭합니다.</p>
+    </div>
+    <!-- 화면 예시: 결과 리포트 (01편 영상의 A+ 85점, 홈페이지에 적힌 분석 항목) -->
+    <div class="app" id="rep">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">협상 결과 리포트</span><span class="pill ok">합의 완료</span></div>
+      <div class="body">
+        <div class="cell">
+          <h4>협상력 종합 등급</h4>
+          <div class="grade"><b class="grad">A+</b><span>85점</span></div>
+          <svg class="radar" viewBox="0 0 120 120" aria-hidden="true">
+            <polygon points="60,10 108,45 90,102 30,102 12,45" fill="none" stroke="#E3E9F2"/>
+            <polygon points="60,35 84,52 75,80 45,80 36,52" fill="none" stroke="#E3E9F2"/>
+            <polygon points="60,18 100,47 80,94 36,90 22,48" fill="rgba(47,111,214,.18)" stroke="#2F6FD6" stroke-width="2"/>
+          </svg>
+          <p class="note" style="text-align:left;margin-top:6px">역량 5축 진단</p>
+        </div>
+        <div class="cell">
+          <h4>분석</h4>
+          <div class="bars">
+            <div>설계 이행도<i><s data-w="82%"></s></i></div>
+            <div>ZOPA 안 합의 위치<i><s data-w="68%"></s></i></div>
+            <div>협상 성과<i><s data-w="88%"></s></i></div>
+          </div>
+        </div>
+        <div class="cell">
+          <h4>상대의 감정 곡선</h4>
+          <svg class="curve" viewBox="0 0 240 110" aria-hidden="true">
+            <line x1="0" y1="55" x2="240" y2="55" stroke="#E3E9F2" stroke-dasharray="4 4"/>
+            <polyline points="0,80 30,88 60,70 90,76 120,52 150,44 180,30 210,34 240,18" fill="none" stroke="#7B61FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="240" cy="18" r="4" fill="#7B61FF"/>
+          </svg>
+          <div class="coachnote">코칭 · 초반 양보가 빨랐어요. 다음엔 교환 조건을 먼저 꺼내 보세요.</div>
+        </div>
+      </div>
+    </div>
+    <p class="note">화면은 이해를 돕기 위한 예시입니다</p>
+  </div>
+</section>
+
+<!-- ===================== 영상 ===================== -->
+<section id="videos">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kicker"><i>▶</i>Watch</span>
+      <h2>40초면 충분합니다</h2>
+    </div>
+    <div class="vids">
+      <div class="vcard"><div class="vthumb" data-yt="SkHhjPeJmkE"></div><div class="vm"><b>서비스 소개</b><span>실전처럼 훈련하는 AI 비즈니스 협상 · 42초</span></div></div>
+      <div class="vcard"><div class="vthumb" data-yt="B6cFvif9VaA"></div><div class="vm"><b>My Case</b><span>나의 실제 협상을, 미리 경험하다 · 36초</span></div></div>
+      <div class="vcard"><div class="vthumb" data-yt="_VpG3ozqLos"></div><div class="vm"><b>Strategy AI + 8-Block Coach</b><span>협상 전엔 전략을, 협상 중엔 해법을 · 37초</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 이런 분께 ===================== -->
+<section class="alt" id="who">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kicker"><i>FOR</i>Who</span>
+      <h2>협상 결과가 곧 내 결과인 분들께</h2>
+    </div>
+    <div class="who">
+      <div><b>실무자</b><p><span>단가·납기</span><span>계약 조건</span><span>연봉·처우</span></p></div>
+      <div><b>전문직·프리랜서</b><p><span>수임료·보수</span><span>업무 범위</span><span>까다로운 고객</span></p></div>
+      <div><b>스타트업</b><p><span>투자 유치</span><span>첫 고객 계약</span><span>파트너십</span></p></div>
+      <div><b>중소기업 대표</b><p><span>납품 단가</span><span>공급·유통</span><span>큰 결정</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 자주 묻는 질문 ===================== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="shead"><h2>자주 묻는 질문</h2></div>
+    <div class="faq">
+      <details>
+        <summary>가격은 어떻게 되나요?</summary>
+        <p>이용 요금은 <a href="https://ai.opennegolab.com" target="_blank" rel="noopener">시뮬레이터</a>에서 확인하실 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>협상을 잘 몰라도 할 수 있나요?</summary>
+        <p>네. 질문 다섯 개에 답하면 Strategy AI가 전략을 세워 주고, 협상 중에 막히면 8-Block Coach가 대응책을 알려 줍니다.
+          끝나면 무엇을 잘했고 무엇을 놓쳤는지 리포트로 확인합니다.</p>
+      </details>
+      <details>
+        <summary>지금 준비 중인 실제 협상으로 연습할 수 있나요?</summary>
+        <p>네. My Case에서 코치에게 상황을 말하듯 설명하면 안건·희망·한계·결렬 시 대안을 정리해, 상대 측 사정까지 담은 맞춤 케이스로 만들어 줍니다.</p>
+      </details>
+      <details>
+        <summary>혼자서도 할 수 있나요?</summary>
+        <p>네. AI 상대와 혼자 연습할 수 있고, 동료와 함께 사람 대 사람으로 1:1부터 2:2까지 협상할 수도 있습니다.</p>
+      </details>
+      <details>
+        <summary>팀이나 회사에서 여러 명이 함께 쓰고 싶어요.</summary>
+        <p>단체 이용은 <a href="/#contact">홈페이지 문의하기</a>로 알려 주세요.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 마지막 행동 ===================== -->
+<section class="last">
+  <div class="wrap">
+    <div class="cta">
+      <h2>다음 협상은<br>연습한 만큼 달라집니다</h2>
+      <p>지금 바로 AI 상대와 첫 협상을 시작해 보세요.</p>
+      <a class="btn" href="https://ai.opennegolab.com" target="_blank" rel="noopener">지금 바로 체험하기 →</a>
+      <small>단체 이용은 <a href="/#contact">문의하기</a></small>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>Open Negotiation Lab</strong>
+    <p>주식회사 열린협상연구소<i></i>대표자 : 오명호<i></i>사업자등록번호 : 360-87-02920</p>
+    <p>주소 : 경기도 양평군 양평읍 남북로 53-5, 502호(로현빌딩)<i></i><a class="fprivacy" href="/privacy">개인정보처리방침</a></p>
+    <p>대표번호 : <a href="tel:070-7776-4564">070-7776-4564</a><i></i><a href="mailto:admin@opennegolab.com">admin@opennegolab.com</a></p>
+  </div>
+</footer>
+
+<!-- 휴대폰에서 첫 화면을 지나면 아래에 늘 보이는 체험 버튼 -->
+<div class="fix" id="fix"><a class="btn go" href="https://ai.opennegolab.com" target="_blank" rel="noopener">지금 바로 체험하기 <span class="ar">→</span></a></div>
+
+<script src="/hit.js" defer></script>
+<script>
+(function(){
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 머리말 배경과 아래 고정 버튼 */
+  var hd = document.getElementById('hd'), fix = document.getElementById('fix'), hero = document.getElementById('top');
+  function onScroll(){
+    var y = window.scrollY;
+    hd.classList.toggle('solid', y > 20);
+    fix.classList.toggle('show', y > hero.offsetHeight - 200);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* 체험하기 클릭 — GA, 우리 통계(/stats 시뮬레이터 클릭), Meta 픽셀에 남긴다. 버튼 자리(where)도 함께 */
+  [].slice.call(document.querySelectorAll('a[href*="ai.opennegolab.com"]')).forEach(function(a){
+    a.addEventListener('click', function(){
+      var where = a.closest('#hd') ? '머리말' : a.closest('#fix') ? '아래 고정' : a.closest('.hero') ? '첫 화면' :
+                  a.closest('.faq') ? '질문' : a.closest('.last') ? '마지막' : '본문';
+      try { if (typeof gtag === 'function') gtag('event', 'simulator_click', { link_text: '랜딩:' + where }); } catch (e) {}
+      try { if (typeof window.onlHit === 'function') window.onlHit('simulator_click'); } catch (e) {}
+      try { if (typeof fbq === 'function') fbq('trackCustom', 'SimulatorClick', { position: where }); } catch (e) {}
+    });
+  });
+
+  /* 화면에 들어왔을 때 한 번 움직인다 */
+  function whenSeen(el, fn){
+    if (!el) return;
+    if (reduced || !('IntersectionObserver' in window)) { fn(true); return; }
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { io.disconnect(); fn(false); } });
+    }, { threshold: .35 });
+    io.observe(el);
+  }
+  function seq(list, gap, cls){ list.forEach(function(el, i){ setTimeout(function(){ el.classList.add(cls || 'on'); }, i * gap); }); }
+
+  /* 첫 화면: 대화가 오가고 상대 감정이 움직인다 */
+  var live = document.getElementById('live');
+  var msgs = [].slice.call(live.querySelectorAll('.msg')), typing = live.querySelector('.typing');
+  var needle = document.getElementById('needle'), emo = document.getElementById('emo');
+  whenSeen(live, function(now){
+    if (now) { msgs.forEach(function(m){ m.classList.add('on'); }); needle.style.left = '62%'; emo.textContent = '관심을 보이는 중'; return; }
+    msgs[0].classList.add('on');
+    setTimeout(function(){ typing.classList.add('on'); }, 900);
+    setTimeout(function(){ typing.classList.remove('on'); msgs[1].classList.add('on'); needle.style.left = '40%'; emo.textContent = '생각하는 중'; }, 2300);
+    setTimeout(function(){ msgs[2].classList.add('on'); needle.style.left = '62%'; emo.textContent = '관심을 보이는 중'; }, 3600);
+  });
+  var t = 552, timer = document.getElementById('timer');
+  if (!reduced) setInterval(function(){
+    if (document.hidden || t <= 0) return;
+    t--; timer.textContent = ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + t % 60).slice(-2);
+  }, 1000);
+
+  /* My Case: 표가 한 줄씩 채워진다 */
+  var rows = [].slice.call(document.querySelectorAll('#case .tbl div'));
+  whenSeen(document.getElementById('case'), function(now){ now ? rows.forEach(function(r){ r.classList.add('on'); }) : seq(rows, 450); });
+
+  /* 코치: 질문 → 대안 → 교환 */
+  var tips = [].slice.call(document.querySelectorAll('#coachbox .tips div'));
+  whenSeen(document.getElementById('coachbox'), function(now){ now ? tips.forEach(function(r){ r.classList.add('on'); }) : seq(tips, 500); });
+
+  /* 리포트: 막대가 차오른다 */
+  whenSeen(document.getElementById('rep'), function(){
+    [].slice.call(document.querySelectorAll('#rep .bars s')).forEach(function(s){ s.style.width = s.getAttribute('data-w'); });
+  });
+
+  /* 유튜브 — 썸네일이나 '영상으로 보기'를 누르면 화면 가운데 창으로 재생. 닫으면 iframe 을 지워 소리도 멈춘다 */
+  var vmodal = document.createElement('div');
+  vmodal.className = 'vmodal';
+  vmodal.setAttribute('role', 'dialog');
+  vmodal.setAttribute('aria-modal', 'true');
+  vmodal.setAttribute('aria-label', '영상 재생');
+  vmodal.innerHTML = '<div class="vbox"></div><button class="vclose" type="button" aria-label="영상 닫기">' +
+    '<svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>';
+  document.body.appendChild(vmodal);
+  var vbox = vmodal.querySelector('.vbox'), vback = null;
+  function openVideo(id, from){
+    vback = from || null;
+    vbox.innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) +
+      '?autoplay=1&rel=0&playsinline=1" title="영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    vmodal.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+    vmodal.querySelector('.vclose').focus();
+    try { if (typeof gtag === 'function') gtag('event', 'video_open', { video_id: id }); } catch (e) {}
+  }
+  function closeVideo(){
+    if (!vmodal.classList.contains('open')) return;
+    vmodal.classList.remove('open');
+    vbox.innerHTML = '';
+    document.documentElement.style.overflow = '';
+    if (vback) vback.focus();
+  }
+  vmodal.querySelector('.vclose').addEventListener('click', closeVideo);
+  vmodal.addEventListener('click', function(e){ if (e.target === vmodal) closeVideo(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeVideo(); });
+  [].slice.call(document.querySelectorAll('.vthumb')).forEach(function(el){
+    var id = el.getAttribute('data-yt');
+    el.style.backgroundImage = "url(https://i.ytimg.com/vi/" + id + "/hqdefault.jpg)";
+    el.innerHTML = '<div class="vplay"><span><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5z" fill="#0F1B2D"/></svg></span></div>';
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('aria-label', '영상 재생');
+    el.addEventListener('click', function(){ openVideo(id, el); });
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVideo(id, el); }
+    });
+  });
+  [].slice.call(document.querySelectorAll('button[data-yt]')).forEach(function(b){
+    b.addEventListener('click', function(){ openVideo(b.getAttribute('data-yt'), b); });
+  });
+})();
+</script>
+</body>
+</html>
