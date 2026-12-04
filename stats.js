@@ -93,6 +93,10 @@ async function connect() {
       p = makePool(useSsl);
       await p.query(TABLE);
       await p.query(`CREATE INDEX IF NOT EXISTS hp_hits_at_idx ON hp_hits (at)`);
+      /* 광고 표시(utm) 칸 — 2026-12 추가. 기존 기록은 그대로 두고 칸만 더한다 */
+      await p.query(`ALTER TABLE hp_hits ADD COLUMN IF NOT EXISTS utm_source TEXT,
+                       ADD COLUMN IF NOT EXISTS utm_medium TEXT, ADD COLUMN IF NOT EXISTS utm_campaign TEXT,
+                       ADD COLUMN IF NOT EXISTS utm_content TEXT`);
       note = "";
       console.log("통계: DB 연결 완료 (SSL " + (useSsl ? "사용" : "미사용") + ")");
       return p;
@@ -123,8 +127,9 @@ function store() {
       const pending = memory.splice(0, memory.length);
       for (const r of pending) {
         try {
-          await p.query(`INSERT INTO hp_hits (at, kind, path, ref, device, visitor) VALUES ($1,$2,$3,$4,$5,$6)`,
-            [r.at, r.kind, r.path, r.ref, r.device, r.visitor]);
+          await p.query(`INSERT INTO hp_hits (at, kind, path, ref, device, visitor, utm_source, utm_medium, utm_campaign, utm_content)
+                         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+            [r.at, r.kind, r.path, r.ref, r.device, r.visitor, r.utm_source, r.utm_medium, r.utm_campaign, r.utm_content]);
         } catch (e) { /* 한 줄 못 옮겼다고 나머지를 포기할 일은 아니다 */ }
       }
       console.log("통계: 메모리에 있던 " + pending.length + "건을 DB로 옮겼다");
@@ -201,6 +206,16 @@ function tooMany(ip) {
   return false;
 }
 
+/* 광고 표시(utm) 다듬기 — 글자 수를 자르고 제어 문자를 뺀다. 없으면 null */
+function utmOf(u) {
+  const clean = v => {
+    const s = String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 80);
+    return s || null;
+  };
+  u = u && typeof u === "object" ? u : {};
+  return { utm_source: clean(u.source), utm_medium: clean(u.medium), utm_campaign: clean(u.campaign), utm_content: clean(u.content) };
+}
+
 async function record(req, body) {
   const ua = req.headers["user-agent"] || "";
   if (BOT.test(ua)) return;                       /* 검색엔진 수집기는 방문자가 아니다 */
@@ -218,14 +233,16 @@ async function record(req, body) {
     ref: refName(String(body.ref || "")),
     device: deviceOf(ua),
     visitor: visitorId(req, when),
+    ...utmOf(body.utm),
   };
 
   const p = await store();
   if (p) {
     try {
       await p.query(
-        `INSERT INTO hp_hits (at, kind, path, ref, device, visitor) VALUES ($1,$2,$3,$4,$5,$6)`,
-        [row.at, row.kind, row.path, row.ref, row.device, row.visitor]);
+        `INSERT INTO hp_hits (at, kind, path, ref, device, visitor, utm_source, utm_medium, utm_campaign, utm_content)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+        [row.at, row.kind, row.path, row.ref, row.device, row.visitor, row.utm_source, row.utm_medium, row.utm_campaign, row.utm_content]);
       return;
     } catch (e) {
       console.error("통계 기록 실패:", e && e.message);   /* 기록이 안 돼도 방문자에게는 영향 없다 */
@@ -244,7 +261,7 @@ async function rowsSince(since) {
   if (p) {
     try {
       const r = await p.query(
-        `SELECT at, kind, path, ref, device, visitor FROM hp_hits
+        `SELECT at, kind, path, ref, device, visitor, utm_source, utm_medium, utm_campaign, utm_content FROM hp_hits
           WHERE at >= $1 AND (path IS NULL OR path !~* $2) ORDER BY at`, [since, NOT_HOMEPAGE_SQL]);
       return { rows: r.rows, mode: "db" };
     } catch (e) {
@@ -282,6 +299,26 @@ function summarize(rows, days) {
     문의접수: inRange.filter(r => r.kind === "generate_lead").length,
     시뮬레이터: inRange.filter(r => r.kind === "simulator_click").length,
   };
+}
+
+/* 광고별 — utm 이 붙어 들어온 기록만 캠페인(또는 소재)마다 묶어 센다. 최근 30일.
+   방문자는 다른 표와 같은 방식(하루마다 바뀌는 구분값)이라 '방문한 날 수'에 가깝다 */
+function byAd(rows, withContent) {
+  const m = new Map();
+  for (const r of rows) {
+    if (!r.utm_source) continue;
+    const parts = [r.utm_source, r.utm_medium, r.utm_campaign].filter(Boolean);
+    let name = parts.join(" / ");
+    if (withContent) { if (!r.utm_content) continue; name += " · " + r.utm_content; }
+    if (!m.has(name)) m.set(name, { name, who: new Set(), 조회수: 0, 체험클릭: 0, 문의창: 0, 문의접수: 0 });
+    const a = m.get(name);
+    if (r.kind === "view") { a.조회수++; a.who.add(r.visitor); }
+    else if (r.kind === "simulator_click") a.체험클릭++;
+    else if (r.kind === "inquiry_open") a.문의창++;
+    else if (r.kind === "generate_lead") a.문의접수++;
+  }
+  return [...m.values()].map(a => ({ name: a.name, 방문자: a.who.size, 조회수: a.조회수, 체험클릭: a.체험클릭, 문의창: a.문의창, 문의접수: a.문의접수 }))
+    .sort((x, y) => y.방문자 - x.방문자 || y.체험클릭 - x.체험클릭).slice(0, 15);
 }
 
 /* 통계 화면은 홈페이지와 시뮬레이터 랜딩(/simulator)을 탭으로 나눠 본다.
@@ -330,6 +367,8 @@ async function summary(scope) {
     유입경로: countTop(views, "ref", 10),
     페이지별: countTop(views.map(r => ({ page: pageName(r.path) })), "page", 6),
     기기: countTop(views, "device", 4),
+    광고별: byAd(rows, false),
+    소재별: byAd(rows, true),
   };
 }
 

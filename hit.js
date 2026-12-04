@@ -11,13 +11,29 @@
 (function () {
   var live = /(^|\.)opennegolab\.com$/i.test(location.hostname);
 
+  /* 광고 표시(utm) — 광고 주소에 붙은 utm_* 를 같이 보낸다. 같은 방문 안에서 다른 페이지로
+     옮겨 가도 남도록 이 탭(sessionStorage)에 기억한다. utm 없이 Meta 광고가 붙이는 fbclid 만
+     있으면 source 를 "meta" 로만 적는다 (fbclid 값 자체는 보내지 않는다) */
+  var utm = {};
+  try {
+    var q = new URLSearchParams(location.search), got = false;
+    ["source", "medium", "campaign", "content"].forEach(function (k) {
+      var v = q.get("utm_" + k);
+      if (v) { utm[k] = v.slice(0, 80); got = true; }
+    });
+    if (!got && q.get("fbclid")) { utm = { source: "meta", medium: "(utm 없음)" }; got = true; }
+    if (got) sessionStorage.setItem("onl.utm", JSON.stringify(utm));
+    else utm = JSON.parse(sessionStorage.getItem("onl.utm") || "{}") || {};
+  } catch (e) { utm = {}; }
+
   window.onlHit = function (kind) {
     if (!live) return;
     try {
       var body = JSON.stringify({
         kind: kind,
         path: location.pathname,
-        ref: document.referrer || ""
+        ref: document.referrer || "",
+        utm: utm
       });
       if (navigator.sendBeacon) {
         navigator.sendBeacon("/api/hit", new Blob([body], { type: "application/json" }));

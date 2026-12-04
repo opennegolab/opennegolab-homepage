@@ -13,7 +13,7 @@ www.opennegolab.com 에 올라가는 정적 사이트입니다.
 | `typing/index.html` `typing/admin.html` | 미취학 아동용 한글 공부 (`/typing`) 과 문제 설정 화면 (`/typing/admin`) |
 | `typing/store.js` | 한글 공부의 채점·출제(브라우저 쪽)와 문제 불러오기 |
 | `typing-api.js` | 한글 공부의 문제집·문제 저장 (`/api/typing/…`) |
-| `hit.js` | 방문 기록을 서버로 보내는 조각. 홈페이지 페이지들만 불러갑니다. 하루랑(`/haru`)·한글 공부(`/typing`)·초등 공부방은 서버(`stats.js`)에서도 통계에서 뺍니다 |
+| `hit.js` | 방문 기록을 서버로 보내는 조각. 홈페이지 페이지들만 불러갑니다. 하루랑(`/haru`)·한글 공부(`/typing`)·초등 공부방은 서버(`stats.js`)에서도 통계에서 뺍니다. 광고 주소의 `utm_*`(없으면 Meta 의 `fbclid` 만 "meta"로)도 함께 보냅니다. 고치면 세 HTML 의 `hit.js?v=N` 을 올립니다 |
 | `robots.txt` `sitemap.xml` | 검색엔진 안내. 내용을 크게 고치면 sitemap 의 lastmod 를 갱신합니다 |
 | `favicon.ico` `favicon-*.png` | 파비콘. 512 원본에서 만든 것들이며 ico 에는 16·32·48 이 들어 있습니다 |
 | `server.js` | 이 폴더를 그대로 내보내는 정적 서버 + 문의 접수 라우트 |
@@ -85,6 +85,10 @@ Google Analytics 로 아래 세 가지를 따로 보냅니다. GA4 화면에서
 GA4 는 화면이 복잡해서, 매일 열어 볼 용도로 따로 만든 화면입니다.
 `https://www.opennegolab.com/stats` 로 들어가 비밀번호를 넣으면 됩니다.
 한 번 넣으면 30일 동안 다시 묻지 않습니다.
+
+**광고별 보기 (utm).** 광고 주소 끝에 `?utm_source=meta&utm_medium=paid&utm_campaign=캠페인이름&utm_content=소재이름` 을 붙이면,
+`/stats` 각 탭의 "광고별" 표에 캠페인·소재마다 방문자·조회·체험 클릭·클릭률(홈페이지 탭은 문의 접수도)이 나뉘어 보입니다.
+utm 없이 Meta 광고가 붙이는 `fbclid` 만 있으면 "meta / (utm 없음)" 으로 묶입니다. 한 방문 안에서는 다른 페이지로 옮겨도 유지됩니다.
 
 **운영자 기기는 세지 않습니다.** 통계 화면에 한 번 로그인한 기기(브라우저)는 "내 기기"로 표시되어,
 그 기기에서 홈페이지를 열어도 방문자로 세지 않습니다(로그아웃해도 유지, 2년).
