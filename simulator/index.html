@@ -500,7 +500,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '2732002973919091');
 fbq('track', 'PageView');
-fbq('track', 'ViewContent', { content_name: '에잇블록 협상 시뮬레이터 랜딩' });
+fbq('track', 'ViewContent', { content_name: 'simulator_landing' });
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
@@ -995,6 +995,14 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
       try { if (typeof gtag === 'function') gtag('event', 'simulator_click', { link_text: '랜딩:' + where }); } catch (e) {}
       try { if (typeof window.onlHit === 'function') window.onlHit('simulator_click'); } catch (e) {}
       try { if (typeof fbq === 'function') fbq('trackCustom', 'SimulatorClick', { position: where }); } catch (e) {}
+      /* Meta 광고 전환: '체험하기' 계열은 ClickTrial, '크레딧 구매' 계열은 InitiateCheckout (버튼 글자로 구분) */
+      var label = (a.textContent || '').replace(/[→\s]+/g, ' ').trim();
+      try {
+        if (typeof fbq === 'function') {
+          if (/체험하기$/.test(label)) fbq('trackCustom', 'ClickTrial');
+          else if (/^(크레딧 구매|구매하고 코드 받기|Team 시작하기)$/.test(label)) fbq('track', 'InitiateCheckout');
+        }
+      } catch (e) {}
     });
   });
 
