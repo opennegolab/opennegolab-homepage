@@ -181,19 +181,19 @@ function cards(d){
     card('방문자', N(오늘.방문자), '어제 ' + N(어제.방문자) + '명') +
     card('조회수', N(오늘.조회수), '어제 ' + N(어제.조회수) + '회') +
     card('문의 접수', N(오늘.문의접수), '창 연 횟수 ' + N(오늘.문의창) + '회', true) +
-    card('시뮬레이터 클릭', N(오늘.시뮬레이터), '어제 ' + N(어제.시뮬레이터) + '회') +
+    card('랜딩 이동', N(오늘.시뮬레이터), '어제 ' + N(어제.시뮬레이터) + '회') +
   '</div>' +
   '<h2>최근 7일</h2><div class="cards">' +
     card('방문자', N(w.방문자), N(w.조회수) + '회 조회') +
     card('문의 접수', N(w.문의접수), '창 연 횟수 ' + N(w.문의창) + '회', true) +
     card('문의 전환율', w.방문자 ? pct(w.문의접수, w.방문자) + '%' : '—', '방문자 대비 접수') +
-    card('시뮬레이터 클릭', N(w.시뮬레이터), w.방문자 ? pct(w.시뮬레이터, w.방문자) + '% 가 눌렀습니다' : '') +
+    card('랜딩 이동', N(w.시뮬레이터), w.방문자 ? pct(w.시뮬레이터, w.방문자) + '% 가 눌렀습니다' : '') +
   '</div>' +
   '<h2>최근 30일</h2><div class="cards">' +
     card('방문자', N(m.방문자), N(m.조회수) + '회 조회') +
     card('문의 접수', N(m.문의접수), '창 연 횟수 ' + N(m.문의창) + '회', true) +
     card('문의 전환율', m.방문자 ? pct(m.문의접수, m.방문자) + '%' : '—', '방문자 대비 접수') +
-    card('시뮬레이터 클릭', N(m.시뮬레이터), m.방문자 ? pct(m.시뮬레이터, m.방문자) + '% 가 눌렀습니다' : '') +
+    card('랜딩 이동', N(m.시뮬레이터), m.방문자 ? pct(m.시뮬레이터, m.방문자) + '% 가 눌렀습니다' : '') +
   '</div>';
 }
 
@@ -221,7 +221,7 @@ function adTable(title, rows, sim){
   if (!rows || !rows.length) return '<div class="panel"><h2 style="margin-top:0">' + title + '</h2>' +
     '<p class="empty">아직 광고로 들어온 기록이 없습니다.<br>광고 주소 끝에 ' +
     '<code>?utm_source=meta&amp;utm_campaign=캠페인이름</code> 처럼 붙이면 여기에 나뉘어 보입니다.</p></div>';
-  var head = '<tr><th>광고</th><th class="n">방문자</th><th class="n">조회</th><th class="n">체험 클릭</th><th class="n">클릭률</th>' +
+  var head = '<tr><th>광고</th><th class="n">방문자</th><th class="n">조회</th><th class="n">' + (sim ? '체험 클릭' : '랜딩 이동') + '</th><th class="n">클릭률</th>' +
              (sim ? '' : '<th class="n">문의 접수</th>') + '</tr>';
   var body = rows.map(function(r){
     return '<tr><td class="ad">' + esc(r.name) + '</td><td class="n">' + N(r.방문자) + '</td><td class="n">' + N(r.조회수) + '</td>' +
