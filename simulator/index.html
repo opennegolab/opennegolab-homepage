@@ -460,7 +460,6 @@ footer i{display:inline-block;width:1px;height:11px;margin:0 12px;vertical-align
   .vids{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
-  .hd .brand .prod{display:none}
   .hd .btn{display:none}
   .hero .acts .btn{width:100%}
   .side{grid-template-columns:1fr}
@@ -472,7 +471,7 @@ footer i{display:inline-block;width:1px;height:11px;margin:0 12px;vertical-align
   .vids,.plans.two{grid-template-columns:1fr}
   .ptabs button{padding:9px 14px;font-size:13.5px}
   .stats b{font-size:21px}
-  footer i{display:block;height:0;margin:0;overflow:hidden;background:none}
+  footer i:not(.k){display:block;height:0;margin:0;overflow:hidden;background:none}   /* 회사명·대표자는 한 줄로 */
   :root{--fix:76px}
   .fix{display:block;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
        background:rgba(247,249,252,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);
@@ -988,7 +987,7 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
 <footer>
   <div class="wrap">
     <strong>Open Negotiation Lab</strong>
-    <p>주식회사 열린협상연구소<i></i>대표자 : 오명호<i></i>사업자등록번호 : 360-87-02920</p>
+    <p>주식회사 열린협상연구소<i class="k"></i>대표자 : 오명호<i></i>사업자등록번호 : 360-87-02920</p>
     <p>주소 : 경기도 양평군 양평읍 남북로 53-5, 502호(로현빌딩)<i></i><a class="fprivacy" href="/privacy">개인정보처리방침</a></p>
     <p>대표번호 : <a href="tel:070-7776-4564">070-7776-4564</a><i></i><a href="mailto:admin@opennegolab.com">admin@opennegolab.com</a></p>
   </div>
