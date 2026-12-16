@@ -81,6 +81,7 @@ function miss(message, kind = '') {
 
 function show(next, remember = true) {
   if (remember) navigation.push();
+  if (remember) lifeSound(state, next);
   state = next;
   render();
   app.querySelector('h1').focus({ preventScroll: true });
@@ -91,6 +92,29 @@ function show(next, remember = true) {
     voiceStatus.hidden = true;
   }
 }
+
+/* 생활 소리 — 실제 가게·ATM에서 나는 소리를 들려준다 (운영자 요청, /haru/touch.js 의 HaruSound).
+   앞으로 갈 때만 (뒤로가기에는 없음). 맞음·틀림 소리는 넣지 않는다 */
+function lifeSound(before, after) {
+  const sound = window.HaruSound;
+  if (!sound) return;
+  if (after.view === 'change' && before.view !== 'change') sound.play('cash');      /* 지폐를 넣었다 */
+  else if (after.view === 'receive' && before.view !== 'receive') { sound.play('cash'); sound.play('print', .7); }   /* 지폐(거스름돈)가 오가고 영수증이 나온다 */
+  else if (after.view === 'shop-done') sound.play('chime');                         /* 메뉴·음식·물건 받기 — 딩동 */
+  else if (after.id === 'atm' && after.view === 'action' && before.view === 'action') {
+    if (before.step === 'card') sound.play('card');                                  /* 카드가 들어간다 */
+    else if (before.step === 'amount') { sound.play('cash'); sound.play('print', .75); }   /* 현금 넣기·받기 → 입금증(명세표) */
+    else if (before.step === 'returnCard') sound.play('card');                       /* 카드가 나온다 */
+  }
+}
+/* 키오스크·ATM 화면의 버튼을 누르면 '삑' (실제 기계처럼). 투입구는 카드·현금 소리가 따로 난다 */
+const MACHINE_VIEWS = ['kiosk-order', 'pay-method', 'cash', 'card', 'change'];
+app.addEventListener('click', e => {
+  const target = e.target.closest('button');
+  if (!target || target.disabled || target.closest('.atm-slot') || target.classList.contains('next-order')) return;
+  const machine = (usesOrderScreen && shops[state.id] && MACHINE_VIEWS.includes(state.view)) || (state.id === 'atm' && state.view === 'action');
+  if (machine) window.HaruSound?.play('beep');
+}, true);
 
 function readProblem() {
   voiceStatus.hidden = true;
