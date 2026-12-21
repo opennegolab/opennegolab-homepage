@@ -106,9 +106,8 @@ function gtag(){ dataLayer.push(arguments); }
 })();
 </script>
 
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<link rel="stylesheet" as="style" crossorigin
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+<!-- 한글 글꼴(Pretendard)은 우리 서버에서 직접 내보낸다 — 외부 CDN 을 못 쓰는 곳(광고 미리보기 등)에서도 한글이 깨지지 않게 -->
+<link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css?v=1" />
 
 <style>
 /* ============================================================
@@ -143,7 +142,7 @@ function gtag(){ dataLayer.push(arguments); }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
   background:var(--warm);color:var(--ink);line-height:1.65;
   word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;
 }
