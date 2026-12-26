@@ -64,6 +64,7 @@ header{color:#fff;background:radial-gradient(circle at 12% 10%,rgba(62,124,204,.
 h1{font-size:clamp(28px,4.1vw,46px);font-weight:800;letter-spacing:-.045em;line-height:1.24;margin:0 0 14px}
 h1 span{color:var(--lime)}h1 sup{font-size:.42em;font-weight:700;line-height:0;vertical-align:.95em;margin:0 .1em;letter-spacing:0}
 .sub{margin:0;text-wrap:balance;color:#c6d6ea;font-size:17px}
+.hero .tm{margin:18px 0 0;font-size:12.5px;color:#7c90ac}   /* 상표 등록 — 히어로 맨 아래에 작게 */
 main{display:grid;gap:20px;padding-block:24px clamp(32px,4vw,48px)}
 h2{font-size:clamp(22px,2.4vw,27px);font-weight:800;letter-spacing:-.035em;line-height:1.3;margin:0 0 6px}
 .lead{margin:0 0 20px;color:var(--sub)}
@@ -108,13 +109,16 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:#c9d4e1}
 footer .fprivacy{font-weight:700;color:#a9bdd8}footer .fprivacy:hover{color:#fff}.nw{white-space:nowrap}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c" "d" "e"}.out ul{grid-template-columns:minmax(0,1fr)}.note{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.tip{padding:20px 18px;gap:14px}.ic{width:42px;height:42px}.top img{height:26px}}
+.fmo{display:none}   /* 휴대폰 푸터: 회사·대표자 / 주소 / 사업자등록번호·개인정보처리방침 */
+@media(max-width:620px){footer .fpc{display:none}footer .fmo{display:block}}
 </style>
 </head>
 <body>
 <header class="band">
 <div class="top"><a class="home" href="/#model"><img src="/img/logo-onl-white.png?v=2" alt="열린협상연구소 홈페이지"></a><a href="/simulator" target="_blank" rel="noopener">AI 시뮬레이터</a></div>
 <div class="hero"><h1><span>에잇블록협상모델<sup>®</sup></span>로<br>내 협상 전략을 설계하세요</h1>
-<p class="sub">평소 쓰시는 AI가 협상 시나리오부터 최종안까지 한 블록씩 함께 만듭니다.</p></div>
+<p class="sub">평소 쓰시는 AI가 협상 시나리오부터 최종안까지 한 블록씩 함께 만듭니다.</p>
+<p class="tm">에잇블록협상모델® 상표 등록 제 40-2458489 호</p></div>
 </header>
 <main class="band">
 <section class="form">
@@ -148,8 +152,11 @@ footer .fprivacy{font-weight:700;color:#a9bdd8}footer .fprivacy:hover{color:#fff
 <footer>
   <div class="band fgrid">
     <strong>Open Negotiation Lab</strong>
-    <p><span class="nw">주식회사 열린협상연구소<i>|</i>대표자 : 오명호</span><i>|</i><span class="nw">사업자등록번호 : 360-87-02920</span></p>
-    <p>주소 : 경기도 양평군 양평읍 남북로 53-5, 502호(로현빌딩)<i>|</i><a class="fprivacy" href="/privacy">개인정보처리방침</a></p>
+    <p class="fpc"><span class="nw">주식회사 열린협상연구소<i>|</i>대표자 : 오명호</span><i>|</i><span class="nw">사업자등록번호 : 360-87-02920</span></p>
+    <p class="fpc">주소 : 경기도 양평군 양평읍 남북로 53-5, 502호(로현빌딩)<i>|</i><a class="fprivacy" href="/privacy">개인정보처리방침</a></p>
+    <p class="fmo">주식회사 열린협상연구소<i class="k">|</i>대표자 : 오명호</p>
+    <p class="fmo">주소 : 경기도 양평군 양평읍 남북로 53-5, 502호(로현빌딩)</p>
+    <p class="fmo">사업자등록번호 : 360-87-02920<i class="k">|</i><a class="fprivacy" href="/privacy">개인정보처리방침</a></p>
     <p>대표번호 : <a href="tel:070-7776-4564">070-7776-4564</a><i>|</i><a href="mailto:admin@opennegolab.com">admin@opennegolab.com</a></p>
     <p class="fslogan">오직 협상만 연구합니다</p>
   </div>
