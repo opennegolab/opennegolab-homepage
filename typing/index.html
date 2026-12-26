@@ -1026,7 +1026,7 @@ import { prepareSpeech, showSpeechHelp, speak, speechAvailable, stopSpeech } fro
     const item = S.items[S.i];
     if (!item) return;
     setMsg("");
-    tts.speak(S.phase === "copy" && S.fix ? S.fix.answer : item.prompt);   /* 정답을 따라 쓰는 중이면 정답을 읽어 준다 */
+    tts.speak(S.fix ? S.fix.answer : item.prompt);   /* 정답을 따라 쓰는 중이면 정답을 읽어 준다 */
     if (S.phase === "answer" || S.phase === "copy") focusInput();
   }
 
@@ -1068,9 +1068,13 @@ import { prepareSpeech, showSpeechHelp, speak, speechAvailable, stopSpeech } fro
     if (!T.isMath(item.prompt)) return esc(answer);
     return "<span class='fix-eq'>" + esc(item.prompt.replace(/\?\s*$/, "")) + "</span><span class='fix-num'>" + esc(answer) + "</span>";
   }
+  const MATH_FIX_MS = 3000;   /* 계산 문제 정답을 보여 주는 시간 */
   function showFix(r, item) {
     tts.stop();
-    S.phase = "copy";
+    /* 계산 문제는 따라 쓰지 않고 정답(식 전체)만 잠깐 보여 준 뒤 저절로 다음 문제로 (운영자 요청) */
+    const quick = T.isMath(item.prompt);
+    S.phase = quick ? "feedback" : "copy";
+    S.fbAt = Date.now();
     S.fix = { answer: r.answer, miss: 0 };
     updateTop();
     $("stage").innerHTML =
@@ -1080,13 +1084,21 @@ import { prepareSpeech, showSpeechHelp, speak, speechAvailable, stopSpeech } fro
           "<div class='fix-text'>" + fixText(item, r.answer) + "</div>" +
           "<button type='button' class='listen listen-pill' id='listenBtn'>" + icon("speaker") + "정답 듣기</button>" +
         "</div>" +
-      "</div></div>";
+      "</div>" +
+      (quick ? "<div class='next-row'><div class='timer' aria-hidden='true'><i class='run' style='--t:" + MATH_FIX_MS + "ms'></i></div></div>" : "") +
+      "</div>";
     const lb = $("listenBtn");
     lb.addEventListener("pointerdown", e => e.preventDefault());     /* 입력창 포커스를 빼앗지 않는다 */
     lb.addEventListener("click", replay);
     input.value = "";
-    input.placeholder = "정답을 따라 써요";
     $("submitBtn").textContent = "제출";
+    if (quick) {
+      $("submitBtn").disabled = true;
+      S.timer = setTimeout(next, MATH_FIX_MS);
+      keepVisible();
+      return;
+    }
+    input.placeholder = "정답을 따라 써요";
     $("submitBtn").disabled = false;
     focusInput();
   }
