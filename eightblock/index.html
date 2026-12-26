@@ -266,7 +266,7 @@ addEventListener('resize',fit);
 Q.forEach(i=>$(i).addEventListener('input',e=>{if(e.isTrusted&&undo){undo=null;$('clr').textContent='모두 지우기'}$(i).classList.remove('bad');say('');draw()}));
 const fill=a=>{Q.forEach((i,n)=>{$(i).value=a[n];$(i).classList.remove('bad');$(i).dispatchEvent(new Event('input',{bubbles:true}))})};
 $('ex').onclick=()=>{const cur=Q.map(i=>$(i).value);if(Q.some(v)&&!same(cur))undo=cur;else if(undo&&same(undo))undo=null;
- exi=(exi+1)%EXS.length;fill(EXS[exi][1]);$('ex').textContent='다른 예시 보기 (지금: '+EXS[exi][0]+')';say(EXS[exi][0]+' 예시를 채웠습니다. 회사와 수치는 가상입니다.');$('clr').textContent=undo?'내가 쓴 내용으로 되돌리기':'모두 지우기'};
+ exi=(exi+1)%EXS.length;fill(EXS[exi][1]);$('ex').textContent='다른 예시 보기 (지금: '+EXS[exi][0]+')';say(EXS[exi][0]+' 예시를 채웠습니다.');$('clr').textContent=undo?'내가 쓴 내용으로 되돌리기':'모두 지우기'};
 $('clr').onclick=()=>{$('ex').textContent='예시로 채워 보기';if(undo){fill(undo);undo=null;$('clr').textContent='모두 지우기';return}
  if(!Q.some(v))return;undo=Q.map(i=>$(i).value);fill(['','','','','']);$('clr').textContent='지운 내용 되돌리기'};
 $('copy').onclick=async()=>{
