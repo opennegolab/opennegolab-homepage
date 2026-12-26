@@ -60,16 +60,10 @@ header{color:#fff;background:radial-gradient(circle at 12% 10%,rgba(62,124,204,.
 .top{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .home{padding:6px 0}.top img{display:block;height:32px;width:auto}
 .top a:not(.home){color:#fff;text-decoration:none;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.34);border-radius:999px;min-height:44px;padding:9px 18px;white-space:nowrap}
-.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 56px;align-items:center;padding:20px 0 44px}
-.kick{margin:0 0 10px;color:#fff;font-size:clamp(17px,1.8vw,20px);font-weight:700;letter-spacing:-.01em}
+.hero{text-align:center;padding:clamp(24px,4vw,44px) 0 clamp(44px,6vw,72px)}
 h1{font-size:clamp(28px,4.1vw,46px);font-weight:800;letter-spacing:-.045em;line-height:1.24;margin:0 0 14px}
 h1 span{color:var(--lime)}h1 sup{font-size:.42em;font-weight:700;line-height:0;vertical-align:.95em;margin:0 .1em;letter-spacing:0}
-.sub{margin:0;color:#c6d6ea;font-size:17px}
-.flow{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.flow li{display:flex;gap:14px;align-items:center;position:relative;color:#a9bdd8;font-size:14px;line-height:1.5}
-.flow li+li::before{content:"";position:absolute;left:18px;top:-17px;height:20px;border-left:2px solid rgba(154,211,52,.45)}
-.flow b{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#16294a;border:1.5px solid var(--lime);color:#fff;font-size:15px;position:relative}
-.flow strong{display:block;color:#fff;font-size:16px}
+.sub{margin:0;text-wrap:balance;color:#c6d6ea;font-size:17px}
 main{display:grid;gap:20px;padding-block:24px clamp(32px,4vw,48px)}
 h2{font-size:clamp(22px,2.4vw,27px);font-weight:800;letter-spacing:-.035em;line-height:1.3;margin:0 0 6px}
 .lead{margin:0 0 20px;color:var(--sub)}
@@ -112,19 +106,15 @@ footer{background:#0a1526;color:#7c90ac;padding-block:40px;font-size:13px;font-w
 .fgrid i{display:inline-block;width:1px;height:11px;margin:0 14px;vertical-align:-1px;background:#7c90ac;opacity:.5;text-indent:-9999px;overflow:hidden}
 footer a{color:inherit;text-decoration:none}footer a:hover{color:#c9d4e1}
 footer .fprivacy{font-weight:700;color:#a9bdd8}footer .fprivacy:hover{color:#fff}.nw{white-space:nowrap}
-.hero .tm{margin:16px 0 0;font-size:13px;color:#a9bdd8}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding:12px 0 32px}.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c" "d" "e"}.out ul{grid-template-columns:minmax(0,1fr)}.note{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c" "d" "e"}.out ul{grid-template-columns:minmax(0,1fr)}.note{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.tip{padding:20px 18px;gap:14px}.ic{width:42px;height:42px}.top img{height:26px}}
 </style>
 </head>
 <body>
 <header class="band">
 <div class="top"><a class="home" href="/#model"><img src="/img/logo-onl-white.png?v=2" alt="열린협상연구소 홈페이지"></a><a href="/simulator" target="_blank" rel="noopener">AI 시뮬레이터</a></div>
-<div class="hero"><div><p class="kick" lang="en">8-Block Negotiation Model</p>
-<h1><span>에잇블록협상모델<sup>®</sup></span>로<br>내 협상 전략을 설계하세요</h1>
-<p class="sub">평소 쓰시는 AI가 협상 시나리오부터 최종안까지 한 블록씩 함께 만듭니다.</p>
-<p class="tm">에잇블록협상모델® 상표 등록 제 40-2458489 호</p></div>
-<ol class="flow"><li><b>1</b><div><strong>채우기</strong>다섯 칸에 협상 정보를 적습니다</div></li><li><b>2</b><div><strong>복사하기</strong>버튼을 한 번 누릅니다</div></li><li><b>3</b><div><strong>붙여 넣기</strong>AI 대화창에 넣고 시작합니다</div></li></ol></div>
+<div class="hero"><h1><span>에잇블록협상모델<sup>®</sup></span>로<br>내 협상 전략을 설계하세요</h1>
+<p class="sub">평소 쓰시는 AI가 협상 시나리오부터 최종안까지 한 블록씩 함께 만듭니다.</p></div>
 </header>
 <main class="band">
 <section class="form">
@@ -161,6 +151,7 @@ footer .fprivacy{font-weight:700;color:#a9bdd8}footer .fprivacy:hover{color:#fff
     <p><span class="nw">주식회사 열린협상연구소<i>|</i>대표자 : 오명호</span><i>|</i><span class="nw">사업자등록번호 : 360-87-02920</span></p>
     <p>주소 : 경기도 양평군 양평읍 남북로 53-5, 502호(로현빌딩)<i>|</i><a class="fprivacy" href="/privacy">개인정보처리방침</a></p>
     <p>대표번호 : <a href="tel:070-7776-4564">070-7776-4564</a><i>|</i><a href="mailto:admin@opennegolab.com">admin@opennegolab.com</a></p>
+    <p>에잇블록협상모델® 상표 등록 제 40-2458489 호</p>
     <p class="fslogan">오직 협상만 연구합니다</p>
   </div>
 </footer>
