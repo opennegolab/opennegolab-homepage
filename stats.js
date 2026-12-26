@@ -278,6 +278,7 @@ function pageName(path) {
   if (p === "/" || p === "") return "홈페이지";
   if (p === "/simulator") return "시뮬레이터 랜딩";
   if (p === "/privacy") return "개인정보처리방침";
+  if (p === "/eightblock") return "에잇블록 설계 도우미";
   return "기타 (" + p.slice(0, 40) + ")";
 }
 
