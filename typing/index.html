@@ -974,6 +974,7 @@ import { prepareSpeech, showSpeechHelp, speak, speechAvailable, stopSpeech } fro
     input.value = "";
     input.placeholder = "여기에 써요";
     S.fix = null;
+    setKeypad(item);
     setMsg("");
     updateTop();
     $("submitBtn").disabled = false;
@@ -1000,6 +1001,23 @@ import { prepareSpeech, showSpeechHelp, speak, speechAvailable, stopSpeech } fro
     S.fbAt = 0;
 
     if (read) tts.speak(item.prompt);
+  }
+
+  /* 숫자 문제(계산 문제, 정답이 모두 숫자인 문제)는 휴대폰에 숫자 키보드를 띄운다 (운영자 요청).
+     입력칸이 이미 포커스된 채 종류가 바뀌면 키보드가 그대로일 수 있어, 바뀔 때만 한 번 포커스를 풀었다 다시 준다 */
+  function isNumberItem(item) {
+    if (!item) return false;
+    if (T.isMath(item.prompt)) return true;
+    const a = item.answers || [];
+    return a.length > 0 && a.every(x => /^\d+$/.test(String(x).replace(/[\s,]/g, "")));
+  }
+  function setKeypad(item) {
+    const want = isNumberItem(item) ? "numeric" : "text";
+    if (input.inputMode === want) return;
+    const had = document.activeElement === input;
+    input.inputMode = want;
+    if (want === "numeric") input.setAttribute("pattern", "[0-9]*"); else input.removeAttribute("pattern");   /* 아이폰 옛 사파리용 */
+    if (had) { input.blur(); }
   }
 
   function replay() {
