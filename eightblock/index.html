@@ -102,7 +102,11 @@ button:hover{background:rgba(30,68,118,.07)}
 .tip li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#7cb518}
 .nw{white-space:nowrap}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c" "d" "e"}.out ul{grid-template-columns:minmax(0,1fr)}.note{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.tip{padding:20px 18px;gap:14px}.ic{width:42px;height:42px}.top img{height:26px}}
+@media(max-width:480px){.tip{padding:20px 18px;gap:14px}.ic{width:42px;height:42px}.top img{height:26px}
+ /* 휴대폰: 조금만 넘쳐 두 줄이 되던 설명 글을 한 줄로 — 글자를 살짝 줄이고, 안내 카드는 아이콘을 제목 옆으로 올려 글 폭을 넓힘 */
+ .lead{font-size:13.5px}.f small{font-size:13px}.out ul{font-size:13px}
+ .tip{display:block;position:relative}.tip .ic{position:absolute;left:18px;top:16px;width:34px;height:34px;border-radius:10px}.tip .ic svg{width:20px;height:20px}
+ .tip h3{padding-left:46px;min-height:34px;display:flex;align-items:center;margin-bottom:10px}.tip ul{font-size:13.5px}}
 /* ── 푸터 — 홈페이지·시뮬레이터 랜딩·개인정보처리방침·설계 도우미 모두 같은 모양 (고칠 때 네 곳을 함께) ── */
 footer{background:#0A1526;color:#7C90AC;text-align:center;padding:40px 0 calc(40px + var(--fix,0px));font-size:13px;font-weight:500;line-height:1.9;border-top:1px solid rgba(255,255,255,.13)}
 footer p{margin:0}footer p+p{margin-top:6px}
