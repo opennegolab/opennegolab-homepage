@@ -427,11 +427,6 @@ header.solid{background:rgba(247,249,252,.86);backdrop-filter:blur(14px);border-
 .cta small{display:block;margin-top:18px;font-size:13.5px;color:rgba(255,255,255,.7)}
 .cta small a{text-decoration:underline}
 
-footer{border-top:1px solid var(--line);background:#fff;color:var(--ink-3);text-align:center;padding:34px 0 calc(34px + var(--fix,0px));font-size:13px;line-height:1.9}
-footer strong{display:block;color:var(--ink);font-size:14.5px;font-weight:800;margin-bottom:8px}
-footer a:hover{color:var(--ink)}
-footer .fprivacy{font-weight:700;color:var(--ink-2)}
-footer i{display:inline-block;width:1px;height:11px;margin:0 12px;vertical-align:-1px;background:var(--line-2)}
 
 .fix{display:none}
 
@@ -470,7 +465,6 @@ footer i{display:inline-block;width:1px;height:11px;margin:0 12px;vertical-align
   .vids,.plans.two{grid-template-columns:1fr}
   .ptabs button{padding:9px 14px;font-size:13.5px}
   .stats b{font-size:21px}
-  footer i:not(.k){display:block;height:0;margin:0;overflow:hidden;background:none}   /* 회사명·대표자는 한 줄로 */
   :root{--fix:76px}
   .fix{display:block;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
        background:rgba(247,249,252,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);
@@ -484,8 +478,20 @@ footer i{display:inline-block;width:1px;height:11px;margin:0 12px;vertical-align
 /* 줄을 끝까지 채우고, 마지막 줄에 낱말 하나만 남지 않게 — 줄 길이를 억지로 맞추지 않는다(balance 는 문구 중간에서 일찍 끊어서 뺌) */
 h1,h2,h3,h4,.lead,summary,p,li,dd,td,span,small{text-wrap:pretty}
 .nw{white-space:nowrap}   /* 이 묶음은 중간에서 끊지 않는다 */
-.fmo{display:none}   /* 휴대폰 푸터: 회사·대표자 / 주소 / 사업자등록번호·개인정보처리방침 */
-@media(max-width:620px){footer .fpc{display:none}footer .fmo{display:block}}
+/* ── 푸터 — 홈페이지·시뮬레이터 랜딩·개인정보처리방침·설계 도우미 모두 같은 모양 (고칠 때 네 곳을 함께) ── */
+footer{background:#0A1526;color:#7C90AC;text-align:center;padding:40px 0 calc(40px + var(--fix,0px));font-size:13px;font-weight:500;line-height:1.9;border-top:1px solid rgba(255,255,255,.13)}
+footer p{margin:0}footer p+p{margin-top:6px}
+footer strong{display:block;margin-bottom:14px;color:#fff;font-size:15px;font-weight:800;letter-spacing:-.3px}
+footer a{color:inherit;text-decoration:none}footer a:hover{color:#C9D4E1}
+/* 개인정보처리방침은 다른 안내와 구분되게 표시해야 한다 (개인정보 보호법 시행령) — 굵고 밝게 */
+footer .fprivacy{font-weight:700;color:#A9BDD8}footer .fprivacy:hover{color:#fff}
+/* 구분선 — 글자가 아니라 선으로 그려야 굵기와 간격이 일정하다 */
+footer i{display:inline-block;width:1px;height:11px;margin:0 14px;vertical-align:-1px;background:#7C90AC;opacity:.5;font-style:normal;text-indent:-9999px;overflow:hidden}
+footer .nw{white-space:nowrap}
+footer .fslogan{margin-top:22px;color:#A9BDD8;font-weight:600}
+/* 휴대폰: 회사·대표자 / 주소 / 사업자등록번호·개인정보처리방침 / 대표번호 / 메일 */
+footer .fmo{display:none}
+@media(max-width:620px){footer .fpc{display:none}footer .fmo{display:block}footer i:not(.k){display:block;height:0;margin:0;opacity:0}}
 </style>
 
 <!-- Meta Pixel Code -->
@@ -946,12 +952,13 @@ src="https://www.facebook.com/tr?id=2732002973919091&ev=PageView&noscript=1"
 <footer>
   <div class="wrap">
     <strong>Open Negotiation Lab</strong>
-    <p class="fpc">주식회사 열린협상연구소<i class="k"></i>대표자 : 오명호<i></i>사업자등록번호 : 360-87-02920</p>
-    <p class="fpc">주소 : 경기도 양평군 양평읍 남북로 53-5, 502호(로현빌딩)<i></i><a class="fprivacy" href="/privacy">개인정보처리방침</a></p>
-    <p class="fmo">주식회사 열린협상연구소<i class="k"></i>대표자 : 오명호</p>
+    <p class="fpc"><span class="nw">주식회사 열린협상연구소<i>|</i>대표자 : 오명호</span><i>|</i><span class="nw">사업자등록번호 : 360-87-02920</span></p>
+    <p class="fpc">주소 : 경기도 양평군 양평읍 남북로 53-5, 502호(로현빌딩)<i>|</i><a class="fprivacy" href="/privacy">개인정보처리방침</a></p>
+    <p class="fmo">주식회사 열린협상연구소<i class="k">|</i>대표자 : 오명호</p>
     <p class="fmo">주소 : 경기도 양평군 양평읍 남북로 53-5, 502호(로현빌딩)</p>
-    <p class="fmo">사업자등록번호 : 360-87-02920<i class="k"></i><a class="fprivacy" href="/privacy">개인정보처리방침</a></p>
-    <p>대표번호 : <a href="tel:070-7776-4564">070-7776-4564</a><i></i><a href="mailto:admin@opennegolab.com">admin@opennegolab.com</a></p>
+    <p class="fmo">사업자등록번호 : 360-87-02920<i class="k">|</i><a class="fprivacy" href="/privacy">개인정보처리방침</a></p>
+    <p>대표번호 : <a href="tel:070-7776-4564">070-7776-4564</a><i>|</i><a href="mailto:admin@opennegolab.com">admin@opennegolab.com</a></p>
+    <p class="fslogan">오직 협상만 연구합니다</p>
   </div>
 </footer>
 
