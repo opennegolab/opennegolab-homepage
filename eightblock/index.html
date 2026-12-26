@@ -60,16 +60,11 @@ header{color:#fff;background:radial-gradient(circle at 12% 10%,rgba(62,124,204,.
 .top{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .home{padding:6px 0}.top img{display:block;height:32px;width:auto}
 .top a:not(.home){color:#fff;text-decoration:none;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.34);border-radius:999px;min-height:44px;padding:9px 18px;white-space:nowrap}
-.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 56px;align-items:center;padding:20px 0 44px}
-.kick{margin:0 0 10px;color:#fff;font-size:clamp(17px,1.8vw,20px);font-weight:700;letter-spacing:-.01em}
+.hero{text-align:center;padding:clamp(24px,4vw,44px) 0 clamp(44px,6vw,72px)}
 h1{font-size:clamp(28px,4.1vw,46px);font-weight:800;letter-spacing:-.045em;line-height:1.24;margin:0 0 14px}
 h1 span{color:var(--lime)}h1 sup{font-size:.42em;font-weight:700;line-height:0;vertical-align:.95em;margin:0 .1em;letter-spacing:0}
-.sub{margin:0;color:#c6d6ea;font-size:17px}
-.flow{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.flow li{display:flex;gap:14px;align-items:center;position:relative;color:#a9bdd8;font-size:14px;line-height:1.5}
-.flow li+li::before{content:"";position:absolute;left:18px;top:-17px;height:20px;border-left:2px solid rgba(154,211,52,.45)}
-.flow b{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#16294a;border:1.5px solid var(--lime);color:#fff;font-size:15px;position:relative}
-.flow strong{display:block;color:#fff;font-size:16px}
+.sub{margin:0;text-wrap:balance;color:#c6d6ea;font-size:17px}
+.hero .tm{margin:18px 0 0;font-size:12.5px;color:#7c90ac}   /* 상표 등록 — 히어로 맨 아래에 작게 */
 main{display:grid;gap:20px;padding-block:24px clamp(32px,4vw,48px)}
 h2{font-size:clamp(22px,2.4vw,27px);font-weight:800;letter-spacing:-.035em;line-height:1.3;margin:0 0 6px}
 .lead{margin:0 0 20px;color:var(--sub)}
@@ -80,7 +75,7 @@ label{display:block;font-weight:700;letter-spacing:-.01em}
 .fh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-bottom:16px}.fh .lead{margin:0}
 .grid{display:grid;gap:16px 24px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a d" "b d" "c e"}.a1{grid-area:a}.a2{grid-area:b}.a3{grid-area:c}.a4{grid-area:d}.a5,.a4,.a3{display:flex;flex-direction:column}.a3 textarea,.a4 textarea,.a5 textarea{flex:1 0 auto}.a5{grid-area:e}
 .f small{display:block;font-size:14px;color:var(--sub);margin-bottom:6px}
-textarea{width:100%;font:inherit;color:inherit;background:var(--field);border:1px solid var(--edge);border-radius:12px;padding:12px 14px;resize:vertical;display:block}
+textarea{width:100%;font:inherit;color:inherit;background:var(--field);border:1px solid var(--edge);border-radius:12px;padding:12px 14px;resize:none;overflow:hidden;display:block}   /* 크기 조절 손잡이 대신 내용만큼 저절로 늘어남 */
 textarea::placeholder{color:var(--sub);opacity:.9}
 textarea.bad{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn)}
 :focus-visible{outline:3px solid #3e7ccc;outline-offset:2px}
@@ -105,26 +100,35 @@ button:hover{background:rgba(30,68,118,.07)}
 .tip ul{list-style:none;margin:0;padding:0;color:var(--sub);font-size:15px;line-height:1.6}
 .tip li{position:relative;padding-left:16px}.tip li+li{margin-top:5px}
 .tip li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#7cb518}
-footer{background:#0a1526;color:#7c90ac;padding-block:40px;font-size:13px;font-weight:500;line-height:1.9;border-top:1px solid rgba(255,255,255,.13)}
-.fgrid{text-align:center}.fgrid p{margin:0}.fgrid p+p{margin-top:6px}
-.fgrid strong{display:block;margin-bottom:14px;color:#fff;font-size:15px;font-weight:800;letter-spacing:-.3px}
-.fgrid .fslogan{margin-top:22px;color:#a9bdd8;font-weight:600}
-.fgrid i{display:inline-block;width:1px;height:11px;margin:0 14px;vertical-align:-1px;background:#7c90ac;opacity:.5;text-indent:-9999px;overflow:hidden}
-footer a{color:inherit;text-decoration:none}footer a:hover{color:#c9d4e1}
-footer .fprivacy{font-weight:700;color:#a9bdd8}footer .fprivacy:hover{color:#fff}.nw{white-space:nowrap}
-.hero .tm{margin:16px 0 0;font-size:13px;color:#a9bdd8}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding:12px 0 32px}.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c" "d" "e"}.out ul{grid-template-columns:minmax(0,1fr)}.note{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.tip{padding:20px 18px;gap:14px}.ic{width:42px;height:42px}.top img{height:26px}}
+.nw{white-space:nowrap}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c" "d" "e"}.out ul{grid-template-columns:minmax(0,1fr)}.note{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.tip{padding:20px 18px;gap:14px}.ic{width:42px;height:42px}.top img{height:26px}
+ /* 휴대폰: 조금만 넘쳐 두 줄이 되던 설명 글을 한 줄로 — 글자를 살짝 줄이고, 안내 카드는 아이콘을 제목 옆으로 올려 글 폭을 넓힘 */
+ .lead{font-size:13.5px}.f small{font-size:13px}.out ul{font-size:13px}
+ .tip{display:block;position:relative}.tip .ic{position:absolute;left:18px;top:16px;width:34px;height:34px;border-radius:10px}.tip .ic svg{width:20px;height:20px}
+ .tip h3{padding-left:46px;min-height:34px;display:flex;align-items:center;margin-bottom:10px}.tip ul{font-size:13.5px}}
+/* ── 푸터 — 홈페이지·시뮬레이터 랜딩·개인정보처리방침·설계 도우미 모두 같은 모양 (고칠 때 네 곳을 함께) ── */
+footer{background:#0A1526;color:#7C90AC;text-align:center;padding:40px 0 calc(40px + var(--fix,0px));font-size:13px;font-weight:500;line-height:1.9;border-top:1px solid rgba(255,255,255,.13)}
+footer p{margin:0}footer p+p{margin-top:6px}
+footer strong{display:block;margin-bottom:14px;color:#fff;font-size:15px;font-weight:800;letter-spacing:-.3px}
+footer a{color:inherit;text-decoration:none}footer a:hover{color:#C9D4E1}
+/* 개인정보처리방침은 다른 안내와 구분되게 표시해야 한다 (개인정보 보호법 시행령) — 굵고 밝게 */
+footer .fprivacy{font-weight:700;color:#A9BDD8}footer .fprivacy:hover{color:#fff}
+/* 구분선 — 글자가 아니라 선으로 그려야 굵기와 간격이 일정하다 */
+footer i{display:inline-block;width:1px;height:11px;margin:0 14px;vertical-align:-1px;background:#7C90AC;opacity:.5;font-style:normal;text-indent:-9999px;overflow:hidden}
+footer .nw{white-space:nowrap}
+footer .fslogan{margin-top:22px;color:#A9BDD8;font-weight:600}
+/* 휴대폰: 회사·대표자 / 주소 / 사업자등록번호·개인정보처리방침 / 대표번호·메일 */
+footer .fmo{display:none}
+@media(max-width:620px){footer .fpc{display:none}footer .fmo{display:block}footer i{margin:0 8px}footer p.nw{font-size:min(13px,3.5vw)}}
 </style>
 </head>
 <body>
 <header class="band">
 <div class="top"><a class="home" href="/#model"><img src="/img/logo-onl-white.png?v=2" alt="열린협상연구소 홈페이지"></a><a href="/simulator" target="_blank" rel="noopener">AI 시뮬레이터</a></div>
-<div class="hero"><div><p class="kick" lang="en">8-Block Negotiation Model</p>
-<h1><span>에잇블록협상모델<sup>®</sup></span>로<br>내 협상 전략을 설계하세요</h1>
+<div class="hero"><h1><span>에잇블록협상모델<sup>®</sup></span>로<br>내 협상 전략을 설계하세요</h1>
 <p class="sub">평소 쓰시는 AI가 협상 시나리오부터 최종안까지 한 블록씩 함께 만듭니다.</p>
 <p class="tm">에잇블록협상모델® 상표 등록 제 40-2458489 호</p></div>
-<ol class="flow"><li><b>1</b><div><strong>채우기</strong>다섯 칸에 협상 정보를 적습니다</div></li><li><b>2</b><div><strong>복사하기</strong>버튼을 한 번 누릅니다</div></li><li><b>3</b><div><strong>붙여 넣기</strong>AI 대화창에 넣고 시작합니다</div></li></ol></div>
 </header>
 <main class="band">
 <section class="form">
@@ -158,9 +162,12 @@ footer .fprivacy{font-weight:700;color:#a9bdd8}footer .fprivacy:hover{color:#fff
 <footer>
   <div class="band fgrid">
     <strong>Open Negotiation Lab</strong>
-    <p><span class="nw">주식회사 열린협상연구소<i>|</i>대표자 : 오명호</span><i>|</i><span class="nw">사업자등록번호 : 360-87-02920</span></p>
-    <p>주소 : 경기도 양평군 양평읍 남북로 53-5, 502호(로현빌딩)<i>|</i><a class="fprivacy" href="/privacy">개인정보처리방침</a></p>
-    <p>대표번호 : <a href="tel:070-7776-4564">070-7776-4564</a><i>|</i><a href="mailto:admin@opennegolab.com">admin@opennegolab.com</a></p>
+    <p class="fpc"><span class="nw">주식회사 열린협상연구소<i>|</i>대표자 : 오명호</span><i>|</i><span class="nw">사업자등록번호 : 360-87-02920</span></p>
+    <p class="fpc">주소 : 경기도 양평군 양평읍 남북로 53-5, 502호(로현빌딩)<i>|</i><a class="fprivacy" href="/privacy">개인정보처리방침</a></p>
+    <p class="fmo">주식회사 열린협상연구소<i class="k">|</i>대표자 : 오명호</p>
+    <p class="fmo nw">주소 : 경기도 양평군 양평읍 남북로 53-5, 502호(로현빌딩)</p>
+    <p class="fmo nw">사업자등록번호 : 360-87-02920<i class="k">|</i><a class="fprivacy" href="/privacy">개인정보처리방침</a></p>
+    <p class="nw">대표번호 : <a href="tel:070-7776-4564">070-7776-4564</a><i>|</i><a href="mailto:admin@opennegolab.com">admin@opennegolab.com</a></p>
     <p class="fslogan">오직 협상만 연구합니다</p>
   </div>
 </footer>
@@ -226,7 +233,7 @@ const v=i=>$(i).value.trim();
 const build=()=>`당신은 에잇블록협상모델(8-Block Negotiation Model)로 협상 전략을 함께 설계하는 협상 전문가입니다. 아래 [협상 정보]를 바탕으로 [진행 방법]에 따라 한 단계씩 진행해 주세요.
 
 [진행 방법]
-1. 먼저 협상 정보를 바탕으로 협상 시나리오만 작성합니다. 서술형으로 작성하고, 양측 입장에 대한 구체적인 근거 수치를 포함합니다.
+1. 먼저 협상 정보를 바탕으로 협상 시나리오만 작성합니다. 서술형으로 작성하고, 양측 입장에 대한 구체적인 근거 수치를 포함합니다. 실제로 진행 중인 협상처럼 양측 회사의 사정, 담당자, 일정, 시장 상황을 구체적이고 생생하게 씁니다. '가상', '예시'처럼 지어낸 상황임을 알리는 표현은 답변 어디에도 쓰지 않습니다.
 2. 시나리오를 보여 준 뒤 멈추고, 고칠 점이 있는지 묻습니다.
 3. 내가 "다음"이라고 하면 Block 1을 진행하고, 이후에도 "다음"이라고 할 때마다 한 블록씩만 진행합니다. 여러 블록을 한꺼번에 작성하지 않습니다.
 4. 내가 수정을 요청하면 그 블록을 고쳐서 다시 보여 주고, 이후 블록에 반영합니다.
@@ -255,10 +262,15 @@ ${B.join('\n\n')}
 이제 협상 시나리오부터 작성해 주세요.`;
 const say=(t,e)=>{$('msg').textContent=t;$('msg').className=e?'err':''};
 const draw=()=>{$('pv').value=build()};
+// 입력 칸 높이를 내용에 맞춤 — 처음 높이(rows)보다 작아지지는 않음
+// (같은 줄 칸끼리 높이가 서로 묶여 있어서 다섯 칸을 한꺼번에 풀었다가 다시 잰다)
+const fit=()=>{const ts=Q.map($);ts.forEach(t=>t.style.height='auto');ts.map(t=>t.scrollHeight+2).forEach((h,n)=>ts[n].style.height=h+'px')};
+Q.forEach(i=>$(i).addEventListener('input',fit));
+addEventListener('resize',fit);
 Q.forEach(i=>$(i).addEventListener('input',e=>{if(e.isTrusted&&undo){undo=null;$('clr').textContent='모두 지우기'}$(i).classList.remove('bad');say('');draw()}));
 const fill=a=>{Q.forEach((i,n)=>{$(i).value=a[n];$(i).classList.remove('bad');$(i).dispatchEvent(new Event('input',{bubbles:true}))})};
 $('ex').onclick=()=>{const cur=Q.map(i=>$(i).value);if(Q.some(v)&&!same(cur))undo=cur;else if(undo&&same(undo))undo=null;
- exi=(exi+1)%EXS.length;fill(EXS[exi][1]);$('ex').textContent='다른 예시 보기 (지금: '+EXS[exi][0]+')';say(EXS[exi][0]+' 예시를 채웠습니다. 회사와 수치는 가상입니다.');$('clr').textContent=undo?'내가 쓴 내용으로 되돌리기':'모두 지우기'};
+ exi=(exi+1)%EXS.length;fill(EXS[exi][1]);$('ex').textContent='다른 예시 보기 (지금: '+EXS[exi][0]+')';say(EXS[exi][0]+' 예시를 채웠습니다.');$('clr').textContent=undo?'내가 쓴 내용으로 되돌리기':'모두 지우기'};
 $('clr').onclick=()=>{$('ex').textContent='예시로 채워 보기';if(undo){fill(undo);undo=null;$('clr').textContent='모두 지우기';return}
  if(!Q.some(v))return;undo=Q.map(i=>$(i).value);fill(['','','','','']);$('clr').textContent='지운 내용 되돌리기'};
 $('copy').onclick=async()=>{
