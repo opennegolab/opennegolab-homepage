@@ -75,7 +75,7 @@ label{display:block;font-weight:700;letter-spacing:-.01em}
 .fh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-bottom:16px}.fh .lead{margin:0}
 .grid{display:grid;gap:16px 24px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a d" "b d" "c e"}.a1{grid-area:a}.a2{grid-area:b}.a3{grid-area:c}.a4{grid-area:d}.a5,.a4,.a3{display:flex;flex-direction:column}.a3 textarea,.a4 textarea,.a5 textarea{flex:1 0 auto}.a5{grid-area:e}
 .f small{display:block;font-size:14px;color:var(--sub);margin-bottom:6px}
-textarea{width:100%;font:inherit;color:inherit;background:var(--field);border:1px solid var(--edge);border-radius:12px;padding:12px 14px;resize:vertical;display:block}
+textarea{width:100%;font:inherit;color:inherit;background:var(--field);border:1px solid var(--edge);border-radius:12px;padding:12px 14px;resize:none;overflow:hidden;display:block}   /* 크기 조절 손잡이 대신 내용만큼 저절로 늘어남 */
 textarea::placeholder{color:var(--sub);opacity:.9}
 textarea.bad{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn)}
 :focus-visible{outline:3px solid #3e7ccc;outline-offset:2px}
@@ -220,9 +220,9 @@ const B=[`Block 1. 현황 분석 (Status Analysis)
 - 각 협상 안건별로 1안, 2안, 3안의 세 가지 합의안 조합을 구성합니다.
 - 1안은 희망 조건, 2안은 목표 조건, 3안은 결렬 조건에 가깝게 구성하고, 양보가 커질수록 다른 안건에서 받아 낼 조건도 키웁니다.
 - 세 합의안 중 우선순위를 선정하고, 그 근거를 설명합니다.`];
-const EXS=[['영업',['라온리빙 – 백화점 입점 협상 담당자','신정백화점 리빙관 MD','','판매수수료율: 희망 26% / 한계 30% (백화점 제시 32%)\n인테리어 비용 분담률(라온리빙 부담): 희망 40% / 한계 60% (백화점 제시 70%)\n계약 기간: 희망 2년 / 한계 1년\n매장 위치·평수, 정기 세일 참여 의무: 수치 없음','다음 시즌 리빙관 개편 시점에 맞춰 입점이 필요한 상황이고, 신정백화점도 신규 브랜드 유치 실적이 필요한 시점임. 정기 세일 참여 의무가 계약 조건에 포함될 예정.']],
-['구매',['누리온모터스 구매팀 – 차체 브래킷 납품 단가 협상 담당','태림프레스 영업팀 – 납품 단가 및 계약 조건 협상 담당','','개당 납품 단가: 희망 11,200원 / 한계 12,300원 (태림프레스 제시 12,900원, 현재 11,800원)\n대금 지급 기한: 희망 납품 후 60일 / 한계 45일 (태림프레스 제시 30일)\n월 최소 주문량: 희망 3만 개 / 한계 5만 개 (태림프레스 제시 6만 개)\n불량 보상 기준, 긴급 납품 대응: 수치 없음','4년째 거래 중이며 다음 달 말에 계약이 끝남. 태림프레스는 원자재 가격 상승을 이유로 인상을 요구함. 다른 공급사로 바꾸려면 품질 검증에 약 3개월이 걸리고, 태림프레스는 올해 매출에서 우리 물량 비중이 큼.']],
-['협력',['에듀나래 사업개발팀 – 기업 교육 공동 서비스 제휴 담당','클라우드모아 파트너십팀 – 학습 플랫폼 제공 및 제휴 담당','','수익 배분(에듀나래 몫): 희망 60% / 한계 50% (클라우드모아 제시 45%)\n초기 개발비 분담률(에듀나래 부담): 희망 30% / 한계 50% (클라우드모아 제시 60%)\n독점 제휴 기간: 희망 12개월 / 한계 6개월 (클라우드모아 제시 3개월)\n학습 데이터 활용 범위, 공동 브랜드 표기: 수치 없음','두 회사가 처음 함께하는 사업임. 에듀나래는 교육 콘텐츠와 기업 고객을, 클라우드모아는 플랫폼과 기술 인력을 갖고 있음. 내년 상반기 출시가 목표이고, 클라우드모아는 다른 교육 회사와도 논의 중인 것으로 알려짐.']]];
+const EXS=[['영업',['라온리빙 – 백화점 입점 협상 담당자','신정백화점 리빙관 MD','','판매수수료율: 희망 26% / 한계 30% (백화점 제시 32%)\n인테리어 비용 분담률(라온리빙 부담): 희망 40% / 한계 60% (백화점 제시 70%)\n계약 기간: 희망 2년 / 한계 1년\n매장 위치·평수, 정기 세일 참여 의무: 수치 없음','라온리빙은 온라인 매출이 연 120억 원인 생활용품 브랜드로, 첫 오프라인 매장을 신정백화점 본점 리빙관에 열려고 함. 백화점은 3월 리빙관 개편에 맞춰 신규 브랜드 5곳을 들이려 하고, 수입 주방 브랜드가 빠진 6층 에스컬레이터 옆 약 25평 자리를 라온리빙에 제안함. MD는 같은 층 브랜드들이 31~33% 수수료로 입점해 있다며 32%를 고수하고, 정기 세일(연 4회) 참여도 조건으로 내걸었음. 매장 인테리어 비용은 약 3억 원으로 예상되는데, 라온리빙 내부 예산은 2억 원임. 다른 백화점 한 곳에서도 입점 제안을 받았지만 위치가 좋지 않음. 개편 일정상 다음 달 15일까지 조건을 확정해야 함.']],
+['구매',['누리온모터스 구매팀 – 차체 브래킷 납품 단가 협상 담당','태림프레스 영업팀 – 납품 단가 및 계약 조건 협상 담당','','개당 납품 단가: 희망 11,200원 / 한계 12,300원 (태림프레스 제시 12,900원, 현재 11,800원)\n대금 지급 기한: 희망 납품 후 60일 / 한계 45일 (태림프레스 제시 30일)\n월 최소 주문량: 희망 3만 개 / 한계 5만 개 (태림프레스 제시 6만 개)\n불량 보상 기준, 긴급 납품 대응: 수치 없음','태림프레스는 누리온모터스 SUV 두 차종의 차체 브래킷을 4년째 단독 공급하고 있고, 월 평균 4만 5천 개를 납품함. 다음 달 말 계약 만료를 앞두고 태림프레스는 냉연강판 가격이 1년 새 18% 올랐다며 개당 12,900원(현재보다 9.3% 인상)을 요구함. 누리온모터스 원가기획팀은 올해 부품 구매 원가 3% 절감 목표를 세워 둔 상태임. 다른 공급사 두 곳에서 견적을 받았지만, 바꾸려면 금형 이전과 품질 검증에 약 3개월이 걸려 그 사이 생산 차질 위험이 있음. 태림프레스는 매출의 약 40%가 누리온모터스 물량이고, 최근 설비 증설로 자금 사정이 빠듯하다는 이야기가 있음.']],
+['협력',['에듀나래 사업개발팀 – 기업 교육 공동 서비스 제휴 담당','클라우드모아 파트너십팀 – 학습 플랫폼 제공 및 제휴 담당','','수익 배분(에듀나래 몫): 희망 60% / 한계 50% (클라우드모아 제시 45%)\n초기 개발비 분담률(에듀나래 부담): 희망 30% / 한계 50% (클라우드모아 제시 60%)\n독점 제휴 기간: 희망 12개월 / 한계 6개월 (클라우드모아 제시 3개월)\n학습 데이터 활용 범위, 공동 브랜드 표기: 수치 없음','에듀나래는 대기업·공공기관 40여 곳에 리더십·직무 교육을 납품하는 교육 회사이고, 클라우드모아는 기업용 학습관리시스템(LMS)을 운영하는 IT 회사임. 두 회사는 기업 고객용 구독형 온라인 교육 서비스를 함께 만들기로 하고 조건을 협의 중임. 초기 개발비는 약 4억 원으로 예상되며, 콘텐츠 제작은 에듀나래가, 플랫폼 개발과 운영은 클라우드모아가 맡는 안이 거론됨. 내년 상반기 출시를 위해 이번 분기 안에 계약해야 하고, 클라우드모아는 다른 교육 회사 한 곳과도 비슷한 제휴를 논의 중인 것으로 알려짐. 에듀나래는 기존 고객사 10곳에서 시범 도입 의향을 받아 둔 상태임.']]];
 let undo=null,exi=-1;
 const same=a=>EXS.some(x=>x[1].every((t,n)=>t===a[n]));
 const v=i=>$(i).value.trim();
@@ -258,10 +258,15 @@ ${B.join('\n\n')}
 이제 협상 시나리오부터 작성해 주세요.`;
 const say=(t,e)=>{$('msg').textContent=t;$('msg').className=e?'err':''};
 const draw=()=>{$('pv').value=build()};
+// 입력 칸 높이를 내용에 맞춤 — 처음 높이(rows)보다 작아지지는 않음
+// (같은 줄 칸끼리 높이가 서로 묶여 있어서 다섯 칸을 한꺼번에 풀었다가 다시 잰다)
+const fit=()=>{const ts=Q.map($);ts.forEach(t=>t.style.height='auto');ts.map(t=>t.scrollHeight+2).forEach((h,n)=>ts[n].style.height=h+'px')};
+Q.forEach(i=>$(i).addEventListener('input',fit));
+addEventListener('resize',fit);
 Q.forEach(i=>$(i).addEventListener('input',e=>{if(e.isTrusted&&undo){undo=null;$('clr').textContent='모두 지우기'}$(i).classList.remove('bad');say('');draw()}));
 const fill=a=>{Q.forEach((i,n)=>{$(i).value=a[n];$(i).classList.remove('bad');$(i).dispatchEvent(new Event('input',{bubbles:true}))})};
 $('ex').onclick=()=>{const cur=Q.map(i=>$(i).value);if(Q.some(v)&&!same(cur))undo=cur;else if(undo&&same(undo))undo=null;
- exi=(exi+1)%EXS.length;fill(EXS[exi][1]);$('ex').textContent='다른 예시 보기 (지금: '+EXS[exi][0]+')';say(EXS[exi][0]+' 예시를 채웠습니다. 회사와 수치는 가상입니다.');$('clr').textContent=undo?'내가 쓴 내용으로 되돌리기':'모두 지우기'};
+ exi=(exi+1)%EXS.length;fill(EXS[exi][1]);$('ex').textContent='다른 예시 보기 (지금: '+EXS[exi][0]+')';say(EXS[exi][0]+' 예시를 채웠습니다.');$('clr').textContent=undo?'내가 쓴 내용으로 되돌리기':'모두 지우기'};
 $('clr').onclick=()=>{$('ex').textContent='예시로 채워 보기';if(undo){fill(undo);undo=null;$('clr').textContent='모두 지우기';return}
  if(!Q.some(v))return;undo=Q.map(i=>$(i).value);fill(['','','','','']);$('clr').textContent='지운 내용 되돌리기'};
 $('copy').onclick=async()=>{
