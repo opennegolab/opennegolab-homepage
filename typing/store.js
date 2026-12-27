@@ -146,7 +146,21 @@
       if (Array.isArray(ids)) { const want = new Set(ids); pool = pool.filter(x => want.has(x.id)); }
       let picked = shuffle(pool);
       const n = count === "all" ? Infinity : Number(count);
-      if (Number.isFinite(n) && n > 0) picked = picked.slice(0, Math.floor(n));
+      if (Number.isFinite(n) && n > 0 && !Array.isArray(ids)) {
+        /* 최근 판에 나온 문제는 뒤로 미뤄, 문제집을 한 바퀴 돈 뒤에야 다시 나오게 한다
+           (운영자 요청 — 같은 문제가 반복되는 느낌이 없게. 이 기기 localStorage 'haru.recent.v1') */
+        const KEY = "typing:" + setId + ":" + mode;
+        let all = {};
+        try { all = JSON.parse(localStorage.getItem("haru.recent.v1") || "{}") || {}; } catch (e) {}
+        const recent = Array.isArray(all[KEY]) ? all[KEY] : [];
+        const order = new Map(recent.map((id, k) => [id, k]));
+        const fresh = picked.filter(x => !order.has(x.id));
+        const seen = picked.filter(x => order.has(x.id)).sort((a, b) => order.get(a.id) - order.get(b.id));   /* 오래전에 나온 것부터 */
+        picked = shuffle([...fresh, ...seen].slice(0, Math.floor(n)));
+        const now = picked.map(x => x.id);
+        all[KEY] = [...recent.filter(id => !now.includes(id)), ...now].slice(-300);
+        try { localStorage.setItem("haru.recent.v1", JSON.stringify(all)); } catch (e) {}
+      } else if (Number.isFinite(n) && n > 0) picked = picked.slice(0, Math.floor(n));
       return picked;
     },
   };
@@ -180,14 +194,24 @@
   /* count: 10·20, 'all' 이면 30문제. 같은 문제는 되도록 겹치지 않게 */
   function makeMath(level, count) {
     const n = count === "all" ? 30 : Math.max(1, Math.floor(Number(count)) || 10);
+    /* 한 판 안에서 겹치지 않게, 그리고 지난 판들에 나온 문제(최근 40개)도 되도록 피한다
+       (운영자 요청 — 같은 문제가 반복되는 느낌이 없게. 기록은 이 기기 localStorage 'haru.recent.v1') */
+    const KEY = "calc:math" + level;
+    let all = {};
+    try { all = JSON.parse(localStorage.getItem("haru.recent.v1") || "{}") || {}; } catch (e) {}
+    const recent = new Set(Array.isArray(all[KEY]) ? all[KEY] : []);
     const seen = new Set(), out = [];
     for (let tries = 0; out.length < n && tries < 3000; tries++) {
       const [a, op, b] = mathOne(level);
       const prompt = a + " " + op + " " + b + " = ?";
       if (seen.has(prompt) && tries < 2000) continue;
+      if (recent.has(prompt) && tries < 600) continue;
       seen.add(prompt);
       out.push({ id: out.length + 1, mode: "qa", prompt, answers: [String(op === "+" ? a + b : a - b)] });
     }
+    const now = out.map(x => x.prompt);
+    all[KEY] = [...[...recent].filter(p => !now.includes(p)), ...now].slice(-40);
+    try { localStorage.setItem("haru.recent.v1", JSON.stringify(all)); } catch (e) {}
     return out;
   }
 

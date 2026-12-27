@@ -2,18 +2,28 @@ import { selectionCounter } from '/haru/selection-count.js?v=1';
 import { screenHistory } from '/haru/navigation.js?v=1';
 import { showSpeechHelp, speak, stopSpeech } from '/typing/learn/speech.js?v=2';
 
-import { randomQuestion } from '/haru/questions.js?v=1';
+import { freshQuestion } from '/haru/questions.js?v=2';
 import { progressBar, showAnswer, saveLater, tally } from '/haru/practice.js?v=3';
 import { notes, values, won, total } from './currency.js?v=1';
 
-const comparisons = [
-  { left: [1000], right: [5000], larger: true },
-  { left: [10000], right: [5000], larger: false },
-  { left: [10000], right: [1000, 1000, 1000], larger: true },
-  { left: [1000, 1000], right: [5000], larger: false },
-  { left: [5000], right: [5000, 1000, 1000], larger: true }
-];
-const targets = [2000, 5000, 6000, 10000, 15000];
+/* 금액 비교 — 지폐 1~3장 묶음 둘을 그때그때 고른다 (예전에는 5문제뿐이라 한 판 10문제에서 자꾸 같은 문제가 나왔다).
+   묶음은 큰 지폐부터, 두 쪽 금액은 서로 다르게 */
+const groups = [];
+for (const a of [10000, 5000, 1000]) {
+  groups.push([a]);
+  for (const b of [10000, 5000, 1000]) {
+    if (b > a) continue;
+    groups.push([a, b]);
+    for (const c of [10000, 5000, 1000]) if (c <= b) groups.push([a, b, c]);
+  }
+}
+const comparisons = groups.flatMap((left, i) => groups.slice(i + 1)
+  .filter(right => total(left) !== total(right))
+  .flatMap(right => [true, false].map(larger => ({ left, right, larger }))));
+/* 금액 만들기 — 2,000원부터 20,000원까지 천 원 단위 (예전에는 5가지뿐) */
+const targets = Array.from({ length: 19 }, (_, n) => (n + 2) * 1000);
+/* 거스름돈 — 낸 돈과 물건값의 짝 (낸 돈 5,000원 4가지 + 10,000원 9가지) */
+const changePairs = [5000, 10000].flatMap(paid => Array.from({ length: paid / 1000 - 1 }, (_, n) => ({ paid, price: (n + 1) * 1000 })));
 const sections = {
   learn: ['지폐 알아보기', '지폐 금액 듣기', 1000],
   compare: ['금액 비교하기', '큰 금액과 작은 금액', 10000],
@@ -36,13 +46,10 @@ const goodsImage = {
   '장난감 자동차': '/haru/money/assets/toy-car.webp'
 };
 const goods = Object.keys(goodsImage);
-function changeQuestion(previous) {
-  for (;;) {
-    const paid = Math.random() < .4 ? 5000 : 10000;
-    const price = 1000 * (1 + Math.floor(Math.random() * (paid / 1000 - 1)));
-    const item = goods[Math.floor(Math.random() * goods.length)];
-    if (!previous || previous.price !== price || previous.paid !== paid) return { item, price, paid };
-  }
+function changeQuestion() {
+  const { paid, price } = freshQuestion('money:change', changePairs, x => x.paid + '-' + x.price, 10);
+  const item = goods[Math.floor(Math.random() * goods.length)];
+  return { item, price, paid };
 }
 /* 거스름돈을 지폐로 — 큰 지폐부터 */
 function breakdown(amount) {
@@ -145,9 +152,17 @@ function startRound(section) {
   question = firstQuestion(section);
   draw(true);
 }
-function firstQuestion(section, previous) {
-  return section === 'compare' ? randomQuestion(comparisons, previous) : section === 'build' ? randomQuestion(targets, previous)
-    : section === 'change' ? changeQuestion(previous) : undefined;
+/* 최근에 낸 문제는 한동안 다시 내지 않는다 (freshQuestion — 판을 넘어서도) */
+function firstQuestion(section) {
+  if (section === 'compare') {
+    /* 한 장끼리 · 한 장과 여러 장 · 여러 장끼리가 고루 나오게 종류를 먼저 고른다 */
+    const sort = Math.floor(Math.random() * 3);
+    const pool = comparisons.filter(x => (x.left.length === 1) + (x.right.length === 1) === 2 - sort);
+    const q = freshQuestion('money:compare', pool, x => x.left.join('+') + '|' + x.right.join('+') + '|' + x.larger);
+    return Math.random() < .5 ? q : { ...q, left: q.right, right: q.left };   /* 왼쪽·오른쪽은 그때그때 */
+  }
+  return section === 'build' ? freshQuestion('money:build', targets, String, 12)
+    : section === 'change' ? changeQuestion() : undefined;
 }
 /* 맞힌 뒤: 마지막 문제면 '다 했어요', 아니면 다음 문제 (지난 판에 틀린 문제를 넣기로 한 자리면 그 문제) */
 function advanceRound() {
@@ -157,7 +172,7 @@ function advanceRound() {
   const again = round.extra.find(x => x.at === round.i);
   round.retry = !!again;
   round.times = again ? again.times : 0;
-  question = again ? again.question : firstQuestion(round.section, question);
+  question = again ? again.question : firstQuestion(round.section);
   draw(true);
 }
 /* 맞혔을 때 */

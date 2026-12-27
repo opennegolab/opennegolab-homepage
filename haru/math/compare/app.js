@@ -235,7 +235,14 @@ function start(key) {
   const kinds = Object.keys(KINDS);
   /* 모두 섞어서: 여섯 가지 중 다섯 가지를 겹치지 않게 */
   const order = key === 'mix' ? kinds.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]) : [];
-  const list = Array.from({ length: ROUND }, (_, n) => makeQuestion(key === 'mix' ? order[n] : key));
+  /* 한 판 안에서 같은 문제(같은 두 수·같은 물음)가 다시 나오지 않게 — 개수·수는 값이 몇 가지 안 돼 겹치기 쉽다 */
+  const seen = new Set(), list = [];
+  for (let n = 0, tries = 0; n < ROUND; tries++) {
+    const q = makeQuestion(key === 'mix' ? order[n] : key);
+    const sign = q.kind + ':' + q.options.map(o => o.value).sort((a, b) => a - b).join('-') + ':' + q.more;
+    if (q.kind !== 'weight' && seen.has(sign) && tries < 200) continue;   /* 무게는 상자 크기가 늘 달라 빼 둔다 */
+    seen.add(sign); list.push(q); n++;
+  }
   /* 지난 판에 틀린 문제를 2·4번째 자리에 (모두 섞어서는 어느 종류든) */
   mixLater(list, (key === 'mix' ? kinds : [key]).map(x => 'compare:' + x), 2, item => KINDS[item.kind] ? again(item) : null);
   round = { i: 0, firstTry: 0, tally: tally(), list };

@@ -2,7 +2,7 @@ import { selectionCounter } from '/haru/selection-count.js?v=1';
 import { screenHistory } from '/haru/navigation.js?v=2';
 import { atm, atmProblems, places, shopProblems, shops } from './content.js?v=24';
 import { showSpeechHelp, speak, stopSpeech } from './speech.js?v=2';
-import { randomQuestion } from '/haru/questions.js?v=1';
+import { freshQuestion } from '/haru/questions.js?v=2';
 import { notes, values as noteValues, total, won } from '/haru/money/currency.js?v=1';
 import { showAnswer, clearAnswer, progressBar } from '/haru/practice.js?v=3';
 
@@ -202,7 +202,9 @@ function newShopTarget(id) {
   const singleTargets = products.flatMap(item => [1, 2, 3].map(count => [{ item, count }]));
   const pairTargets = products.flatMap((item, index) => products.slice(index + 1).map(other =>
     [{ item, count: 1 }, { item: other, count: 2 }]));
-  return randomQuestion([...namedTargets, ...singleTargets, ...pairTargets]);
+  /* 최근에 낸 주문은 한동안 다시 내지 않는다 (같은 문제가 반복되는 느낌이 없게) */
+  return freshQuestion('shop:' + id, [...namedTargets, ...singleTargets, ...pairTargets],
+    target => target.map(({ item, count }) => item?.name + '×' + count).join(','));
 }
 
 function openShop(id, remember = true) {
@@ -222,7 +224,7 @@ function openShop(id, remember = true) {
 
 function openAtm() {
   startOrder('atm');
-  const target = randomQuestion(atmProblems);
+  const target = freshQuestion('atm', atmProblems, x => (x.deposit ? '입금' : '출금') + x.amount, 4);   /* 한 세트(3문제) 안에서 겹치지 않게 */
   const goal = 'ATM에서 ' + won(target.amount) + '을 ' + (target.deposit ? '입금해 보세요.' : '출금해 보세요.');
   show({ view: 'action', id: 'atm', goal, target, step: atm.start, values: {} });
   readProblem();

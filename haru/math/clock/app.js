@@ -10,6 +10,7 @@
    - 한 판마다 학습 기록 (분 종류별·문제 종류별 틀린 수)
    - 보기를 누르면 그 시각을 소리로 읽어 준다 (운영자 요청) */
 import { showSpeechHelp, speak, stopSpeech } from '/typing/learn/speech.js?v=2';
+import { freshQuestion } from '/haru/questions.js?v=2';
 import { progressBar, showAnswer, saveLater, mixLater, tally } from '/haru/practice.js?v=3';
 
 const quiz = document.querySelector('#clock-quiz');
@@ -73,7 +74,8 @@ function readQuestion(used) {
   const previous = used.at(-1);
   /* 바로 앞 문제와 분이 겹치지 않게 (정각·15분·30분·45분이 고루 나오게) */
   const pool = times.filter(value => !used.includes(value) && (previous === undefined || value % 4 !== previous % 4));
-  const time = pool[Math.floor(Math.random() * pool.length)];
+  /* 최근 판에 나온 시각은 한동안 쉬게 한다 (같은 문제가 반복되는 느낌이 없게) */
+  const time = freshQuestion('clock:read', pool.length ? pool : times, String, 24);
   return { type: 'read', time, ...timeChoices(time) };
 }
 function routineQuestions() {
