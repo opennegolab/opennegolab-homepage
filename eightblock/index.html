@@ -108,6 +108,7 @@ br.mo{display:none}   /* 휴대폰에서만 줄바꿈 ('예:' 를 다음 줄로)
 @media(max-width:480px){.tip{padding:20px 18px;gap:14px}.ic{width:42px;height:42px}.top img{height:26px}
  /* 휴대폰: 조금만 넘쳐 두 줄이 되던 설명 글을 한 줄로 — 글자를 살짝 줄이고, 안내 카드는 아이콘을 제목 옆으로 올려 글 폭을 넓힘 */
  br.mo{display:inline}
+ .fh .row{flex-wrap:nowrap;gap:8px;width:100%}.fh .row button{flex:1 1 0;padding:8px 10px;font-size:14px;white-space:nowrap}   /* 예시·지우기 버튼은 글자가 바뀌어도 늘 한 줄에 나란히 */
  .lead{font-size:13.5px}.f small{font-size:13px}.out ul{font-size:13px}
  .tip{display:block;position:relative}.tip .ic{position:absolute;left:18px;top:16px;width:34px;height:34px;border-radius:10px}.tip .ic svg{width:20px;height:20px}
  .tip h3{padding-left:46px;min-height:34px;display:flex;align-items:center;margin-bottom:10px}.tip ul{font-size:13.5px}}
@@ -275,7 +276,7 @@ addEventListener('resize',fit);
 Q.forEach(i=>$(i).addEventListener('input',e=>{if(e.isTrusted&&undo){undo=null;$('clr').textContent='모두 지우기'}$(i).classList.remove('bad');say('');draw()}));
 const fill=a=>{Q.forEach((i,n)=>{$(i).value=a[n];$(i).classList.remove('bad');$(i).dispatchEvent(new Event('input',{bubbles:true}))})};
 $('ex').onclick=()=>{const cur=Q.map(i=>$(i).value);if(Q.some(v)&&!same(cur))undo=cur;else if(undo&&same(undo))undo=null;
- exi=(exi+1)%EXS.length;fill(EXS[exi][1]);$('ex').textContent='다른 예시 보기 (지금: '+EXS[exi][0]+')';say(EXS[exi][0]+' 예시를 채웠습니다.');$('clr').textContent=undo?'내가 쓴 내용으로 되돌리기':'모두 지우기'};
+ exi=(exi+1)%EXS.length;fill(EXS[exi][1]);$('ex').textContent='다른 예시 ('+EXS[exi][0]+')';say(EXS[exi][0]+' 예시를 채웠습니다.');$('clr').textContent=undo?'내용 되돌리기':'모두 지우기'};
 $('clr').onclick=()=>{$('ex').textContent='예시로 채워 보기';if(undo){fill(undo);undo=null;$('clr').textContent='모두 지우기';return}
  if(!Q.some(v))return;undo=Q.map(i=>$(i).value);fill(['','','','','']);$('clr').textContent='지운 내용 되돌리기'};
 $('copy').onclick=async()=>{
