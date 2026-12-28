@@ -77,7 +77,7 @@ label{display:block;font-weight:700;letter-spacing:-.01em}
 .fh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-bottom:16px}.fh .lead{margin:0}
 .grid{display:grid;gap:16px 24px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a d" "b d" "c e"}.a1{grid-area:a}.a2{grid-area:b}.a3{grid-area:c}.a4{grid-area:d}.a5,.a4,.a3{display:flex;flex-direction:column}.a3 textarea,.a4 textarea,.a5 textarea{flex:1 0 auto}.a5{grid-area:e}
 .f small{display:block;font-size:14px;color:var(--sub);margin-bottom:6px}
-textarea{width:100%;font:inherit;color:inherit;background:var(--field);border:1px solid var(--edge);border-radius:12px;padding:12px 14px;resize:none;overflow:hidden;display:block}   /* 크기 조절 손잡이 대신 내용만큼 저절로 늘어남 */
+textarea{width:100%;font:inherit;color:inherit;background:var(--field);border:1px solid var(--edge);border-radius:12px;padding:12px 14px;resize:none;overflow-y:auto;display:block}   /* 크기는 고정 — 크기 조절 손잡이도, 저절로 늘어나기도 없음. 길어지면 칸 안에서 스크롤 */
 textarea::placeholder{color:var(--sub);opacity:.9}
 textarea.bad{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn)}
 :focus-visible{outline:3px solid #3e7ccc;outline-offset:2px}
@@ -268,11 +268,6 @@ ${B.join('\n\n')}
 이제 협상 시나리오부터 작성해 주세요.`;
 const say=(t,e)=>{$('msg').textContent=t;$('msg').className=e?'err':''};
 const draw=()=>{$('pv').value=build()};
-// 입력 칸 높이를 내용에 맞춤 — 처음 높이(rows)보다 작아지지는 않음
-// (같은 줄 칸끼리 높이가 서로 묶여 있어서 다섯 칸을 한꺼번에 풀었다가 다시 잰다)
-const fit=()=>{const ts=Q.map($);ts.forEach(t=>t.style.height='auto');ts.map(t=>t.scrollHeight+2).forEach((h,n)=>ts[n].style.height=h+'px')};
-Q.forEach(i=>$(i).addEventListener('input',fit));
-addEventListener('resize',fit);
 Q.forEach(i=>$(i).addEventListener('input',e=>{if(e.isTrusted&&undo){undo=null;$('clr').textContent='모두 지우기'}$(i).classList.remove('bad');say('');draw()}));
 const fill=a=>{Q.forEach((i,n)=>{$(i).value=a[n];$(i).classList.remove('bad');$(i).dispatchEvent(new Event('input',{bubbles:true}))})};
 $('ex').onclick=()=>{const cur=Q.map(i=>$(i).value);if(Q.some(v)&&!same(cur))undo=cur;else if(undo&&same(undo))undo=null;
