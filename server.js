@@ -12,13 +12,14 @@ const inquiry = require("./inquiry");
 const stats = require("./stats");
 const typing = require("./typing-api");
 const typingAuth = require("./typing-auth");
+const eightblock = require("./eightblock-text");   // 에잇블록 전략 설계 페이지의 최신 문장
 
 const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
 
 /* 사이트 콘텐츠가 아닌 파일 — 외부에 내보내지 않는다.
    hit.js 는 방문자 브라우저가 받아 가야 하므로 여기 넣지 않는다 */
-const HIDDEN = new Set(["server.js", "inquiry.js", "stats.js", "stats.html", "typing-api.js", "typing-auth.js",
+const HIDDEN = new Set(["server.js", "inquiry.js", "stats.js", "stats.html", "typing-api.js", "typing-auth.js", "eightblock-text.js",
                         "package.json", "package-lock.json", "readme.md", "agents.md", ".gitignore",
                         /* 내부 메모·도구 — DNS 기록, 이미지 변환 스크립트, 캡처 폴더 안내 */
                         "dns-snapshot.txt", "_pngtool.js", "img/shots/readme.txt"]);
@@ -124,6 +125,10 @@ function handle(req, res) {
   try { urlPath = decodeURIComponent(new URL(req.url, "http://x").pathname); }
   catch { urlPath = "/"; }
 
+  if (urlPath === "/eightblock/blocks.json") {
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache" });
+    return res.end(JSON.stringify(eightblock.now()));
+  }
   if (urlPath === "/api/inquiry") {
     inquiry.handle(req, res).catch(e => {
       console.error("문의 처리 오류:", e && e.message);
