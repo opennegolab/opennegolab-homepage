@@ -8,12 +8,18 @@
      SMTP_PORT                          (선택, 기본 465)
      SMTP_FROM                          (선택, 기본 SMTP_USER)
      INQUIRY_MAIL_TO                    (선택, 기본 negomaster@opennegolab.com)
+   써드테이블 소개 페이지에서 온 문의는 INQUIRY_MAIL_TO 와 상관없이 admin@ 으로 보낸다.
    미설정이면 접수를 받지 않고, 방문자에게 이메일로 보내달라고 안내한다.
    안내에 쓰는 주소는 대외 표기용 admin@ 이다 — 실제 수신함(INQUIRY_MAIL_TO)과 별개.
    ============================================================ */
 const nodemailer = require("nodemailer");
 
 const TO = process.env.INQUIRY_MAIL_TO || "negomaster@opennegolab.com";
+
+/* 써드테이블 소개 페이지(/thirdtable)의 문의 창. 칸과 보내는 방식은 홈페이지 문의와 같고,
+   제목에 써드테이블을 적어 구분되게 하고 대표 메일로 보낸다 */
+const THIRDTABLE = "써드테이블 도입";
+const THIRDTABLE_TO = "admin@opennegolab.com";
 
 function configured() {
   return !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
@@ -87,9 +93,11 @@ async function handle(req, res) {
   if (!name || !phone || !email || !message) {
     return done(400, { ok: false, message: "필수 항목을 모두 채워 주세요." });
   }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+  if (!/^[^@\s,;:<>"]+@[^@\s,;:<>"]+\.[^@\s,;:<>"]+$/.test(email)) {
     return done(400, { ok: false, message: "이메일 주소를 확인해 주세요." });
   }
+
+  const third = kind === THIRDTABLE;
 
   const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || req.socket.remoteAddress || "?";
   if (rateLimited(ip)) {
@@ -115,9 +123,9 @@ async function handle(req, res) {
   try {
     await transporter().sendMail({
       from: process.env.SMTP_FROM || process.env.SMTP_USER,
-      to: TO,
-      replyTo: `${name} <${email}>`,          /* 받은 메일에서 바로 답장하면 문의자에게 간다 */
-      subject: `[홈페이지 문의] ${kind} · ${name}${company ? " (" + company + ")" : ""}`,
+      to: third ? THIRDTABLE_TO : TO,
+      replyTo: { name, address: email },          /* 받은 메일에서 바로 답장하면 문의자에게 간다 */
+      subject: `${third ? "[써드테이블 도입 문의]" : `[홈페이지 문의] ${kind} ·`} ${name}${company ? " (" + company + ")" : ""}`,
       text, html,
     });
     return done(200, { ok: true });

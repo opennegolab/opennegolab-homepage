@@ -321,6 +321,40 @@ footer .fslogan{margin-top:22px;color:#a9bdd8;font-weight:600}
 footer .fmo{display:none}
 @media(max-width:620px){footer .fpc{display:none}footer .fmo{display:block}footer i{margin:0 7px}footer p.nw{letter-spacing:-.02em}}
 .dec p b,.ask p b{white-space:nowrap}
+
+/* 문의 창 */
+button{font-family:inherit;border:0;cursor:pointer}
+.lock{overflow:hidden;scrollbar-gutter:stable}
+dialog{width:min(600px,calc(100vw - 32px));max-height:min(calc(var(--h,100vh) - 40px),820px);margin:auto;padding:0;border:0;border-radius:18px;color:var(--ink);background:#fff;box-shadow:0 24px 80px rgb(30 32 36/.28);overflow:auto;overscroll-behavior:contain;font-size:16px;line-height:1.55}
+dialog::backdrop{background:rgb(31 32 35/.5)}
+dialog h2{font-size:24px;outline:0}
+.dh{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:20px 18px 14px 28px;background:#fff}
+.dx{width:44px;height:44px;padding:11px;border-radius:10px;background:none;color:var(--mute)}.dx:hover{background:var(--soft)}
+.dx svg{display:block;width:22px;height:22px}
+.db{padding:4px 28px 28px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fs{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.fs label{display:block;font-size:15px;font-weight:650}.fs em{font-style:normal;color:#b3261e}
+.fw{grid-column:1/-1}
+.fs input,.fs textarea{display:block;width:100%;margin-top:6px;padding:11px 14px;border:1px solid #cfd1d6;border-radius:10px;background:#fff;color:inherit;font:inherit;font-size:16px;font-weight:400;scroll-margin:84px 0 24px}
+.fs textarea{min-height:120px;resize:vertical}
+.fs ::placeholder{color:#74787f;opacity:1}
+.fs :is(input,textarea):focus{outline:2px solid var(--ac);outline-offset:-1px;border-color:var(--ac)}
+.ag{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:14px 0;font-size:15px}
+.ag label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.ag input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--ac)}
+.ag a{padding:10px 0;color:var(--acT);font-weight:600}
+.er{margin:0 0 14px;padding:12px 15px;border-radius:10px;background:#fdf0ee;color:#8c1d18;font-size:15px}.er a{font-weight:650;white-space:nowrap}
+dialog .btn{width:100%}.btn:disabled{opacity:.62;cursor:default}
+.dn{padding:44px 28px 28px;text-align:center}.dn svg{width:56px;height:56px}.dn h2{margin-top:16px}.dn p{margin:6px 0 26px;color:#4c5056}
+[hidden]{display:none!important}
+@media(max-width:620px){
+dialog{position:fixed;inset:var(--y,0) 0 auto;width:100%;max-width:none;height:var(--h,100dvh);max-height:none;margin:0;border-radius:0}
+dialog:has(.dn:not([hidden])){inset:auto 16px;top:50%;translate:0 -50%;width:auto;height:auto;border-radius:18px}
+.dh{padding:10px 8px 8px 20px;border-bottom:1px solid var(--hair)}dialog h2{font-size:21px}
+.db{padding:18px 20px 32px}.fs{grid-template-columns:minmax(0,1fr)}
+.dn{padding:36px 20px 20px}
+}
 </style>
 </head>
 <body>
@@ -336,7 +370,7 @@ footer .fmo{display:none}
 <header><div class="in">
 <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>써드테이블</a>
 <nav aria-label="페이지 안"><a href="#ai">AI의 협상 역량</a><a href="#use">도입 영역</a><a href="#effect">기대효과</a><a href="#how">진행 방법</a></nav>
-<span class="go"><a class="btn sub" href="https://thirdtable.opennegolab.com/">접속하기</a><a class="btn" href="#contact">도입 문의</a></span>
+<span class="go"><a class="btn sub" href="https://thirdtable.opennegolab.com/">접속하기</a><button class="btn" type="button" data-ask>도입 문의</button></span>
 </div></header>
 
 <main id="top">
@@ -344,7 +378,7 @@ footer .fmo{display:none}
 <section class="band hero"><div class="in">
 <h1><b>협상은 AI에게,</b>최종 결정은 내가 직접</h1>
 <p class="lead"><span class="s">거래 조건부터 부서 간 조정, 복잡한 프로젝트 현안까지,</span><span class="s">협상은 AI에게 맡기고, 최종 결정만 내리세요.</span></p>
-<div class="cta"><a class="btn" href="#contact">도입 문의</a><a class="btn sub" href="#how">진행 방법 보기</a></div>
+<div class="cta"><button class="btn" type="button" data-ask>도입 문의</button><a class="btn sub" href="#how">진행 방법 보기</a></div>
 
 <div class="stage" id="stage">
 <div class="mine">
@@ -530,7 +564,7 @@ footer .fmo{display:none}
 <section class="band end" id="contact"><div class="in">
 <div><svg class="big mo" viewBox="0 0 96 96" aria-hidden="true"><g class="m" style="--d:.1s;--t:translate(-12px,-12px)"><use href="#la" fill="#155FDB"/></g><g class="m" style="--d:.1s;--t:translate(12px,12px)"><use href="#lb" fill="#1A2D5E"/></g><g class="m" style="--d:.55s;--t:scale(.1)"><use href="#lc" fill="#FFBC70"/></g></svg>
 <h2>도입 문의</h2>
-<span class="go"><a class="btn" href="mailto:admin@opennegolab.com?subject=%EC%8D%A8%EB%93%9C%ED%85%8C%EC%9D%B4%EB%B8%94%20%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98">메일로 문의하기</a><a class="btn sub" href="https://thirdtable.opennegolab.com/">접속하기</a></span></div>
+<span class="go"><button class="btn" type="button" data-ask>문의하기</button><a class="btn sub" href="https://thirdtable.opennegolab.com/">접속하기</a></span></div>
 </div></section>
 
 </main>
@@ -547,6 +581,30 @@ footer .fmo{display:none}
     <p class="fslogan">오직 협상만 연구합니다</p>
   </div>
 </footer>
+
+<!-- 문의 창. 칸과 보내는 방식(/api/inquiry, inquiry.js)은 홈페이지의 문의와 같다. 칸을 고칠 때는 홈페이지와 개인정보처리방침도 함께 본다 -->
+<dialog id="ask" aria-labelledby="askT">
+<form action="/api/inquiry" method="post">
+<div class="dh"><h2 id="askT" tabindex="-1">도입 문의</h2><button type="button" class="dx" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="db">
+<input type="hidden" name="kind" value="써드테이블 도입">
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="fs">
+<label>이름 <em>*</em><input type="text" name="name" required maxlength="60" placeholder="홍길동" autocomplete="name"></label>
+<label>회사명<input type="text" name="company" maxlength="80" placeholder="(주)회사명" autocomplete="organization"></label>
+<label>연락처 <em>*</em><input type="tel" name="phone" required maxlength="40" placeholder="010-0000-0000" autocomplete="tel"></label>
+<label>이메일 <em>*</em><input type="email" name="email" required maxlength="120" placeholder="email@company.com" autocomplete="email"></label>
+<label class="fw">문의 내용 <em>*</em><textarea name="message" required maxlength="4000" rows="4" placeholder="협상이 필요한 업무와 희망 일정을 함께 적어 주시면 더 정확한 상담이 가능합니다."></textarea></label>
+</div>
+<div class="ag"><label><input type="checkbox" required><span>개인정보 수집 및 이용에 동의합니다.</span></label><a href="/privacy" target="_blank" rel="noopener">자세히</a></div>
+<p class="er" role="alert" hidden></p>
+<button class="btn" type="submit">문의 등록하기</button>
+</div>
+</form>
+<div class="dn" hidden><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#eaf5ee"/><path d="M15 24.5l6.4 6.3L33.5 18" stroke="#1f6b43" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2 tabindex="-1">문의가 접수되었습니다</h2><p>빠른 시일 내에 연락드리겠습니다.</p><button class="btn" type="button" data-close>확인</button></div>
+</dialog>
+
 <script>
 /* 그림과 첫 화면의 대화는 화면에 들어올 때 한 번만 움직인다. 스크립트나 움직임이 꺼져 있으면 완성된 모습 그대로다 */
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
@@ -566,6 +624,35 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
     x.classList.remove('typ')};
   const z=new IntersectionObserver(L=>{if(L[0].isIntersecting){z.disconnect();type()}},{threshold:.9});
   z.observe(x)}
+/* 문의 창. 휴대폰의 뒤로 가기로 창만 닫히도록, 열 때 방문 기록을 하나 쌓아 둔다 */
+(()=>{
+  const D=document.getElementById('ask'),F=D.querySelector('form'),N=D.querySelector('.dn'),E=D.querySelector('.er'),B=F.querySelector('[type=submit]'),V=window.visualViewport,M='admin@opennegolab.com';
+  let back=false,busy=false;
+  const track=(k,p)=>{try{gtag('event',k,p||{})}catch{}try{onlHit(k)}catch{}};
+  const say=t=>{E.hidden=!t;E.textContent='';if(!t)return;
+    const i=t.indexOf(M);if(i<0){E.textContent=t}else{const a=document.createElement('a');a.href='mailto:'+M;a.textContent=M;E.append(t.slice(0,i),a,t.slice(i+M.length))}
+    E.scrollIntoView({block:'nearest'})};
+  /* 키보드가 올라오면 보이는 만큼으로 창을 줄인다 */
+  const fit=()=>{if(!D.open||!V)return;D.style.setProperty('--h',V.height+'px');D.style.setProperty('--y',V.offsetTop+'px')};
+  if(V){V.addEventListener('resize',()=>{fit();const a=document.activeElement;if(D.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName))a.scrollIntoView({block:'center'})});V.addEventListener('scroll',fit)}
+  const open=()=>{F.hidden=false;N.hidden=true;say('');D.showModal();document.documentElement.classList.add('lock');fit();
+    (matchMedia('(hover:hover) and (pointer:fine)').matches?F.elements.name:D.querySelector('#askT')).focus();
+    if(!back)try{history.pushState({ask:1},'');back=true}catch{}
+    track('inquiry_open')};
+  for(const b of document.querySelectorAll('[data-ask]'))b.addEventListener('click',open);
+  for(const b of D.querySelectorAll('[data-close]'))b.addEventListener('click',()=>D.close());
+  let down=false;D.addEventListener('pointerdown',e=>{down=e.target===D});D.addEventListener('click',e=>{if(e.target===D&&down)D.close()});
+  D.addEventListener('close',()=>{document.documentElement.classList.remove('lock');if(back){back=false;history.back()}});
+  addEventListener('popstate',()=>{if(back){back=false;D.close()}});
+  F.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;busy=true;say('');const t=B.textContent;B.disabled=true;B.textContent='전송 중입니다';
+    const c=new AbortController(),w=setTimeout(()=>c.abort(),25000);
+    try{
+      const r=await fetch(F.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(F))),signal:c.signal}),d=await r.json().catch(()=>({}));
+      if(r.ok&&d.ok){track('generate_lead',{form_name:'써드테이블 소개',inquiry_type:'써드테이블 도입'});F.reset();F.hidden=true;N.hidden=false;N.querySelector('h2').focus()}
+      else say(d.message||'전송에 실패했습니다. '+M+' 으로 보내 주시면 확인하겠습니다.');
+    }catch{say('네트워크 오류로 전송하지 못했습니다. '+M+' 으로 보내 주셔도 됩니다.')}
+    clearTimeout(w);busy=false;B.disabled=false;B.textContent=t});
+})();
 </script>
 <script src="/hit.js?v=2" defer></script>
 </body>
