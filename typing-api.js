@@ -6,7 +6,7 @@
    채점과 출제(섞기)는 브라우저(typing/store.js)가 한다 — 여기서는 문제만 지키고 내준다.
 
    문제집
-     문제는 '오선빈 1', '김계란 1' 같은 문제집에 담는다. 연습할 때 문제집을 고른다.
+     문제는 '김계란 1', '이두부 1' 같은 문제집에 담는다. 연습할 때 문제집을 고른다.
 
    저장
      DATABASE_URL 이 있으면 PostgreSQL 의 typing_sets·typing_items 표에 둔다
@@ -106,7 +106,7 @@ function makePool(useSsl) {
 }
 
 /* 표 만들기
-   typing_sets  — 문제집 ('오선빈 1', '김계란 1' …)
+   typing_sets  — 문제집 ('김계란 1', '이두부 1' …)
    typing_items — 문제. 어느 문제집에 속하는지 set_id 로 안다. 문제집을 지우면 문제도 같이 지워진다 */
 async function prepare(p) {
   await p.query(`
