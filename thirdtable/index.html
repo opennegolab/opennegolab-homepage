@@ -324,7 +324,7 @@ footer .fmo{display:none}
 
 /* 문의 창 */
 button{font-family:inherit;border:0;cursor:pointer}
-.lock{overflow:hidden;scrollbar-gutter:stable}
+.held{overflow:hidden}
 dialog{width:min(600px,calc(100vw - 32px));max-height:min(calc(var(--h,100vh) - 40px),820px);margin:auto;padding:0;border:0;border-radius:18px;color:var(--ink);background:#fff;box-shadow:0 24px 80px rgb(30 32 36/.28);overflow:auto;overscroll-behavior:contain;font-size:16px;line-height:1.55}
 dialog::backdrop{background:rgb(31 32 35/.5)}
 dialog h2{font-size:24px;outline:0}
@@ -626,23 +626,24 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
   z.observe(x)}
 /* 문의 창. 휴대폰의 뒤로 가기로 창만 닫히도록, 열 때 방문 기록을 하나 쌓아 둔다 */
 (()=>{
-  const D=document.getElementById('ask'),F=D.querySelector('form'),N=D.querySelector('.dn'),E=D.querySelector('.er'),B=F.querySelector('[type=submit]'),V=window.visualViewport,M='admin@opennegolab.com';
+  const H=document.documentElement,D=document.getElementById('ask'),F=D.querySelector('form'),N=D.querySelector('.dn'),E=D.querySelector('.er'),B=F.querySelector('[type=submit]'),V=window.visualViewport,M='admin@opennegolab.com';
   let back=false,busy=false;
   const track=(k,p)=>{try{gtag('event',k,p||{})}catch{}try{onlHit(k)}catch{}};
   const say=t=>{E.hidden=!t;E.textContent='';if(!t)return;
     const i=t.indexOf(M);if(i<0){E.textContent=t}else{const a=document.createElement('a');a.href='mailto:'+M;a.textContent=M;E.append(t.slice(0,i),a,t.slice(i+M.length))}
     E.scrollIntoView({block:'nearest'})};
+  /* 창이 열린 동안 뒤의 페이지는 멈추고, 사라진 스크롤 막대만큼 자리를 남겨 좌우로 움직이지 않게 한다 */
   /* 키보드가 올라오면 보이는 만큼으로 창을 줄인다 */
   const fit=()=>{if(!D.open||!V)return;D.style.setProperty('--h',V.height+'px');D.style.setProperty('--y',V.offsetTop+'px')};
   if(V){V.addEventListener('resize',()=>{fit();const a=document.activeElement;if(D.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName))a.scrollIntoView({block:'center'})});V.addEventListener('scroll',fit)}
-  const open=()=>{F.hidden=false;N.hidden=true;say('');D.showModal();document.documentElement.classList.add('lock');fit();
+  const open=()=>{F.hidden=false;N.hidden=true;say('');D.showModal();H.style.paddingRight=innerWidth-H.clientWidth+'px';H.classList.add('held');fit();
     (matchMedia('(hover:hover) and (pointer:fine)').matches?F.elements.name:D.querySelector('#askT')).focus();
     if(!back)try{history.pushState({ask:1},'');back=true}catch{}
     track('inquiry_open')};
   for(const b of document.querySelectorAll('[data-ask]'))b.addEventListener('click',open);
   for(const b of D.querySelectorAll('[data-close]'))b.addEventListener('click',()=>D.close());
   let down=false;D.addEventListener('pointerdown',e=>{down=e.target===D});D.addEventListener('click',e=>{if(e.target===D&&down)D.close()});
-  D.addEventListener('close',()=>{document.documentElement.classList.remove('lock');if(back){back=false;history.back()}});
+  D.addEventListener('close',()=>{H.classList.remove('held');H.style.paddingRight='';if(back){back=false;history.back()}});
   addEventListener('popstate',()=>{if(back){back=false;D.close()}});
   F.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;busy=true;say('');const t=B.textContent;B.disabled=true;B.textContent='전송 중입니다';
     const c=new AbortController(),w=setTimeout(()=>c.abort(),25000);
