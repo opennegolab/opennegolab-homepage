@@ -197,21 +197,8 @@ h1 b{display:block;font-weight:850;font-size:1.16em;color:#8a4a06}
 .use span::before,.use em::before{display:block;font-size:14px;font-weight:500;color:var(--mute);line-height:1.5}.use span::before{content:"정하는 것"}.use em::before{content:"남는 문서"}
 .use span{color:var(--ink)}
 
-/* 보안 */
-.sec{background:var(--warm)}
-.see{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:22px;overflow:hidden;margin-top:clamp(32px,4vw,52px)}
-.see>div{padding:clamp(24px,3vw,38px)}
-.see>div:first-child{background:var(--navy);color:#fff}.see>div:last-child{background:var(--ap1)}
-.see ul{margin-top:14px;display:grid;gap:7px}
-.see li{padding-left:18px;position:relative}.see li::before{content:"";position:absolute;left:0;top:.68em;width:7px;height:7px;border-radius:50%;background:var(--ap)}
-.see>div:last-child li::before{background:var(--go)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 34px;margin-top:38px}
-.grid b{display:block;font-size:18px}.grid span{color:var(--mute);display:block}
-.sec .note{margin-top:34px;max-width:54em}
-
-
 /* 기능 */
-.all{background:#fff}
+.all{background:var(--warm)}
 .list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 30px;margin-top:clamp(32px,4vw,52px)}
 .list h3{font-size:18px;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:12px}
 .list li{font-size:16px;line-height:1.5;padding:4px 0}
@@ -240,8 +227,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}footer b{
 @media(max-width:820px){
 body{font-size:16.5px}
 .diff .in,.step,.ctl,.end .in{grid-template-columns:minmax(0,1fr)}
-.pair,.see{grid-template-columns:minmax(0,1fr)}
-.grid,.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
+.pair{grid-template-columns:minmax(0,1fr)}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
 .ctl>.win{order:2}
 .venn{max-width:360px}
 .use li{grid-template-columns:minmax(0,1fr);padding:20px 0}
@@ -255,7 +242,7 @@ body{font-size:16.5px}
 .bar{padding:13px 16px}.ask{margin:0 14px 14px;padding:17px 16px}.warn{margin:0 14px 14px}
 .cta .btn{flex:1 1 140px;padding:0 12px}
 .list{gap:32px 18px}.list li{font-size:15px}.list h3{font-size:17px}.fig text{font-size:19px}
-.grid,.facts{grid-template-columns:minmax(0,1fr);gap:18px}
+.facts{grid-template-columns:minmax(0,1fr);gap:18px}
 .tb{font-size:15px}.tb td,.tb th{padding:11px 5px}
 .pad{padding-inline:16px}
 
@@ -277,7 +264,7 @@ body{font-size:16.5px}
 
 <header><div class="in">
 <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>써드테이블</a>
-<nav aria-label="페이지 안"><a href="#how">진행 방법</a><a href="#use">활용 분야</a><a href="#safe">보안</a><a href="#all">전체 기능</a></nav>
+<nav aria-label="페이지 안"><a href="#how">진행 방법</a><a href="#use">활용 분야</a><a href="#all">전체 기능</a></nav>
 <a class="btn" href="#contact">도입 문의</a>
 </div></header>
 
@@ -451,23 +438,6 @@ body{font-size:16.5px}
 <li><h3>본사와 가맹점</h3><span>로열티, 매장 비용, 영업 조건</span><em>계약서 초안</em></li>
 <li><h3>해마다 돌아오는 계약 갱신</h3><span>가격 조정, 기간, 서비스 범위</span><em>작년 양식에 채운 계약서 초안</em></li>
 </ul>
-</div></section>
-
-<section class="band sec" id="safe"><div class="in">
-<h2>비공개 조건은 상대에게 보이지 않도록 설계했습니다</h2>
-<div class="see">
-<div><h3>우리 쪽만 봅니다</h3><ul><li>목표와 마지노선</li><li>말하지 않을 사유</li><li>AI와 나눈 대화</li><li>우리 쪽 안의 의견</li></ul></div>
-<div><h3>모두가 함께 봅니다</h3><ul><li>사안과 안건</li><li>주고받은 제안</li><li>안건별 현황</li><li>합의 문서와 승인 기록</li></ul></div>
-</div>
-<ul class="grid">
-<li><b>전해진 내용 확인</b><span>상대에게 무엇이 전해졌는지 직접 봅니다.</span></li>
-<li><b>당사자별 분리</b><span>한쪽의 비공개 자료를 상대의 AI에 전달하지 않습니다.</span></li>
-<li><b>이름 가리기</b><span>AI로 보낼 때 회사, 사람, 제품 이름을 가려서 줄입니다.</span></li>
-<li><b>암호화 저장</b><span>제목, 대화, 문서, 첨부 파일을 암호화해 저장합니다.</span></li>
-<li><b>30일 뒤 삭제</b><span>협상이 끝나고 30일이 지나면 비공개 자료를 지웁니다.</span></li>
-<li><b>매일 백업</b><span>암호화한 백업을 14일 동안 보관합니다.</span></li>
-</ul>
-<p class="note">찾지 못한 이름과 금액, 날짜, 사진과 스캔 속 내용은 가려지지 않습니다. AI 처리는 미국의 Anthropic에서 하며, 입력한 내용은 AI 학습에 쓰지 않습니다.</p>
 </div></section>
 
 <section class="band all" id="all"><div class="in">
