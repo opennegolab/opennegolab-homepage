@@ -279,6 +279,7 @@ function pageName(path) {
   if (p === "/simulator") return "시뮬레이터 랜딩";
   if (p === "/privacy") return "개인정보처리방침";
   if (p === "/eightblock") return "에잇블록 전략 설계";
+  if (p === "/thirdtable") return "써드테이블 소개";
   return "기타 (" + p.slice(0, 40) + ")";
 }
 
